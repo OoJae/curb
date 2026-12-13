@@ -1,0 +1,17 @@
+{
+  "name": "@curb/pointer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "for tz in UTC Asia/Hong_Kong America/Los_Angeles; do echo \"--- TZ=$tz\"; TZ=$tz node --test --experimental-strip-types 'src/**/*.test.ts' || exit 1; done",
+    "start": "node --experimental-strip-types src/main.ts",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "ethers": "6.17.0"
+  }
+}

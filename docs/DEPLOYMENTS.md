@@ -710,6 +710,41 @@ issuer and chain with failures injected (two timeouts, a 503, a 404, and a failu
 **Rollback.** `CARRY_LAST_GOOD=false` on either host restores the old rule without a code change. Host B's previous
 image is `curb-attestor:prev-0811273bb2d3`; host A's previous deployment is `9f1bb97b`.
 
+## ReopenPointer moves off the laptop: `curb-pointer` on the VPS — 6 Dec 2026
+
+Until now `ReopenPointer` (`0x85AB0FebdFa7201E65eA01bd3e4CC6F9c0Ac4471`) was only fed by `script/w3/poke.sh`, run by
+hand from the Mac with the curb-desk key. Its last observation was wTCENTx on 25 Sep 2026 07:55Z, and the other
+four wrappers had never been observed. The 16 Nov catch-up plan put this move "from 1 Dec".
+
+`services/pointer` is the same rule as `poke.sh`, as a service (`src/decide.ts`, 11 tests, run under three TZs):
+- shut (`primaryCapNow == 0`) while the pointer says open: `observe`, to witness the shut;
+- shut and never witnessed shut: `observe`;
+- shut, MarketClock's `nextTransitionAt` within 180 s and the last shut witness older than that: `observe` again,
+  so a reopen is bracketed in minutes, not hours;
+- open while the pointer says shut: `observe`, which witnesses the reopen and advances the epoch;
+- open, latest epoch unprinted, inside `[openedAt + 300 s + 5 s, openedAt + 300 s + 30 min]`: `recordPrint`;
+- UNKNOWN (stale clock): nothing.
+
+Each action is simulated first (a revert costs nothing and is retried after 30 s), then sent through the keeper's
+byte-identical `sender.ts` (deploy.sh checks this) with the Builder Code `dd7u50nckt5e729f` (ERC-8021).
+
+| container | image | limits | exposure | signs as |
+|---|---|---|---|---|
+| `curb-pointer` | `curb-pointer` (`services/pointer`) | 384 MB, 0.5 CPU, read-only rootfs, all caps dropped, uid 10001 | `127.0.0.1:8093` only (`/healthz`) | `0x3C38E810288a34952d9972f52464C4634229240c` |
+
+- **Deploy:** `SERVICES=pointer bash script/hostb/deploy.sh`. It is never in the default service set, so other
+  deploys do not restart it.
+- **Config and secrets:** `/etc/curb/pointer.env` (wrappers, RPCs, tick 10 s), `/etc/curb/pointer.secret.env`
+  (keystore password, generated on the box, never shown) and `/etc/curb/pointer.alerts.env` (`HC_URL`, created
+  empty).
+- **First boot was OOM-killed at 160 MB** while encrypting the new key. ethers' scrypt needs about 128 MB on top
+  of Node. Nothing was written, and the cap is now 384 MB like the keeper's.
+- **Live at 17:16Z** with key `0x3C38…240c` (created on that boot). It waits, sending nothing, until the address
+  holds at least 0.0001 OKB.
+- **Funding:** 0.01 OKB from the team. Expected spend is about 40 small transactions a day.
+- **Rollback:** `docker rm -f curb-pointer` on the box. The pointer contract needs nobody, so stopping the service
+  only stops the observations.
+
 ## Offchain services — Railway project `curb` — 14 Sept 2026
 
 Managed as code in `.railway/railway.ts` (`railway config plan` / `apply`). Region and restart policy below

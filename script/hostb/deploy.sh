@@ -30,9 +30,11 @@ CURB_UID=10001
 
 # Which services this run touches. Default: all three, exactly as before. A code change to one service should
 # not restart the other two:   SERVICES=keeper KEEPER_MODE=live SCORECARD=0x... bash script/hostb/deploy.sh
+# curb-pointer (ReopenPointer observe/recordPrint, since 6 Dec 2026) is never in the default: deploy it on its own,
+#   SERVICES=pointer bash script/hostb/deploy.sh
 SERVICES="${SERVICES:-attestor-b keeper w0}"
 for s in $SERVICES; do
-  case "$s" in attestor-b|keeper|w0) ;; *) echo "unknown service '$s' in SERVICES (attestor-b, keeper, w0)" >&2; exit 1 ;; esac
+  case "$s" in attestor-b|keeper|w0|pointer) ;; *) echo "unknown service '$s' in SERVICES (attestor-b, keeper, w0, pointer)" >&2; exit 1 ;; esac
 done
 want() { case " $SERVICES " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 echo "==> services: $SERVICES"
@@ -58,6 +60,8 @@ DATA_SUFFIX=0x6464377535306e636b743565373239661000802180218021802180218021802180
 echo "==> check DATA_SUFFIX"
 cmp -s "$REPO/services/attestor/src/tx/sender.ts" "$REPO/services/keeper/src/tx/sender.ts" || {
   echo "services/attestor and services/keeper sender.ts differ; they must be byte-identical" >&2; exit 1; }
+cmp -s "$REPO/services/keeper/src/tx/sender.ts" "$REPO/services/pointer/src/tx/sender.ts" || {
+  echo "services/keeper and services/pointer sender.ts differ; they must be byte-identical" >&2; exit 1; }
 DATA_SUFFIX="$(node --experimental-strip-types --input-type=module -e '
   const { pathToFileURL } = await import("node:url");
   const [sender, suffix, want] = process.argv.slice(1);
@@ -87,6 +91,10 @@ if want keeper; then
     "$REPO/services/keeper/" "$HOST:/tmp/curb-src-keeper/"
 fi
 if want w0; then rsync -a --delete "$REPO/script/w0/" "$HOST:/tmp/curb-src-w0/"; fi
+if want pointer; then
+  rsync -a --delete --exclude node_modules --exclude '*.test.ts' \
+    "$REPO/services/pointer/" "$HOST:/tmp/curb-src-pointer/"
+fi
 
 echo "==> install and (re)start containers"
 # DATA_SUFFIX is safe inside single quotes: the check above leaves it empty or 0x-prefixed hex.
@@ -97,8 +105,34 @@ install -d -m 755 /opt/curb
 if want attestor-b; then rsync -a --delete /tmp/curb-src-attestor/ /opt/curb/attestor/; fi
 if want keeper;     then rsync -a --delete /tmp/curb-src-keeper/   /opt/curb/keeper/; fi
 if want w0;         then rsync -a --delete /tmp/curb-src-w0/       /opt/curb/w0/; fi
+if want pointer;    then rsync -a --delete /tmp/curb-src-pointer/  /opt/curb/pointer/; fi
 install -d -m 700 -o "$CURB_UID" -g "$CURB_UID" /var/lib/curb/attestor-b /var/lib/curb/w0 /var/lib/curb/keeper
 install -d -m 700 /etc/curb
+
+# curb-pointer: its own key (generated in the container on first boot), its own password (generated here once,
+# never printed, never overwritten), an alerts file created empty, and non-secret config rewritten every deploy.
+if want pointer; then
+  install -d -m 700 -o "$CURB_UID" -g "$CURB_UID" /var/lib/curb/pointer
+  if [ ! -s /etc/curb/pointer.secret.env ]; then
+    (umask 077; printf 'POINTER_KEY_PASSWORD=%s\n' "$(openssl rand -base64 64 | tr -dc 'A-Za-z0-9' | head -c 64)" > /etc/curb/pointer.secret.env)
+    echo "generated a new keystore password for pointer on the box (not shown)"
+  fi
+  [ -f /etc/curb/pointer.alerts.env ] || (umask 077; printf 'HC_URL=\n' > /etc/curb/pointer.alerts.env)
+  (umask 077; cat > /etc/curb/pointer.env <<CONF
+CHAIN_ID=196
+CLOCK=0x160Dc415902971a7a9B5ade7f43005b36FE5B09b
+POINTER=0x85AB0FebdFa7201E65eA01bd3e4CC6F9c0Ac4471
+RPCS=https://rpc.xlayer.tech,https://xlayer.drpc.org
+DATA_DIR=/data
+PORT=8080
+TICK_MS=10000
+RETRY_MS=30000
+TZ=UTC
+DATA_SUFFIX=${DATA_SUFFIX}
+WRAPPERS=wTCENTx:0x41333Df9E7639188BBfca5522dC4844398Af9f9E,wXIAOx:0x076CF393E701839FC7a5832D2c68AaFA235682AE,wMEITx:0xad1b65C8556957cf23d1B5e9accdc449b415fA97,wNVDAx:0xa8ddb5Cd96b5222AFe198316E9A57CAA642850D5,wAAPLx:0x943BF64D566c32A2Bcd41AC92FB63C111cC9De8f
+CONF
+)
+fi
 
 # A keystore password is generated once and never replaced: replacing it orphans an enabled key.
 for svc in attestor-b keeper; do
@@ -181,6 +215,7 @@ keep_prev() {
 if want attestor-b; then keep_prev curb-attestor-b curb-attestor;      docker build -q -t curb-attestor:latest    /opt/curb/attestor; fi
 if want keeper;     then keep_prev curb-keeper curb-keeper;            docker build -q -t curb-keeper:latest      /opt/curb/keeper; fi
 if want w0;         then keep_prev curb-w0-observer curb-w0-observer;  docker build -q -t curb-w0-observer:latest /opt/curb/w0; fi
+if want pointer;    then keep_prev curb-pointer curb-pointer;          docker build -q -t curb-pointer:latest     /opt/curb/pointer; fi
 
 HARDEN=(--restart always --user "$CURB_UID:$CURB_UID" --read-only --tmpfs /tmp:size=16m
         --cap-drop ALL --security-opt no-new-privileges --pids-limit 256
@@ -233,13 +268,25 @@ docker run -d --name curb-w0-observer "${HARDEN[@]}" \
   -v /var/lib/curb/w0:/data curb-w0-observer:latest >/dev/null
 fi
 
-rm -rf /tmp/curb-src-attestor /tmp/curb-src-keeper /tmp/curb-src-w0
+# curb-pointer keeps no history outside /data (its outbox), so a plain replace is enough. 384m like the keeper:
+# the keystore's scrypt (ethers' default, N=2^17) needs about 128 MB on top of Node, and at 160m the first boot was
+# OOM-killed while encrypting the new key (6 Dec 2026; nothing was written, the keystore is write-once after it).
+if want pointer; then
+docker rm -f curb-pointer >/dev/null 2>&1 || true
+docker run -d --name curb-pointer "${HARDEN[@]}" \
+  --memory 384m --memory-swap 384m --cpus 0.5 \
+  --env-file /etc/curb/pointer.env --env-file /etc/curb/pointer.alerts.env --env-file /etc/curb/pointer.secret.env \
+  -v /var/lib/curb/pointer:/data -p 127.0.0.1:8093:8080 \
+  curb-pointer:latest >/dev/null
+fi
+
+rm -rf /tmp/curb-src-attestor /tmp/curb-src-keeper /tmp/curb-src-w0 /tmp/curb-src-pointer
 docker ps --filter name=curb- --format '{{.Names}}  {{.Status}}  {{.Image}}'
 REMOTE
 
 # Both writers must answer before the deploy is called done; the observer has no HTTP surface.
-for svc in "host B:8091:curb-attestor-b" "keeper:8092:curb-keeper"; do
-  case "$svc" in "host B:"*) want attestor-b || continue ;; "keeper:"*) want keeper || continue ;; esac
+for svc in "host B:8091:curb-attestor-b" "keeper:8092:curb-keeper" "pointer:8093:curb-pointer"; do
+  case "$svc" in "host B:"*) want attestor-b || continue ;; "keeper:"*) want keeper || continue ;; "pointer:"*) want pointer || continue ;; esac
   name="${svc%%:*}"; rest="${svc#*:}"; port="${rest%%:*}"; container="${rest#*:}"
   echo "==> waiting for $name to report healthy on $port"
   ok=""
