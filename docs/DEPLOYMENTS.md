@@ -745,6 +745,37 @@ byte-identical `sender.ts` (deploy.sh checks this) with the Builder Code `dd7u50
 - **Rollback:** `docker rm -f curb-pointer` on the box. The pointer contract needs nobody, so stopping the service
   only stops the observations.
 
+## MarketHoursOracle: one guarded oracle per Morpho xStock market — 13 Dec 2026
+
+`src/adapters/MarketHoursOracle.sol` ([docs/MARKETHOURS_ORACLE.md](MARKETHOURS_ORACLE.md)). Each one wraps the live
+MorphoChainlinkOracleV2 of one of the eight xStock/USDC markets on Morpho X Layer (`0xeb00C490E888286357dC5B0a35D37D9260D11Ab5`).
+It returns that oracle's price unchanged, and reverts only while MarketClock is watching AND:
+- MarketClock says shut and the feed has been still for 15 min; or
+- MarketClock says open and the feed has been still for 60 min; or
+- a multiplier blackout is running.
+It falls back to the live oracle when the clock is stale, after 120 h, or once the guardian switches it off.
+Nothing points at these oracles yet: using one means a new Morpho market, which a curator then allocates to.
+
+`script/DeployMarketHoursOracle.s.sol`, run by the lead with `curb-deployer` (`0x78a5…f809`, also each oracle's
+`GUARDIAN`). Blocks 78,419,364–78,419,370, 6,693,984 gas, 0.000134 OKB. All eight verified on Sourcify (exact match).
+The script checked every pinned address against Morpho's `idToMarketParams`, `BASE_FEED_1` and MarketClock's
+registry before signing, and read each oracle back after.
+
+| market | MarketHoursOracle | wraps (live oracle) |
+|---|---|---|
+| wSPYx | `0x4732D11Fee4FdD706dEac3Ef45Ba59f7F48B3545` | `0xB03Fa908cd4BaD0fa962929cdc53716Eff94b810` |
+| wQQQx | `0x06E8d050b296cAF65044F68950DFEF45B0ac4A9a` | `0x110e7de022cb034d017806AA97d9B69B2023A61c` |
+| wNVDAx | `0x99D1b2e1c7A469B28eEa25D3AA73A00AA7146EBe` | `0x787f5aCC336AFB68f72F125a5E20B0f0849E27dd` |
+| wCRCLx | `0x35013A05ea2a977D50fE2659df9F9F0044EB228D` | `0xd458331982c8B9396375da9181b2CA11461B1450` |
+| wGOOGLx | `0x9Af44fd97edC7D0c2BD311917c31813F4fca49b2` | `0x40d4877fEDdc2bbAD31B1F5c33E724e33C5bc41B` |
+| wSPCXx | `0x2e23bb99dE42c07B924E22FdD4E104902D487533` | `0xdcBE41153A5105C6e5da97907cCc6fdb6EEEA7e1` |
+| wAAPLx | `0x3Aa375F46C9363921FD1fB6Fa95Ce35D610A1896` | `0x585Af97E05c0403a21B35664aE56Faa006F96A1C` |
+| wTSLAx | `0xa00219dC4dd8D7EC919ea61de3EE6eDa180B0e55` | `0x6290DD1F38FEbAc7B85b9E317086E907303587c3` |
+
+- **Read back at 19:05Z, 13 Dec 2026 (a Sunday):** every one returned `check()` = (4 REFUSED_MARKET_SHUT, about 151,500 s,
+  1 CLOSED), `guardOff` false. The feeds last moved about 00:47Z Saturday. This is what the rule is for.
+- **Rollback:** none needed. Nothing uses them. The guardian's `switchOff()` makes any one of them a plain pass-through.
+
 ## Offchain services — Railway project `curb` — 14 Sept 2026
 
 Managed as code in `.railway/railway.ts` (`railway config plan` / `apply`). Region and restart policy below
