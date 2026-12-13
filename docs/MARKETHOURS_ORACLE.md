@@ -13,7 +13,68 @@ trading on X Layer, and while the issuer is shut nothing holds it to the frozen 
 For those hours a market will open new debt, or release collateral, at a price everyone knows is out of date. The
 lender only finds out what the collateral was worth at the reopen, when the feed moves in one step.
 
-<!-- REPLAY -->
+## Replayed against the eight live markets
+
+`script/morpho/replay.py` replays the rule below over every second of the eight markets' history: from their
+creation (4 Nov 2026; wAAPLx 5 Nov) to block 78,418,450 (Sun 13 Dec 2026, 18:44:46 UTC, during a closure). It
+uses only public data:
+
+- every Morpho event for the eight markets, read from chain logs;
+- every Chainlink round;
+- MarketClock's own views, sampled every 100 blocks, with each change found to the exact block.
+
+The output is [`artifacts/morpho-replay/replay-20261213.json`](../artifacts/morpho-replay/replay-20261213.json),
+with every transaction listed.
+
+**1,732 transactions would have reverted:** 1,554 borrows ($2,997,782) and 178 collateral withdrawals from
+positions with debt ($185,230). They came from 345 wallets.
+
+| Closure (UTC) | Borrows | USD | Collateral withdrawals | USD | Wallets |
+|---|---:|---:|---:|---:|---:|
+| Weekend, Sat 21 – Mon 23 Nov | 72 | 753,836 | 11 | 4 | 21 |
+| Thanksgiving, 26–27 Nov | 24 | 162,408 | 5 | 897 | 22 |
+| Black Friday early close, 27 Nov afternoon | 3 | 80,010 | 1 | 29 | 3 |
+| Weekend, 27–30 Nov | 70 | 527,396 | 9 | 75,738 | 40 |
+| Weekday nights, 30 Nov – 3 Dec (5 of 6 under rule 2) | 4 | 56,300 | 2 | 51,215 | 6 |
+| Weekend, 5–7 Dec | 106 | 391,458 | 125 | 54,163 | 34 |
+| Weekday night, 8 Dec (rule 2) | 9 | 1,488 | 0 | 0 | 3 |
+| Weekend, Sat 12 Dec – Sun 13 Dec 18:44 (still shut) | 1,266 | 1,024,886 | 25 | 3,185 | 258 |
+| **Total** | **1,554** | **2,997,782** | **178** | **185,230** | **345** |
+
+USD is rounded to the dollar, so a column can differ from its total by $1. Borrows are counted at $1 per USDC.
+Collateral is valued at the feed's price at the time, which during a closure is the frozen one. The table doesn't
+claim anyone lost money; it counts what the oracle would have stopped.
+
+This weekend, 1,240 of the 1,291 refused transactions came through one contract,
+`0xcd82c53a71398de427c7f664f15e9b41d0be0ccb`. It borrows on behalf of its users (235 wallets this weekend) and
+isn't verified on Sourcify.
+
+What the rule would not have stopped:
+
+- **Liquidations.** All 11 in the window happened while the oracle would have priced.
+- **Risk-reducing actions.** During refused hours there were 1,552 repays and 7,187 collateral deposits, and none
+  of them read the price.
+- **The reopen.** After every weekend in the window, the oracle would have priced again at the feed's first
+  update, at most 76 s after MarketClock saw the venue open (36 reopens measured).
+
+Limits of the replay:
+
+- MarketClock watched wNVDAx and wAAPLx from 4 Nov, and the other six from 14:27 UTC on Sat 21 Nov. Before that,
+  those six count as priced. Once watching, MarketClock's attestation was never more than 30 minutes old.
+- The Morpho API's transaction list was not used for the counts. It matched the chain exactly for seven markets,
+  but for wSPYx it stopped at 05:12 UTC on 8 Dec while the market kept trading. It was missing 10,254 wSPYx events.
+
+### Rule 2 at 60 minutes is too tight for two feeds
+
+15 of the refusals ($109,253) came from rule 2, with MarketClock saying open and the feed 60–101 minutes behind:
+14 in wSPYx during the overnight session and 1 in wAAPLx after hours. The wSPYx and wAAPLx feeds go quiet for over
+an hour on some nights while their venue is open. Over the window there were 34 such gaps in wAAPLx (the
+longest 197.6 min), 14 in wSPYx (110.1 min), 2 in wTSLAx (107.6 min) and 1 in wQQQx (61.0 min).
+
+A `STALE_WHEN_OPEN` of 4 hours (14,400 s) is longer than every one of those gaps. It would have refused none of
+the 15, and it still covers the reopen, where the feed is about 48 hours old. The eight reference oracles below
+were deployed with 60 minutes and are immutable. A curator who wants 4 hours deploys a new one, which costs about
+0.00002 OKB.
 
 ## What the oracle does
 
@@ -128,7 +189,7 @@ these oracles until someone creates a market with one.
 
 ## Open questions for curators
 
-- Are 15 min (shut), 60 min (open) and 120 h the right windows?
+- Are 15 min (shut), 60 min (open) and 120 h the right windows? The replay above suggests 4 hours for open.
 - Should liquidations wait during a closure, given that the feed is frozen anyway? Or would you rather keep the
   guard to the reopen (rule 2) and corporate actions (rule 3) only? Rule 1 can't be switched off on its own today;
   that would be a small change.
