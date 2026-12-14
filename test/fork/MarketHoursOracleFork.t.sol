@@ -76,6 +76,7 @@ contract MarketHoursOracleForkTest is Test {
             guardian,
             15 minutes,
             60 minutes,
+            4 hours,
             120 hours
         );
         (liveRound, liveAnswer,,,) = IChainlinkFeed(FEED).latestRoundData();
@@ -147,7 +148,9 @@ contract MarketHoursOracleForkTest is Test {
         console2.log("live oracle price():", IMorphoOracle(LIVE_ORACLE).price());
         assertEq(oracle.basePrice(), IMorphoOracle(LIVE_ORACLE).price(), "basePrice is the live oracle's");
         (bool ok, bytes memory ret) = address(oracle).staticcall(abi.encodeCall(MarketHoursOracle.price, ()));
-        assertEq(ok, v < MarketHoursOracle.Verdict.REFUSED_MARKET_SHUT, "price() agrees with check()");
+        bool refused = v == MarketHoursOracle.Verdict.REFUSED_MARKET_SHUT
+            || v == MarketHoursOracle.Verdict.REFUSED_FEED_BEHIND_MARKET || v == MarketHoursOracle.Verdict.REFUSED_BLACKOUT;
+        assertEq(ok, !refused, "price() agrees with check()");
         if (ok) assertEq(abi.decode(ret, (uint256)), IMorphoOracle(LIVE_ORACLE).price(), "same answer");
     }
 
@@ -191,6 +194,42 @@ contract MarketHoursOracleForkTest is Test {
         _feed(liveAnswer * 98 / 100, 5);
         vm.prank(borrower);
         MORPHO.borrow(mp, 1e6, 0, borrower, borrower);
+    }
+
+    /// The wSPYx and wAAPLx feeds go quiet for one to three hours on some nights while their venue is open. That
+    /// is not a reason to refuse: outside the regular session rule 2 waits four hours, not one.
+    function test_quiet_overnight_feed_still_borrows_but_a_quiet_regular_session_does_not() public {
+        _openPosition();
+        _clock(IMarketClock.Regime.OVERNIGHT, 5_000_000, false);
+        _feed(liveAnswer, 3 hours);
+        vm.prank(borrower);
+        MORPHO.borrow(mp, 1e6, 0, borrower, borrower);
+
+        _clock(IMarketClock.Regime.MARKET, 20_000_000, false);
+        _feed(liveAnswer, 61 minutes);
+        vm.prank(borrower);
+        vm.expectRevert(abi.encodeWithSelector(MarketHoursOracle.FeedBehindMarket.selector, W_NVDA, 61 minutes));
+        MORPHO.borrow(mp, 1e6, 0, borrower, borrower);
+    }
+
+    /// If the feed ever answered the live oracle but not this contract, the market must keep working as it
+    /// does today instead of freezing. Shown on a weekend, when a readable feed would mean a refusal.
+    function test_feed_that_denies_this_contract_does_not_freeze_the_market() public {
+        _openPosition();
+        _clock(IMarketClock.Regime.CLOSED, 0, false);
+        vm.clearMockedCalls();
+        _clock(IMarketClock.Regime.CLOSED, 0, false);
+        SelectiveFeed selective = new SelectiveFeed(LIVE_ORACLE, liveRound, liveAnswer, block.timestamp - 17 hours);
+        vm.etch(FEED, address(selective).code);
+
+        (MarketHoursOracle.Verdict v,,) = oracle.check();
+        assertEq(uint8(v), uint8(MarketHoursOracle.Verdict.PRICED_FEED_UNREADABLE));
+        assertEq(oracle.price(), IMorphoOracle(LIVE_ORACLE).price(), "still the live oracle's answer");
+        vm.prank(borrower);
+        MORPHO.borrow(mp, 1e6, 0, borrower, borrower);
+        vm.prank(liquidator);
+        vm.expectRevert(bytes("position is healthy")); // liquidate reached its health check: the oracle answered
+        MORPHO.liquidate(mp, borrower, 1e18, 0, "");
     }
 
     function test_issuer_cut_with_live_feed_changes_nothing() public {
@@ -246,5 +285,25 @@ contract MarketHoursOracleForkTest is Test {
         console2.log("live oracle price() gas:", baseGas);
         console2.log("guarded price() gas:", guardedGas);
         assertLt(guardedGas, baseGas + 60_000, "overhead stays small");
+    }
+}
+
+/// Stands in for the Chainlink feed when it answers one reader only, as a proxy with an access list would.
+contract SelectiveFeed {
+    address immutable ALLOWED;
+    uint80 immutable ROUND;
+    int256 immutable ANSWER;
+    uint256 immutable UPDATED_AT;
+
+    constructor(address allowed, uint80 round, int256 answer, uint256 updatedAt) {
+        ALLOWED = allowed;
+        ROUND = round;
+        ANSWER = answer;
+        UPDATED_AT = updatedAt;
+    }
+
+    function latestRoundData() external view returns (uint80, int256, uint256, uint256, uint80) {
+        require(msg.sender == ALLOWED, "No access");
+        return (ROUND, ANSWER, UPDATED_AT, UPDATED_AT, ROUND);
     }
 }

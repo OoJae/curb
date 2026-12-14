@@ -49,10 +49,49 @@ contract MockFeed is IChainlinkFeed {
     }
 }
 
+/// A feed that denies this reader, as a Chainlink proxy with an access controller would.
+contract RevertingFeed {
+    function latestRoundData() external pure returns (uint80, int256, uint256, uint256, uint80) {
+        revert("No access");
+    }
+}
+
+/// A feed that answers with four words instead of five.
+contract ShortFeed {
+    fallback() external {
+        assembly {
+            mstore(0x00, 1)
+            mstore(0x20, 2)
+            mstore(0x40, 3)
+            mstore(0x60, 4)
+            return(0x00, 0x80)
+        }
+    }
+}
+
+/// A feed that answers correctly but only after spending `burn` gas, so a read starved of gas fails.
+contract HungryFeed {
+    uint256 public updatedAt;
+    uint256 public burn;
+
+    function set(uint256 updatedAt_, uint256 burn_) external {
+        updatedAt = updatedAt_;
+        burn = burn_;
+    }
+
+    function latestRoundData() external view returns (uint80, int256, uint256, uint256, uint80) {
+        uint256 start = gasleft();
+        uint256 target = burn;
+        while (start - gasleft() < target) {}
+        return (1, 12_864_176_172, updatedAt, updatedAt, 1);
+    }
+}
+
 contract MarketHoursOracleTest is Test {
     uint256 constant T0 = 1_797_000_000; // Fri 11 Dec 2026, mid-session
     uint256 constant SHUT = 15 minutes;
     uint256 constant OPEN = 60 minutes;
+    uint256 constant OFF = 4 hours;
     uint256 constant MAX = 120 hours;
 
     MockClock clock;
@@ -77,9 +116,32 @@ contract MarketHoursOracleTest is Test {
         internal
         returns (MarketHoursOracle)
     {
+        return _deployWindows(b, f, g, s, o, OFF, m);
+    }
+
+    function _deployWindows(address b, address f, address g, uint256 s, uint256 o, uint256 off, uint256 m)
+        internal
+        returns (MarketHoursOracle)
+    {
         return new MarketHoursOracle(
-            IMorphoOracle(b), IChainlinkFeed(f), IMarketClock(address(clock)), w, g, s, o, m
+            IMorphoOracle(b), IChainlinkFeed(f), IMarketClock(address(clock)), w, g, s, o, off, m
         );
+    }
+
+    function _refused(MarketHoursOracle.Verdict v) internal pure returns (bool) {
+        return v == MarketHoursOracle.Verdict.REFUSED_MARKET_SHUT
+            || v == MarketHoursOracle.Verdict.REFUSED_FEED_BEHIND_MARKET
+            || v == MarketHoursOracle.Verdict.REFUSED_BLACKOUT;
+    }
+
+    /// An oracle over a stand-in feed, with a base oracle that names that feed.
+    function _deployOver(address f) internal returns (MarketHoursOracle o, MockBaseOracle b) {
+        b = new MockBaseOracle(f);
+        o = _deploy(address(b), f, guardian, SHUT, OPEN, MAX);
+    }
+
+    function _priceWithGas(MarketHoursOracle o, uint256 gas_) internal view returns (bool ok, bytes memory ret) {
+        (ok, ret) = address(o).staticcall{gas: gas_}(abi.encodeCall(MarketHoursOracle.price, ()));
     }
 
     /// Feed last moved `age` seconds ago. Clock attestations stay fresh (MockClock never goes stale by itself).
@@ -178,13 +240,50 @@ contract MarketHoursOracleTest is Test {
         oracle.price();
     }
 
+    /// Outside the regular session the feeds update far less often, so rule 2 waits STALE_OFF_HOURS there.
+    function test_off_hours_use_their_own_longer_window() public {
+        IMarketClock.Regime[2] memory sessions = [IMarketClock.Regime.OVERNIGHT, IMarketClock.Regime.EXTENDED];
+        for (uint256 i; i < 2; ++i) {
+            clock.set(w, sessions[i], 5_000_000);
+            _age(OPEN); // an hour of quiet would refuse in the regular session; here it prices
+            assertEq(oracle.price(), base.price());
+            _age(OFF - 1);
+            assertEq(oracle.price(), base.price());
+            _age(OFF);
+            vm.expectRevert(abi.encodeWithSelector(MarketHoursOracle.FeedBehindMarket.selector, w, OFF));
+            oracle.price();
+        }
+        // The same quiet hour in the regular session refuses.
+        clock.set(w, IMarketClock.Regime.MARKET, 20_000_000);
+        _age(OPEN);
+        vm.expectRevert(abi.encodeWithSelector(MarketHoursOracle.FeedBehindMarket.selector, w, OPEN));
+        oracle.price();
+    }
+
     function test_rule_two_can_be_disabled() public {
-        MarketHoursOracle o = _deploy(address(base), address(feed), guardian, SHUT, 0, MAX);
+        MarketHoursOracle o = _deployWindows(address(base), address(feed), guardian, SHUT, 0, 0, MAX);
         _age(48 hours);
+        assertEq(o.price(), base.price());
+        clock.set(w, IMarketClock.Regime.OVERNIGHT, 5_000_000);
         assertEq(o.price(), base.price());
         clock.set(w, IMarketClock.Regime.CLOSED, 0);
         vm.expectRevert(abi.encodeWithSelector(MarketHoursOracle.MarketShut.selector, w, 48 hours));
         o.price();
+    }
+
+    function test_rule_two_can_be_disabled_for_one_session_only() public {
+        MarketHoursOracle regularOnly = _deployWindows(address(base), address(feed), guardian, SHUT, OPEN, 0, MAX);
+        MarketHoursOracle offHoursOnly = _deployWindows(address(base), address(feed), guardian, SHUT, 0, OFF, MAX);
+        _age(48 hours);
+        // Regular session.
+        vm.expectRevert(abi.encodeWithSelector(MarketHoursOracle.FeedBehindMarket.selector, w, 48 hours));
+        regularOnly.price();
+        assertEq(offHoursOnly.price(), base.price());
+        // Overnight session.
+        clock.set(w, IMarketClock.Regime.OVERNIGHT, 5_000_000);
+        assertEq(regularOnly.price(), base.price());
+        vm.expectRevert(abi.encodeWithSelector(MarketHoursOracle.FeedBehindMarket.selector, w, 48 hours));
+        offHoursOnly.price();
     }
 
     // --- rule 3: corporate-action blackout -----------------------------------------------------------------
@@ -228,6 +327,113 @@ contract MarketHoursOracleTest is Test {
         assertEq(oracle.price(), base.price());
     }
 
+    // --- a feed this contract cannot read: price, never freeze ---------------------------------------------
+
+    function _assertUnreadableFeedPrices(address f) internal {
+        (MarketHoursOracle o, MockBaseOracle b) = _deployOver(f);
+        // A weekend: with a readable feed this would refuse.
+        clock.set(w, IMarketClock.Regime.CLOSED, 0);
+        assertEq(o.price(), b.price());
+        (MarketHoursOracle.Verdict v, uint256 age, IMarketClock.Regime r) = o.check();
+        assertEq(uint8(v), uint8(MarketHoursOracle.Verdict.PRICED_FEED_UNREADABLE));
+        assertEq(age, 0);
+        assertEq(uint8(r), uint8(IMarketClock.Regime.CLOSED));
+        assertTrue(o.isPricing());
+        // Also through a blackout and at a reopen.
+        clock.setBlackout(w, true);
+        clock.set(w, IMarketClock.Regime.OVERNIGHT, 5_000_000);
+        assertEq(o.price(), b.price());
+        // The guardian's switch still reports cleanly.
+        vm.prank(guardian);
+        o.switchOff();
+        (v, age,) = o.check();
+        assertEq(uint8(v), uint8(MarketHoursOracle.Verdict.PRICED_GUARD_OFF));
+        assertEq(age, 0);
+    }
+
+    function test_feed_that_reverts_for_this_reader_prices() public {
+        _assertUnreadableFeedPrices(address(new RevertingFeed()));
+    }
+
+    function test_feed_that_answers_too_short_prices() public {
+        _assertUnreadableFeedPrices(address(new ShortFeed()));
+    }
+
+    function test_feed_address_without_code_prices() public {
+        _assertUnreadableFeedPrices(makeAddr("no code here"));
+    }
+
+    /// A feed that needs more gas than the read is ever given is unreadable for every caller alike.
+    function test_feed_that_needs_more_than_the_allowance_prices() public {
+        HungryFeed hungry = new HungryFeed();
+        hungry.set(block.timestamp - 17 hours, 150_000);
+        (MarketHoursOracle o, MockBaseOracle b) = _deployOver(address(hungry));
+        clock.set(w, IMarketClock.Regime.CLOSED, 0);
+        assertEq(o.price(), b.price());
+        (MarketHoursOracle.Verdict v,,) = o.check();
+        assertEq(uint8(v), uint8(MarketHoursOracle.Verdict.PRICED_FEED_UNREADABLE));
+    }
+
+    /// The fallback above must not be something a caller can force. A weekend with a working feed refuses;
+    /// sending the call with too little gas for the feed read must revert too, never return a price.
+    function testFuzz_starving_the_feed_read_never_switches_the_guard_off(uint256 gas_, uint256 burn) public {
+        burn = bound(burn, 0, 90_000); // within the read's allowance: at full gas this feed always answers
+        gas_ = bound(gas_, 5_000, 600_000);
+        HungryFeed hungry = new HungryFeed();
+        hungry.set(block.timestamp - 17 hours, burn);
+        (MarketHoursOracle o,) = _deployOver(address(hungry));
+        clock.set(w, IMarketClock.Regime.CLOSED, 0);
+
+        (bool ok, bytes memory ret) = _priceWithGas(o, gas_);
+        assertFalse(ok, "a starved read must not price");
+        if (gas_ >= 400_000) {
+            assertEq(bytes4(ret), MarketHoursOracle.MarketShut.selector, "with enough gas the refusal is the rule's");
+        }
+    }
+
+    /// The hardest case for the gas floor: a feed that needs almost the whole allowance, and a caller who
+    /// sends just about enough gas for the floor. Swept in small steps, there is no amount of gas at which the
+    /// read is starved and still counted as the feed's own failure.
+    function test_gas_floor_leaves_no_window_at_the_boundary() public {
+        HungryFeed hungry = new HungryFeed();
+        hungry.set(block.timestamp - 17 hours, 96_000);
+        (MarketHoursOracle o,) = _deployOver(address(hungry));
+        clock.set(w, IMarketClock.Regime.CLOSED, 0);
+
+        (bool ok, bytes memory ret) = _priceWithGas(o, 1_000_000);
+        assertFalse(ok);
+        assertEq(bytes4(ret), MarketHoursOracle.MarketShut.selector, "at full gas this feed is read and the rule refuses");
+
+        uint256 notEnoughGas;
+        uint256 ruleRefusals;
+        for (uint256 g = 60_000; g <= 200_000; g += 200) {
+            (ok, ret) = _priceWithGas(o, g);
+            assertFalse(ok, "never priced");
+            if (bytes4(ret) == MarketHoursOracle.NotEnoughGas.selector) ++notEnoughGas;
+            if (bytes4(ret) == MarketHoursOracle.MarketShut.selector) ++ruleRefusals;
+        }
+        assertGt(notEnoughGas, 0, "the sweep crossed the floor");
+        assertGt(ruleRefusals, 0, "and reached gas at which the read succeeds");
+    }
+
+    function test_failed_read_with_too_little_gas_reverts_not_enough_gas() public {
+        (MarketHoursOracle o, MockBaseOracle b) = _deployOver(address(new RevertingFeed()));
+        clock.set(w, IMarketClock.Regime.CLOSED, 0);
+        (bool ok, bytes memory ret) = _priceWithGas(o, 80_000);
+        assertFalse(ok);
+        assertEq(bytes4(ret), MarketHoursOracle.NotEnoughGas.selector);
+        (ok, ret) = _priceWithGas(o, 300_000);
+        assertTrue(ok);
+        assertEq(abi.decode(ret, (uint256)), b.price());
+    }
+
+    /// A read that succeeds needs no headroom: ordinary calls are not asked to carry extra gas.
+    function test_successful_read_needs_no_gas_headroom() public view {
+        (bool ok, bytes memory ret) = _priceWithGas(oracle, 60_000);
+        assertTrue(ok);
+        assertEq(abi.decode(ret, (uint256)), base.price());
+    }
+
     // --- guardian ------------------------------------------------------------------------------------------
 
     function test_guardian_switches_off_once_and_for_good() public {
@@ -268,13 +474,13 @@ contract MarketHoursOracleTest is Test {
 
     function test_constructor_rejects_zero_addresses() public {
         vm.expectRevert(MarketHoursOracle.ZeroAddress.selector);
-        new MarketHoursOracle(IMorphoOracle(address(0)), feed, clock, w, guardian, SHUT, OPEN, MAX);
+        new MarketHoursOracle(IMorphoOracle(address(0)), feed, clock, w, guardian, SHUT, OPEN, OFF, MAX);
         vm.expectRevert(MarketHoursOracle.ZeroAddress.selector);
-        new MarketHoursOracle(base, IChainlinkFeed(address(0)), clock, w, guardian, SHUT, OPEN, MAX);
+        new MarketHoursOracle(base, IChainlinkFeed(address(0)), clock, w, guardian, SHUT, OPEN, OFF, MAX);
         vm.expectRevert(MarketHoursOracle.ZeroAddress.selector);
-        new MarketHoursOracle(base, feed, IMarketClock(address(0)), w, guardian, SHUT, OPEN, MAX);
+        new MarketHoursOracle(base, feed, IMarketClock(address(0)), w, guardian, SHUT, OPEN, OFF, MAX);
         vm.expectRevert(MarketHoursOracle.ZeroAddress.selector);
-        new MarketHoursOracle(base, feed, clock, address(0), guardian, SHUT, OPEN, MAX);
+        new MarketHoursOracle(base, feed, clock, address(0), guardian, SHUT, OPEN, OFF, MAX);
     }
 
     function test_constructor_rejects_bad_windows() public {
@@ -286,6 +492,10 @@ contract MarketHoursOracleTest is Test {
         _deploy(address(base), address(feed), guardian, SHUT, SHUT - 1, MAX); // open stricter than shut
         vm.expectRevert(MarketHoursOracle.BadWindows.selector);
         _deploy(address(base), address(feed), guardian, SHUT, MAX, MAX); // max pause must exceed rule 2
+        vm.expectRevert(MarketHoursOracle.BadWindows.selector);
+        _deployWindows(address(base), address(feed), guardian, SHUT, OPEN, SHUT - 1, MAX); // off-hours stricter than shut
+        vm.expectRevert(MarketHoursOracle.BadWindows.selector);
+        _deployWindows(address(base), address(feed), guardian, SHUT, OPEN, MAX, MAX); // max pause must exceed it too
     }
 
     function test_constructor_rejects_a_feed_base_does_not_use() public {
@@ -313,7 +523,7 @@ contract MarketHoursOracleTest is Test {
         if (blackout) return MarketHoursOracle.Verdict.REFUSED_BLACKOUT;
         bool shut = regime == 1 || cap == 0 || halted;
         if (shut) return age >= SHUT ? MarketHoursOracle.Verdict.REFUSED_MARKET_SHUT : MarketHoursOracle.Verdict.PRICED;
-        if (age >= OPEN) return MarketHoursOracle.Verdict.REFUSED_FEED_BEHIND_MARKET;
+        if (age >= (regime == 4 ? OPEN : OFF)) return MarketHoursOracle.Verdict.REFUSED_FEED_BEHIND_MARKET;
         return MarketHoursOracle.Verdict.PRICED;
     }
 
@@ -334,10 +544,10 @@ contract MarketHoursOracleTest is Test {
 
         MarketHoursOracle.Verdict v = _verdict();
         assertEq(uint8(v), uint8(_spec(regime, cap, blackout, halted, age)), "check() vs spec");
-        assertEq(oracle.isPricing(), v < MarketHoursOracle.Verdict.REFUSED_MARKET_SHUT, "isPricing vs check");
+        assertEq(oracle.isPricing(), !_refused(v), "isPricing vs check");
 
         (bool ok, bytes memory ret) = address(oracle).staticcall(abi.encodeCall(MarketHoursOracle.price, ()));
-        if (v < MarketHoursOracle.Verdict.REFUSED_MARKET_SHUT) {
+        if (!_refused(v)) {
             assertTrue(ok, "priced verdict must price");
             assertEq(abi.decode(ret, (uint256)), base.price(), "priced answer is BASE's");
         } else {
@@ -366,7 +576,7 @@ contract MarketHoursOracleRealClockTest is Test {
         clock.registerAsset(w, address(raw), bytes4("XNAS"), 1);
         feed = new MockFeed();
         base = new MockBaseOracle(address(feed));
-        oracle = new MarketHoursOracle(base, feed, clock, w, address(0), 15 minutes, 60 minutes, 120 hours);
+        oracle = new MarketHoursOracle(base, feed, clock, w, address(0), 15 minutes, 60 minutes, 4 hours, 120 hours);
     }
 
     function _attest(IMarketClock.Regime r, uint128 cap) internal {

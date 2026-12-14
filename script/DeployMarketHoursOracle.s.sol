@@ -28,10 +28,14 @@ interface IBaseFeedOne {
 /// Guardian: MarketClock's admin by default (GUARDIAN env to override, `0x0` for none). The guardian can only switch
 /// a guard off, which makes that oracle return its market's live answer unchanged; it can never make one refuse.
 ///
+/// Windows: 15 minutes while shut, 60 minutes in the regular session, 4 hours in the extended and overnight
+/// sessions, 120 hours at most. The replay in docs/MARKETHOURS_ORACLE.md is where those come from. Override any of
+/// them, in seconds, with STALE_WHEN_SHUT, STALE_WHEN_OPEN, STALE_OFF_HOURS and MAX_PAUSE.
+///
 ///   Dry run (no account, nothing signed):
 ///     forge script script/DeployMarketHoursOracle.s.sol --rpc-url xlayer --sender 0x78a5955b433988198bccA2E8bdC671444798f809
 ///   Deploy (the lead only):
-///     ... --account curb-deployer --password-file ~/.foundry/curb-secrets/<deployer file> \
+///     ... --account curb-deployer --password-file ~/.foundry/curb-secrets/curb-deployer.password \
 ///       --broadcast --verify --verifier sourcify
 ///
 /// No Builder Code, for the reason in DeployStatus.s.sol: a deployment's data is initcode, not calldata.
@@ -41,9 +45,12 @@ contract DeployMarketHoursOracle is Script {
     address constant CLOCK = 0x160Dc415902971a7a9B5ade7f43005b36FE5B09b;
     address constant USDC = 0xB6CEceAB302E2E4948951eE7843FC24E92933061;
 
-    uint256 constant STALE_WHEN_SHUT = 15 minutes;
-    uint256 constant STALE_WHEN_OPEN = 60 minutes;
-    uint256 constant MAX_PAUSE = 120 hours;
+    struct Windows {
+        uint256 shut;
+        uint256 open;
+        uint256 offHours;
+        uint256 maxPause;
+    }
 
     struct M {
         string name;
@@ -83,6 +90,12 @@ contract DeployMarketHoursOracle is Script {
     function run() external returns (address[8] memory deployed) {
         require(msg.sender == DEPLOYER, "run with --sender 0x78a5955b433988198bccA2E8bdC671444798f809");
         address guardian = vm.envOr("GUARDIAN", DEPLOYER);
+        Windows memory win = Windows({
+            shut: vm.envOr("STALE_WHEN_SHUT", uint256(15 minutes)),
+            open: vm.envOr("STALE_WHEN_OPEN", uint256(60 minutes)),
+            offHours: vm.envOr("STALE_OFF_HOURS", uint256(4 hours)),
+            maxPause: vm.envOr("MAX_PAUSE", uint256(120 hours))
+        });
         M[8] memory m = _markets();
         _preflight(m);
 
@@ -95,15 +108,16 @@ contract DeployMarketHoursOracle is Script {
                     IMarketClock(CLOCK),
                     m[i].wrapper,
                     guardian,
-                    STALE_WHEN_SHUT,
-                    STALE_WHEN_OPEN,
-                    MAX_PAUSE
+                    win.shut,
+                    win.open,
+                    win.offHours,
+                    win.maxPause
                 )
             );
         }
         vm.stopBroadcast();
 
-        _readBack(m, deployed, guardian);
+        _readBack(m, deployed, guardian, win);
     }
 
     /// @dev Every pinned address must be what Morpho, the oracle and MarketClock say it is before anything is signed.
@@ -121,9 +135,14 @@ contract DeployMarketHoursOracle is Script {
         }
     }
 
-    function _readBack(M[8] memory m, address[8] memory deployed, address guardian) internal view {
+    function _readBack(M[8] memory m, address[8] memory deployed, address guardian, Windows memory win)
+        internal
+        view
+    {
         console2.log("block / timestamp:", block.number, block.timestamp);
         console2.log("guardian:", guardian);
+        console2.log("windows (s): shut / open / off-hours:", win.shut, win.open, win.offHours);
+        console2.log("max pause (s):", win.maxPause);
         console2.log("market   oracle   verdict  feedAge(s)  regime");
         for (uint256 i; i < 8; ++i) {
             MarketHoursOracle o = MarketHoursOracle(deployed[i]);
@@ -132,8 +151,8 @@ contract DeployMarketHoursOracle is Script {
             require(address(o.CLOCK()) == CLOCK && o.WRAPPER() == m[i].wrapper, "clock/wrapper");
             require(o.GUARDIAN() == guardian && !o.guardOff(), "guardian");
             require(
-                o.STALE_WHEN_SHUT() == STALE_WHEN_SHUT && o.STALE_WHEN_OPEN() == STALE_WHEN_OPEN
-                    && o.MAX_PAUSE() == MAX_PAUSE,
+                o.STALE_WHEN_SHUT() == win.shut && o.STALE_WHEN_OPEN() == win.open
+                    && o.STALE_OFF_HOURS() == win.offHours && o.MAX_PAUSE() == win.maxPause,
                 "windows"
             );
             require(o.basePrice() == IMorphoOracle(m[i].oracle).price(), "basePrice is not the live answer");

@@ -747,6 +747,8 @@ byte-identical `sender.ts` (deploy.sh checks this) with the Builder Code `dd7u50
 
 ## MarketHoursOracle: one guarded oracle per Morpho xStock market — 13 Dec 2026
 
+**Superseded on 14 Dec 2026 by the second version (next section).** These eight stay on chain and still answer.
+
 `src/adapters/MarketHoursOracle.sol` ([docs/MARKETHOURS_ORACLE.md](MARKETHOURS_ORACLE.md)). Each one wraps the live
 MorphoChainlinkOracleV2 of one of the eight xStock/USDC markets on Morpho X Layer (`0xeb00C490E888286357dC5B0a35D37D9260D11Ab5`).
 It returns that oracle's price unchanged, and reverts only while MarketClock is watching AND:
@@ -774,6 +776,40 @@ registry before signing, and read each oracle back after.
 
 - **Read back at 19:05Z, 13 Dec 2026 (a Sunday):** every one returned `check()` = (4 REFUSED_MARKET_SHUT, about 151,500 s,
   1 CLOSED), `guardOff` false. The feeds last moved about 00:47Z Saturday. This is what the rule is for.
+- **Rollback:** none needed. Nothing uses them. The guardian's `switchOff()` makes any one of them a plain pass-through.
+
+## MarketHoursOracle, second version: two windows for rule 2, and a fallback for an unreadable feed — 14 Dec 2026
+
+Eight new oracles, one per market, replace the eight of 13 Dec as the ones to use
+([docs/MARKETHOURS_ORACLE.md](MARKETHOURS_ORACLE.md)). The first eight stay on chain. Nothing pointed at them, so
+nothing had to move. What changed in the contract:
+- **Rule 2 has two windows.** MarketClock says open and the feed has been still for 60 min in the regular session,
+  or for 4 h in the extended and overnight sessions (`STALE_OFF_HOURS`). Replayed, the single 60-minute window
+  refused 15 transactions on nights when the feeds were only slow.
+- **A feed the oracle cannot read no longer stops it.** It prices instead (`check()` verdict 7). A gas floor
+  (`NotEnoughGas`) stops a caller from forcing that by starving the read.
+- Rules 1 and 3, the 120 h limit and the guardian's one-way switch are unchanged.
+
+`script/DeployMarketHoursOracle.s.sol`, run by the lead with `curb-deployer` (`0x78a5…f809`, also each oracle's
+`GUARDIAN`). Blocks 78,438,279–78,438,285 (00:15:15–00:15:21Z), nonces 63–70, 7,088,144 gas, 0.000142 OKB. All eight
+verified on Sourcify (exact match, creation and runtime). Windows: `STALE_WHEN_SHUT` 900 s, `STALE_WHEN_OPEN`
+3,600 s, `STALE_OFF_HOURS` 14,400 s, `MAX_PAUSE` 432,000 s.
+
+| market | MarketHoursOracle (second version) | wraps (live oracle) | deploy tx |
+|---|---|---|---|
+| wSPYx | `0x75C4abb4801Bbf433c268ABA9F5421Ee7c8e8DfA` | `0xB03Fa908cd4BaD0fa962929cdc53716Eff94b810` | `0xa009f1a6b8ac4f556bbcc3cb83c0ce5f31d1fe4e96ffc3f911f82bec985182cf` |
+| wQQQx | `0x1A3eefEb9a14872d552E2441cA97d46ab514AB75` | `0x110e7de022cb034d017806AA97d9B69B2023A61c` | `0xb2fd7cfcd089fbef86f3c874076a0cb7688839164cfbc7ed4520598b3a17f469` |
+| wNVDAx | `0xDCE0D614343b36E015eB792cAf3Fc1111928556a` | `0x787f5aCC336AFB68f72F125a5E20B0f0849E27dd` | `0xed9167f7bf6997278334cdde73c99fb31ed41b35ea86e4e312a8bceddfec51ba` |
+| wCRCLx | `0x392b04f7E5515d8eF9713008C40c25161BebcCB8` | `0xd458331982c8B9396375da9181b2CA11461B1450` | `0x82922e950b4340d74d5ec7396924e613b565ef28269b2cdf98a42b9dc54bd6af` |
+| wGOOGLx | `0xf2801daF033aaAa65c8485B48f7C4229288D51F5` | `0x40d4877fEDdc2bbAD31B1F5c33E724e33C5bc41B` | `0xffd4f85c92b3c0c79b216bfb82560f8fb659db29118fe2492c7c0ba72bd88df6` |
+| wSPCXx | `0x96f72D0B8e649939D967B5Dda1ec6fF8896B0ED0` | `0xdcBE41153A5105C6e5da97907cCc6fdb6EEEA7e1` | `0x45190b4080a174b0de9c0661df01fbaff6fcf621f99ce07e51c286f43375079a` |
+| wAAPLx | `0x384c0320d2bC3b94d01b34616d7A2330d155Fd11` | `0x585Af97E05c0403a21B35664aE56Faa006F96A1C` | `0x285d054248fa6c91bcb5a7f38d5fdcc446c469d4b793c5b4d3417f5f73c473a6` |
+| wTSLAx | `0xaf4CdB1868e465041F2a53b35ceF8E7870DFF863` | `0x6290DD1F38FEbAc7B85b9E317086E907303587c3` | `0x878ad2a273562b00a52ef1c16adaf49c03b8bb712391679641434600bdeec9b4` |
+
+- **Read back at 00:28:45Z, 14 Dec 2026 (block 78,439,089; Sunday evening in New York, venue still shut):** on every
+  one, `BASE`, `FEED`, `CLOCK`, `WRAPPER`, `GUARDIAN` and the four windows equal what the script was given;
+  `guardOff` is false; `basePrice()` equals the live oracle's `price()`; `check()` = (4 REFUSED_MARKET_SHUT,
+  170,904–176,882 s, 1 CLOSED); and `price()` reverts `MarketShut` with that same feed age.
 - **Rollback:** none needed. Nothing uses them. The guardian's `switchOff()` makes any one of them a plain pass-through.
 
 ## Offchain services — Railway project `curb` — 14 Sept 2026

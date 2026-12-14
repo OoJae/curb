@@ -6,7 +6,10 @@ Rule replayed (per market, per second):
     price() = existing MorphoChainlinkOracleV2 price, EXCEPT it reverts when
     MarketClock.regime(wrapper) != UNKNOWN and any of
       A  clock says shut  and feed age >= 15 min                 ("MarketShut")
-      B  clock says open  and feed age >= 60 min                 ("FeedBehindMarket")
+      B  clock says open  and feed age >= 60 min in the regular session (regime MARKET), or
+         >= --offhours-max-age-s in the extended and overnight sessions  ("FeedBehindMarket")
+         (the deployed windows are 60 min and 4 h: run with --offhours-max-age-s 14400;
+         the default, 3600, is the first version's single 60-minute window)
       C  MarketClock.isInMultiplierBlackout(wrapper)
     and it never reverts when feed age > 120 h.
     shut = regime == CLOSED or primaryCapNow == 0 or stateOf.halted; open = not shut.
@@ -77,7 +80,8 @@ NA = len(MARKETS)
 
 # Rule parameters (seconds)
 SHUT_MIN_AGE = 15 * 60
-OPEN_MAX_AGE = 60 * 60
+OPEN_MAX_AGE = 60 * 60       # rule B in the regular session (regime MARKET)
+OFFHOURS_MAX_AGE = 60 * 60   # rule B in the extended and overnight sessions (--offhours-max-age-s)
 FAILOPEN_AGE = 120 * 3600
 MAX_ATTESTATION_AGE = 30 * 60
 BLACKOUT_WINDOW = 15 * 60
@@ -754,16 +758,32 @@ def blackouts(grid, i):
 # --------------------------------------------------------------------------- guard model
 
 
-def guard_intervals(U, segs, bos, t0, t1):
+def regime_changes(grid, i):
+    """(ts, stored regime) at each grid sample where asset i's stored regime differs from the
+    sample before. Used only to tell the regular session (MARKET) from the others inside an
+    open segment, so a change is placed to the grid step (about 100 s)."""
+    out = []
+    for b, ts, assets in grid:
+        rs = assets[i][0]
+        if not out or out[-1][1] != rs:
+            out.append((ts, rs))
+    return out
+
+
+def guard_intervals(U, segs, bos, t0, t1, reg=None):
     """Elementary intervals [a, b) in [t0, t1) with the set of active rules."""
     starts = [s[0] for s in segs]
     pts = {t0, t1}
+    reg_t = [x[0] for x in reg] if reg else []
+    for p in reg_t:
+        if t0 < p < t1:
+            pts.add(p)
     lo = bisect.bisect_right(U, t0) - 1
     for k in range(max(lo, 0), len(U)):
         u = U[k]
         if u > t1:
             break
-        for p in (u, u + SHUT_MIN_AGE, u + OPEN_MAX_AGE, u + FAILOPEN_AGE + 1):
+        for p in (u, u + SHUT_MIN_AGE, u + OPEN_MAX_AGE, u + OFFHOURS_MAX_AGE, u + FAILOPEN_AGE + 1):
             if t0 < p < t1:
                 pts.add(p)
     for s in segs:
@@ -784,8 +804,13 @@ def guard_intervals(U, segs, bos, t0, t1):
         if age is not None and age <= FAILOPEN_AGE and c != "U":
             if c == "S" and age >= SHUT_MIN_AGE:
                 rules += "A"
-            if c == "O" and age >= OPEN_MAX_AGE:
-                rules += "B"
+            if c == "O":
+                lim = OPEN_MAX_AGE
+                if reg:
+                    j = bisect.bisect_right(reg_t, a) - 1
+                    lim = OPEN_MAX_AGE if (j >= 0 and reg[j][1] == 4) else OFFHOURS_MAX_AGE
+                if lim and age >= lim:
+                    rules += "B"
             if any(x <= a < y for x, y in bos):
                 rules += "C"
         if rules:
@@ -1239,7 +1264,7 @@ def analyse(args, rpc, cache, meta, rounds, grid, transitions, bad_end, prober, 
                 big.append(info)
 
         # ---- guard intervals
-        elem = guard_intervals(U, segs, bos, t0, t_end)
+        elem = guard_intervals(U, segs, bos, t0, t_end, regime_changes(grid, i))
         merged = merge_guard(elem)
         rule_total = Counter()
         for a, b, r in elem:
@@ -1528,7 +1553,15 @@ def main():
     ap.add_argument("--refresh-head", action="store_true")
     ap.add_argument("--to-block", type=int, default=0)
     ap.add_argument("--no-gap-samples", action="store_true", help="skip direct clock samples in gaps (testing)")
+    ap.add_argument("--shut-min-age-s", type=int, default=SHUT_MIN_AGE, help="rule A: feed age while shut")
+    ap.add_argument("--open-max-age-s", type=int, default=OPEN_MAX_AGE,
+                    help="rule B: feed age while open in the regular session")
+    ap.add_argument("--offhours-max-age-s", type=int, default=OFFHOURS_MAX_AGE,
+                    help="rule B: feed age while open in the extended and overnight sessions")
     args = ap.parse_args()
+    g = globals()
+    g["SHUT_MIN_AGE"], g["OPEN_MAX_AGE"] = args.shut_min_age_s, args.open_max_age_s
+    g["OFFHOURS_MAX_AGE"] = args.offhours_max_age_s
 
     cache = Cache(args.cache)
     rpc = RPC(args.rpc, rps=args.rps, workers=args.workers)
@@ -1567,6 +1600,7 @@ def main():
         "grid_first_block": grid[0][0], "grid_first_utc": iso(grid[0][1]),
         "probes_cached": len(prober.data),
         "rule": {"A_shut_min_age_s": SHUT_MIN_AGE, "B_open_max_age_s": OPEN_MAX_AGE,
+                 "B_offhours_max_age_s": OFFHOURS_MAX_AGE,
                  "failopen_age_s": FAILOPEN_AGE, "max_attestation_age_s": MAX_ATTESTATION_AGE,
                  "blackout_window_s": BLACKOUT_WINDOW},
         "attestation_spacing": diag,

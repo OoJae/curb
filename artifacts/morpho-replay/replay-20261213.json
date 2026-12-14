@@ -56485,15 +56485,14 @@
     ]
    },
    "guard": {
-    "total_hours": 205.4575,
+    "total_hours": 200.5719,
     "hours_by_rule": {
      "A": 200.5536,
-     "B": 4.9039
+     "B": 0.0183
     },
     "hours_in_intervals_ge_6h": 198.5994,
     "hours_in_intervals_lt_6h_by_rule": {
-     "A": 1.9725,
-     "B": 4.8856
+     "A": 1.9725
     },
     "intervals": [
      {
@@ -56513,15 +56512,6 @@
       "hours": 0.0131,
       "rules_s": {
        "A": 47
-      }
-     },
-     {
-      "start": "2026-11-24T05:00:52Z",
-      "end": "2026-11-24T05:05:24Z",
-      "start_et": "Tue 2026-11-24 00:00 ET",
-      "hours": 0.0756,
-      "rules_s": {
-       "B": 272
       }
      },
      {
@@ -56581,24 +56571,6 @@
       }
      },
      {
-      "start": "2026-11-30T05:14:08Z",
-      "end": "2026-11-30T05:27:11Z",
-      "start_et": "Mon 2026-11-30 00:14 ET",
-      "hours": 0.2175,
-      "rules_s": {
-       "B": 783
-      }
-     },
-     {
-      "start": "2026-11-30T07:42:13Z",
-      "end": "2026-11-30T08:11:46Z",
-      "start_et": "Mon 2026-11-30 02:42 ET",
-      "hours": 0.4925,
-      "rules_s": {
-       "B": 1773
-      }
-     },
-     {
       "start": "2026-11-30T08:56:47Z",
       "end": "2026-11-30T09:00:39Z",
       "start_et": "Mon 2026-11-30 03:56 ET",
@@ -56608,66 +56580,12 @@
       }
      },
      {
-      "start": "2026-11-30T22:31:31Z",
-      "end": "2026-11-30T22:41:03Z",
-      "start_et": "Mon 2026-11-30 17:31 ET",
-      "hours": 0.1589,
-      "rules_s": {
-       "B": 572
-      }
-     },
-     {
-      "start": "2026-12-01T05:53:16Z",
-      "end": "2026-12-01T06:12:18Z",
-      "start_et": "Tue 2026-12-01 00:53 ET",
-      "hours": 0.3172,
-      "rules_s": {
-       "B": 1142
-      }
-     },
-     {
-      "start": "2026-12-02T06:51:08Z",
-      "end": "2026-12-02T07:13:41Z",
-      "start_et": "Wed 2026-12-02 01:51 ET",
-      "hours": 0.3758,
-      "rules_s": {
-       "B": 1353
-      }
-     },
-     {
       "start": "2026-12-02T08:58:15Z",
       "end": "2026-12-02T08:58:45Z",
       "start_et": "Wed 2026-12-02 03:58 ET",
       "hours": 0.0083,
       "rules_s": {
        "A": 30
-      }
-     },
-     {
-      "start": "2026-12-02T22:45:40Z",
-      "end": "2026-12-02T23:02:13Z",
-      "start_et": "Wed 2026-12-02 17:45 ET",
-      "hours": 0.2758,
-      "rules_s": {
-       "B": 993
-      }
-     },
-     {
-      "start": "2026-12-03T03:51:21Z",
-      "end": "2026-12-03T04:41:25Z",
-      "start_et": "Wed 2026-12-02 22:51 ET",
-      "hours": 0.8344,
-      "rules_s": {
-       "B": 3004
-      }
-     },
-     {
-      "start": "2026-12-03T05:41:25Z",
-      "end": "2026-12-03T05:54:28Z",
-      "start_et": "Thu 2026-12-03 00:41 ET",
-      "hours": 0.2175,
-      "rules_s": {
-       "B": 783
       }
      },
      {
@@ -56716,33 +56634,6 @@
       }
      },
      {
-      "start": "2026-12-07T22:07:31Z",
-      "end": "2026-12-07T22:25:04Z",
-      "start_et": "Mon 2026-12-07 17:07 ET",
-      "hours": 0.2925,
-      "rules_s": {
-       "B": 1053
-      }
-     },
-     {
-      "start": "2026-12-08T06:22:18Z",
-      "end": "2026-12-08T06:54:21Z",
-      "start_et": "Tue 2026-12-08 01:22 ET",
-      "hours": 0.5342,
-      "rules_s": {
-       "B": 1923
-      }
-     },
-     {
-      "start": "2026-12-08T07:54:21Z",
-      "end": "2026-12-08T08:06:23Z",
-      "start_et": "Tue 2026-12-08 02:54 ET",
-      "hours": 0.2006,
-      "rules_s": {
-       "B": 722
-      }
-     },
-     {
       "start": "2026-12-08T08:55:20Z",
       "end": "2026-12-08T08:56:25Z",
       "start_et": "Tue 2026-12-08 03:55 ET",
@@ -56758,24 +56649,6 @@
       "hours": 0.0761,
       "rules_s": {
        "A": 274
-      }
-     },
-     {
-      "start": "2026-12-08T22:17:33Z",
-      "end": "2026-12-08T23:00:36Z",
-      "start_et": "Tue 2026-12-08 17:17 ET",
-      "hours": 0.7175,
-      "rules_s": {
-       "B": 2583
-      }
-     },
-     {
-      "start": "2026-12-09T05:10:47Z",
-      "end": "2026-12-09T05:21:19Z",
-      "start_et": "Wed 2026-12-09 00:10 ET",
-      "hours": 0.1756,
-      "rules_s": {
-       "B": 632
       }
      },
      {
@@ -57722,60 +57595,60 @@
    },
    "tx_in_guard_by_type": {
     "Borrow": {
-     "count": 492,
-     "usd": 1200201.48
+     "count": 479,
+     "usd": 1142413.85
     },
     "Repay": {
-     "count": 453,
-     "usd": 551458.98
+     "count": 443,
+     "usd": 513942.65
     },
     "Supply": {
-     "count": 82,
-     "usd": 1260257.38
+     "count": 81,
+     "usd": 1258034.69
     },
     "SupplyCollateral": {
-     "count": 2422,
-     "usd": 1302418.56
+     "count": 2408,
+     "usd": 1198224.45
     },
     "Withdraw": {
-     "count": 7,
-     "usd": 217657.34
+     "count": 6,
+     "usd": 177661.9
     },
     "WithdrawCollateral": {
-     "count": 2375,
-     "usd": 897979.48
+     "count": 2363,
+     "usd": 833708.31
     }
    },
    "refused_in_guard": {
     "Borrow": {
-     "count": 492,
-     "usd": 1200201.48
+     "count": 479,
+     "usd": 1142413.85
     },
     "WithdrawCollateral": {
-     "count": 20,
-     "usd": 128599.1
+     "count": 19,
+     "usd": 77383.94
     }
    },
    "not_refused_in_guard": {
     "Repay": {
-     "count": 453,
-     "usd": 551458.98
+     "count": 443,
+     "usd": 513942.65
     },
     "Supply": {
-     "count": 82,
-     "usd": 1260257.38
+     "count": 81,
+     "usd": 1258034.69
     },
     "SupplyCollateral": {
-     "count": 2422,
-     "usd": 1302418.56
+     "count": 2408,
+     "usd": 1198224.45
     },
     "Withdraw": {
-     "count": 7,
-     "usd": 217657.34
+     "count": 6,
+     "usd": 177661.9
     },
     "WithdrawCollateral(no debt, oracle not called)": {
-     "count": 2355,
-     "usd": 769380.37
+     "count": 2344,
+     "usd": 756324.37
     }
    },
    "withdraw_collateral_ambiguous": [],
@@ -60982,147 +60855,6 @@
      "would_be_refused": false
     },
     {
-     "txHash": "0x3e2eea499ed6ad97bfe59a0a4c13231099b9d27bcda4187cd2756f75b665cb6f",
-     "block": 77247265,
-     "logIndex": 18,
-     "ts": 1796016301,
-     "utc": "2026-11-30T05:25:01Z",
-     "type": "Borrow",
-     "user": "0x311169d5a8164230426ac11e655c4c4e793edcf4",
-     "assets_usdc": 100.0,
-     "usd": 100.0,
-     "feed_age_min": 70.88,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-11-30T05:14:08Z",
-      "2026-11-30T05:27:11Z"
-     ],
-     "caller": "0x311169d5a8164230426ac11e655c4c4e793edcf4",
-     "onBehalf": "0x311169d5a8164230426ac11e655c4c4e793edcf4",
-     "receiver": "0x311169d5a8164230426ac11e655c4c4e793edcf4",
-     "tx_from": "0x311169d5a8164230426ac11e655c4c4e793edcf4",
-     "tx_to": "0xeb00c490e888286357dc5b0a35d37d9260d11ab5",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0x2eb83ff7d0e37b75e3443968ca1c578a54bddd538b423ad1c46447bdae02fb42",
-     "block": 77257068,
-     "logIndex": 14,
-     "ts": 1796026104,
-     "utc": "2026-11-30T08:08:24Z",
-     "type": "SupplyCollateral",
-     "user": "0xed693734a7e33a0792f801ea9ee9d121b2d29917",
-     "assets_collateral": 4.0474138,
-     "feed_price": 739.64848663,
-     "usd": 2993.663492,
-     "feed_age_min": 86.18,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-11-30T07:42:13Z",
-      "2026-11-30T08:11:46Z"
-     ],
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xa8aedde8f3cc2d4ad1800f75e2c174f230be4ae0d4c963b1cc7de2ff13277da2",
-     "block": 77257107,
-     "logIndex": 35,
-     "ts": 1796026143,
-     "utc": "2026-11-30T08:09:03Z",
-     "type": "Borrow",
-     "user": "0xed693734a7e33a0792f801ea9ee9d121b2d29917",
-     "assets_usdc": 1200.0,
-     "usd": 1200.0,
-     "feed_age_min": 86.83,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-11-30T07:42:13Z",
-      "2026-11-30T08:11:46Z"
-     ],
-     "caller": "0xed693734a7e33a0792f801ea9ee9d121b2d29917",
-     "onBehalf": "0xed693734a7e33a0792f801ea9ee9d121b2d29917",
-     "receiver": "0xed693734a7e33a0792f801ea9ee9d121b2d29917",
-     "tx_from": "0xed693734a7e33a0792f801ea9ee9d121b2d29917",
-     "tx_to": "0xeb00c490e888286357dc5b0a35d37d9260d11ab5",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0x53ffbc0b3700693ef45205fd99c4747bf1e075265198e95af240d849e98d4a0e",
-     "block": 77257140,
-     "logIndex": 33,
-     "ts": 1796026176,
-     "utc": "2026-11-30T08:09:36Z",
-     "type": "SupplyCollateral",
-     "user": "0x6bea0f3f7a5e85919ced436a5b98fb422fc4bfd6",
-     "assets_collateral": 0.001348700962584759,
-     "feed_price": 739.64848663,
-     "usd": 0.997565,
-     "feed_age_min": 87.38,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-11-30T07:42:13Z",
-      "2026-11-30T08:11:46Z"
-     ],
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x21f1b95c83287caa539cfe4772a90ecff251dc04caaf176c1f98899a4460c116",
-     "block": 77257155,
-     "logIndex": 65,
-     "ts": 1796026191,
-     "utc": "2026-11-30T08:09:51Z",
-     "type": "SupplyCollateral",
-     "user": "0x6bea0f3f7a5e85919ced436a5b98fb422fc4bfd6",
-     "assets_collateral": 2.919340909384e-05,
-     "feed_price": 739.64848663,
-     "usd": 0.021593,
-     "feed_age_min": 87.63,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-11-30T07:42:13Z",
-      "2026-11-30T08:11:46Z"
-     ],
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xf116827a1c1b3c076b1517f03c337814e0cb089bd9dc6f5f32a4c0a389a5bc0e",
-     "block": 77257161,
-     "logIndex": 15,
-     "ts": 1796026197,
-     "utc": "2026-11-30T08:09:57Z",
-     "type": "WithdrawCollateral",
-     "user": "0x6bea0f3f7a5e85919ced436a5b98fb422fc4bfd6",
-     "assets_collateral": 0.000861494874687747,
-     "feed_price": 739.64848663,
-     "usd": 0.637203,
-     "feed_age_min": 87.73,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-11-30T07:42:13Z",
-      "2026-11-30T08:11:46Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x6bea0f3f7a5e85919ced436a5b98fb422fc4bfd6",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x6bea0f3f7a5e85919ced436a5b98fb422fc4bfd6",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "borrowShares_pre_block": 0,
-     "borrowShares_post_block": 0,
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
      "txHash": "0x414c8376f9f0e67a04308a9bcacea4cc91f94b9b890699e2aeb54a44921a0337",
      "block": 77260007,
      "logIndex": 51,
@@ -61224,346 +60956,6 @@
      "tx_from": "0x591342772bbc7d0630efbdea3c0b704e7addad17",
      "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
      "borrowShares_pre_block": 20539817997,
-     "borrowShares_post_block": 0,
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x84bed7bf70b1df3cd9b1ad6e7d8a7db5baaa8f8b3933433bec3de9569ccb22e2",
-     "block": 77335668,
-     "logIndex": 27,
-     "ts": 1796104704,
-     "utc": "2026-12-01T05:58:24Z",
-     "type": "SupplyCollateral",
-     "user": "0x2156f29d64f81701b58877129006e8b1964149b6",
-     "assets_collateral": 50.10869351052098,
-     "feed_price": 739.26665943,
-     "usd": 37043.68646,
-     "feed_age_min": 65.13,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-01T05:53:16Z",
-      "2026-12-01T06:12:18Z"
-     ],
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x4c64594d8ffad3b2167eb3d8f8bf96802dff90293b02c89468ef94898049d1f3",
-     "block": 77335704,
-     "logIndex": 38,
-     "ts": 1796104740,
-     "utc": "2026-12-01T05:59:00Z",
-     "type": "Borrow",
-     "user": "0x2156f29d64f81701b58877129006e8b1964149b6",
-     "assets_usdc": 20000.0,
-     "usd": 20000.0,
-     "feed_age_min": 65.73,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-01T05:53:16Z",
-      "2026-12-01T06:12:18Z"
-     ],
-     "caller": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-     "onBehalf": "0x2156f29d64f81701b58877129006e8b1964149b6",
-     "receiver": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-     "tx_from": "0x2156f29d64f81701b58877129006e8b1964149b6",
-     "tx_to": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0xae2eaeb621c2243c8396f9cadebcc37f5622f6f02419770961d65a4ed88fb9f5",
-     "block": 77426100,
-     "logIndex": 22,
-     "ts": 1796195136,
-     "utc": "2026-12-02T07:05:36Z",
-     "type": "Repay",
-     "user": "0x7a95b1a85af066cb0206d9dfbd6e98c92e7848ff",
-     "assets_usdc": 83.391619,
-     "usd": 83.391619,
-     "feed_age_min": 74.47,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-02T06:51:08Z",
-      "2026-12-02T07:13:41Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x7a95b1a85af066cb0206d9dfbd6e98c92e7848ff",
-     "receiver": null,
-     "tx_from": "0x7a95b1a85af066cb0206d9dfbd6e98c92e7848ff",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xae2eaeb621c2243c8396f9cadebcc37f5622f6f02419770961d65a4ed88fb9f5",
-     "block": 77426100,
-     "logIndex": 26,
-     "ts": 1796195136,
-     "utc": "2026-12-02T07:05:36Z",
-     "type": "WithdrawCollateral",
-     "user": "0x7a95b1a85af066cb0206d9dfbd6e98c92e7848ff",
-     "assets_collateral": 0.15293271703136407,
-     "feed_price": 741.70202392,
-     "usd": 113.430506,
-     "feed_age_min": 74.47,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-02T06:51:08Z",
-      "2026-12-02T07:13:41Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x7a95b1a85af066cb0206d9dfbd6e98c92e7848ff",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x7a95b1a85af066cb0206d9dfbd6e98c92e7848ff",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "borrowShares_pre_block": 83330082178364,
-     "borrowShares_post_block": 0,
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x2cad87fec93ae1bcee3aae472f8ceec59c08e6870303cacfb0096b4a038e502c",
-     "block": 77502101,
-     "logIndex": 26,
-     "ts": 1796271137,
-     "utc": "2026-12-03T04:12:17Z",
-     "type": "Supply",
-     "user": "0xf68fe71631fcc9c755d2085f8b77557e7e909eff",
-     "assets_usdc": 2222.682691,
-     "usd": 2222.682691,
-     "feed_age_min": 80.93,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-03T03:51:21Z",
-      "2026-12-03T04:41:25Z"
-     ],
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xb180ac04d26abd56950a13c77b7f879a903bf8005b3ce9a8360a1db1266e4d1c",
-     "block": 77502592,
-     "logIndex": 14,
-     "ts": 1796271628,
-     "utc": "2026-12-03T04:20:28Z",
-     "type": "Repay",
-     "user": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "assets_usdc": 27026.331585,
-     "usd": 27026.331585,
-     "feed_age_min": 89.12,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-03T03:51:21Z",
-      "2026-12-03T04:41:25Z"
-     ],
-     "caller": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-     "onBehalf": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "receiver": null,
-     "tx_from": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "tx_to": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xb180ac04d26abd56950a13c77b7f879a903bf8005b3ce9a8360a1db1266e4d1c",
-     "block": 77502592,
-     "logIndex": 16,
-     "ts": 1796271628,
-     "utc": "2026-12-03T04:20:28Z",
-     "type": "WithdrawCollateral",
-     "user": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "assets_collateral": 68.75226616434334,
-     "feed_price": 744.9231852,
-     "usd": 51215.157101,
-     "feed_age_min": 89.12,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-03T03:51:21Z",
-      "2026-12-03T04:41:25Z"
-     ],
-     "caller": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-     "onBehalf": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "receiver": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "tx_from": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "tx_to": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-     "borrowShares_pre_block": 35968135742062600,
-     "borrowShares_post_block": 8962664695639562,
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0x037aaea5419debfe7a89916137926335d2f92559482be8a200be5d7bdd2d1778",
-     "block": 77502669,
-     "logIndex": 6,
-     "ts": 1796271705,
-     "utc": "2026-12-03T04:21:45Z",
-     "type": "Repay",
-     "user": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "assets_usdc": 8969.588136,
-     "usd": 8969.588136,
-     "feed_age_min": 90.4,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-03T03:51:21Z",
-      "2026-12-03T04:41:25Z"
-     ],
-     "caller": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-     "onBehalf": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "receiver": null,
-     "tx_from": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "tx_to": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x037aaea5419debfe7a89916137926335d2f92559482be8a200be5d7bdd2d1778",
-     "block": 77502669,
-     "logIndex": 8,
-     "ts": 1796271705,
-     "utc": "2026-12-03T04:21:45Z",
-     "type": "WithdrawCollateral",
-     "user": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "assets_collateral": 14.73812226565666,
-     "feed_price": 744.9231852,
-     "usd": 10978.768982,
-     "feed_age_min": 90.4,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-03T03:51:21Z",
-      "2026-12-03T04:41:25Z"
-     ],
-     "caller": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-     "onBehalf": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "receiver": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "tx_from": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-     "tx_to": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-     "borrowShares_pre_block": 8962664695639562,
-     "borrowShares_post_block": 0,
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x84c9025963efc6212c65d52e2efd0c7a0d94faac782910f452b2419cab732008",
-     "block": 77502703,
-     "logIndex": 14,
-     "ts": 1796271739,
-     "utc": "2026-12-03T04:22:19Z",
-     "type": "Withdraw",
-     "user": "0xf68fe71631fcc9c755d2085f8b77557e7e909eff",
-     "assets_usdc": 39995.434132,
-     "usd": 39995.434132,
-     "feed_age_min": 90.97,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-03T03:51:21Z",
-      "2026-12-03T04:41:25Z"
-     ],
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xd97c9bf3eed8981e9f45602e4a60ae157cb0ae41bee8891b8940cf5a68c83871",
-     "block": 77502871,
-     "logIndex": 3,
-     "ts": 1796271907,
-     "utc": "2026-12-03T04:25:07Z",
-     "type": "SupplyCollateral",
-     "user": "0x9db9ccd896f5c06d49be84befa43de825c3d2e29",
-     "assets_collateral": 83.49038843,
-     "feed_price": 744.9231852,
-     "usd": 62193.926083,
-     "feed_age_min": 93.77,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-03T03:51:21Z",
-      "2026-12-03T04:41:25Z"
-     ],
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x13521bc304a17eb292ad5d554248cc95c5761f012871eee76b982fe4219b2ea9",
-     "block": 77503317,
-     "logIndex": 3,
-     "ts": 1796272353,
-     "utc": "2026-12-03T04:32:33Z",
-     "type": "Borrow",
-     "user": "0x9db9ccd896f5c06d49be84befa43de825c3d2e29",
-     "assets_usdc": 35000.0,
-     "usd": 35000.0,
-     "feed_age_min": 101.2,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-03T03:51:21Z",
-      "2026-12-03T04:41:25Z"
-     ],
-     "caller": "0x9db9ccd896f5c06d49be84befa43de825c3d2e29",
-     "onBehalf": "0x9db9ccd896f5c06d49be84befa43de825c3d2e29",
-     "receiver": "0x9db9ccd896f5c06d49be84befa43de825c3d2e29",
-     "tx_from": "0x9db9ccd896f5c06d49be84befa43de825c3d2e29",
-     "tx_to": "0xeb00c490e888286357dc5b0a35d37d9260d11ab5",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0xa8f6b45f93e06647d50898155892a6e3206abc22d9d9f25331981a5ff9d494b2",
-     "block": 77503742,
-     "logIndex": 25,
-     "ts": 1796272778,
-     "utc": "2026-12-03T04:39:38Z",
-     "type": "SupplyCollateral",
-     "user": "0x591342772bbc7d0630efbdea3c0b704e7addad17",
-     "assets_collateral": 4.9751606976987e-05,
-     "feed_price": 744.9231852,
-     "usd": 0.037061,
-     "feed_age_min": 108.28,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-03T03:51:21Z",
-      "2026-12-03T04:41:25Z"
-     ],
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xef82fddcd6c47e610f223062a294a2d501c308485749634d1ce3e507fee882e2",
-     "block": 77503826,
-     "logIndex": 6,
-     "ts": 1796272862,
-     "utc": "2026-12-03T04:41:02Z",
-     "type": "WithdrawCollateral",
-     "user": "0x591342772bbc7d0630efbdea3c0b704e7addad17",
-     "assets_collateral": 0.002675922780507327,
-     "feed_price": 744.9231852,
-     "usd": 1.993357,
-     "feed_age_min": 109.68,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-03T03:51:21Z",
-      "2026-12-03T04:41:25Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x591342772bbc7d0630efbdea3c0b704e7addad17",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x591342772bbc7d0630efbdea3c0b704e7addad17",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "borrowShares_pre_block": 0,
      "borrowShares_post_block": 0,
      "oracle_called": false,
      "would_be_refused": false
@@ -64107,805 +63499,6 @@
       "2026-12-05T01:14:47Z",
       "2026-12-07T01:00:36Z"
      ],
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x00862436cf120137260b1c686c251f39bf513d499086a9e4baa43329fce0fe3f",
-     "block": 77942529,
-     "logIndex": 17,
-     "ts": 1796711565,
-     "utc": "2026-12-08T06:32:45Z",
-     "type": "Borrow",
-     "user": "0xd51606ca34e291caa2bf5a7931d2ae2966bbfc98",
-     "assets_usdc": 0.610147,
-     "usd": 0.610147,
-     "feed_age_min": 70.45,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T06:22:18Z",
-      "2026-12-08T06:54:21Z"
-     ],
-     "caller": "0xd51606ca34e291caa2bf5a7931d2ae2966bbfc98",
-     "onBehalf": "0xd51606ca34e291caa2bf5a7931d2ae2966bbfc98",
-     "receiver": "0xd51606ca34e291caa2bf5a7931d2ae2966bbfc98",
-     "tx_from": "0xd51606ca34e291caa2bf5a7931d2ae2966bbfc98",
-     "tx_to": "0xeb00c490e888286357dc5b0a35d37d9260d11ab5",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0x5f12bed22100aff1471a73fe1dbc69453af90f674739deaeba1e7fdc9223344f",
-     "block": 77942600,
-     "logIndex": 14,
-     "ts": 1796711636,
-     "utc": "2026-12-08T06:33:56Z",
-     "type": "SupplyCollateral",
-     "user": "0xd51606ca34e291caa2bf5a7931d2ae2966bbfc98",
-     "assets_collateral": 0.000835446128897906,
-     "feed_price": 729.01015186,
-     "usd": 0.609049,
-     "feed_age_min": 71.63,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T06:22:18Z",
-      "2026-12-08T06:54:21Z"
-     ],
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x859accbcdc9225f98cd496fc70ab56d1f029e251675a8e2316c5592618543c85",
-     "block": 77942728,
-     "logIndex": 15,
-     "ts": 1796711764,
-     "utc": "2026-12-08T06:36:04Z",
-     "type": "Borrow",
-     "user": "0x655f1db528afa994aa4103a0d441f6716ecf23dd",
-     "assets_usdc": 50.0,
-     "usd": 50.0,
-     "feed_age_min": 73.77,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T06:22:18Z",
-      "2026-12-08T06:54:21Z"
-     ],
-     "caller": "0x655f1db528afa994aa4103a0d441f6716ecf23dd",
-     "onBehalf": "0x655f1db528afa994aa4103a0d441f6716ecf23dd",
-     "receiver": "0x655f1db528afa994aa4103a0d441f6716ecf23dd",
-     "tx_from": "0x655f1db528afa994aa4103a0d441f6716ecf23dd",
-     "tx_to": "0xeb00c490e888286357dc5b0a35d37d9260d11ab5",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0xef6d87add2505b3b75135e0a5e74b763a85c5935dc0be7777def1e815c1881e1",
-     "block": 77948037,
-     "logIndex": 39,
-     "ts": 1796717073,
-     "utc": "2026-12-08T08:04:33Z",
-     "type": "SupplyCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.4154151695253848,
-     "feed_price": 729.38639428,
-     "usd": 302.998173,
-     "feed_age_min": 70.2,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xef6d87add2505b3b75135e0a5e74b763a85c5935dc0be7777def1e815c1881e1",
-     "block": 77948037,
-     "logIndex": 46,
-     "ts": 1796717073,
-     "utc": "2026-12-08T08:04:33Z",
-     "type": "Borrow",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 223.67446,
-     "usd": 223.67446,
-     "feed_age_min": 70.2,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0x8c7f3683ece17d5e9b1b1583e988c85a47fe254d8134092b4bbc00b20326dad1",
-     "block": 77948043,
-     "logIndex": 16,
-     "ts": 1796717079,
-     "utc": "2026-12-08T08:04:39Z",
-     "type": "Repay",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 223.674462,
-     "usd": 223.674462,
-     "feed_age_min": 70.3,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x8c7f3683ece17d5e9b1b1583e988c85a47fe254d8134092b4bbc00b20326dad1",
-     "block": 77948043,
-     "logIndex": 20,
-     "ts": 1796717079,
-     "utc": "2026-12-08T08:04:39Z",
-     "type": "WithdrawCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.4154151695253848,
-     "feed_price": 729.38639428,
-     "usd": 302.998173,
-     "feed_age_min": 70.3,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "borrowShares_pre_block": 223474443184861,
-     "borrowShares_post_block": 0,
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x810adda596e9a1c8c539733a4ff26b61fd50e20924b7c8de3a7808dbf596acaf",
-     "block": 77948050,
-     "logIndex": 56,
-     "ts": 1796717086,
-     "utc": "2026-12-08T08:04:46Z",
-     "type": "SupplyCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.4072837428214209,
-     "feed_price": 729.38639428,
-     "usd": 297.067221,
-     "feed_age_min": 70.42,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x810adda596e9a1c8c539733a4ff26b61fd50e20924b7c8de3a7808dbf596acaf",
-     "block": 77948050,
-     "logIndex": 63,
-     "ts": 1796717086,
-     "utc": "2026-12-08T08:04:46Z",
-     "type": "Borrow",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 219.299192,
-     "usd": 219.299192,
-     "feed_age_min": 70.42,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0x9f2d9b80b7189803a2db33460ed70e38296195a73611db8ab6322e6b016803f6",
-     "block": 77948056,
-     "logIndex": 13,
-     "ts": 1796717092,
-     "utc": "2026-12-08T08:04:52Z",
-     "type": "Repay",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 219.299194,
-     "usd": 219.299194,
-     "feed_age_min": 70.52,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x9f2d9b80b7189803a2db33460ed70e38296195a73611db8ab6322e6b016803f6",
-     "block": 77948056,
-     "logIndex": 17,
-     "ts": 1796717092,
-     "utc": "2026-12-08T08:04:52Z",
-     "type": "WithdrawCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.4072837428214209,
-     "feed_price": 729.38639428,
-     "usd": 297.067221,
-     "feed_age_min": 70.52,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "borrowShares_pre_block": 219103085143986,
-     "borrowShares_post_block": 0,
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xa398d354d5d631e6a300ec09d19ac7efdf8a05108837fcdd0c882096a687f254",
-     "block": 77948063,
-     "logIndex": 33,
-     "ts": 1796717099,
-     "utc": "2026-12-08T08:04:59Z",
-     "type": "SupplyCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.3994606689333882,
-     "feed_price": 729.38639428,
-     "usd": 291.361177,
-     "feed_age_min": 70.63,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xa398d354d5d631e6a300ec09d19ac7efdf8a05108837fcdd0c882096a687f254",
-     "block": 77948063,
-     "logIndex": 40,
-     "ts": 1796717099,
-     "utc": "2026-12-08T08:04:59Z",
-     "type": "Borrow",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 215.08809,
-     "usd": 215.08809,
-     "feed_age_min": 70.63,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0x3f470fb94186490c60848fd54cfe6edad0462e7796eff3a99b498a63f9dbaf7f",
-     "block": 77948069,
-     "logIndex": 55,
-     "ts": 1796717105,
-     "utc": "2026-12-08T08:05:05Z",
-     "type": "Repay",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 215.088092,
-     "usd": 215.088092,
-     "feed_age_min": 70.73,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x3f470fb94186490c60848fd54cfe6edad0462e7796eff3a99b498a63f9dbaf7f",
-     "block": 77948069,
-     "logIndex": 59,
-     "ts": 1796717105,
-     "utc": "2026-12-08T08:05:05Z",
-     "type": "WithdrawCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.3994606689333882,
-     "feed_price": 729.38639428,
-     "usd": 291.361177,
-     "feed_age_min": 70.73,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "borrowShares_pre_block": 214895746398382,
-     "borrowShares_post_block": 0,
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x7122db482e34e86aae7abe9950cce23bda238ba4654b729a28b6d074e3d3bb24",
-     "block": 77948076,
-     "logIndex": 37,
-     "ts": 1796717112,
-     "utc": "2026-12-08T08:05:12Z",
-     "type": "SupplyCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.391756553426717,
-     "feed_price": 729.38639428,
-     "usd": 285.7419,
-     "feed_age_min": 70.85,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x7122db482e34e86aae7abe9950cce23bda238ba4654b729a28b6d074e3d3bb24",
-     "block": 77948076,
-     "logIndex": 44,
-     "ts": 1796717112,
-     "utc": "2026-12-08T08:05:12Z",
-     "type": "Borrow",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 210.934111,
-     "usd": 210.934111,
-     "feed_age_min": 70.85,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0xd61a502eeedd8d001f3cdcc478d17700b85086ddbae37c3947bff1f48a43142e",
-     "block": 77948082,
-     "logIndex": 21,
-     "ts": 1796717118,
-     "utc": "2026-12-08T08:05:18Z",
-     "type": "Repay",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 210.934113,
-     "usd": 210.934113,
-     "feed_age_min": 70.95,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xd61a502eeedd8d001f3cdcc478d17700b85086ddbae37c3947bff1f48a43142e",
-     "block": 77948082,
-     "logIndex": 25,
-     "ts": 1796717118,
-     "utc": "2026-12-08T08:05:18Z",
-     "type": "WithdrawCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.391756553426717,
-     "feed_price": 729.38639428,
-     "usd": 285.7419,
-     "feed_age_min": 70.95,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "borrowShares_pre_block": 210745479667314,
-     "borrowShares_post_block": 0,
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xe6a1bb0e7b72a03236bc327b01b6b7ac4e02f6c777b308ff59280b090c2439de",
-     "block": 77948089,
-     "logIndex": 68,
-     "ts": 1796717125,
-     "utc": "2026-12-08T08:05:25Z",
-     "type": "SupplyCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.38420386719992516,
-     "feed_price": 729.38639428,
-     "usd": 280.233073,
-     "feed_age_min": 71.07,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xe6a1bb0e7b72a03236bc327b01b6b7ac4e02f6c777b308ff59280b090c2439de",
-     "block": 77948089,
-     "logIndex": 75,
-     "ts": 1796717125,
-     "utc": "2026-12-08T08:05:25Z",
-     "type": "Borrow",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 206.872186,
-     "usd": 206.872186,
-     "feed_age_min": 71.07,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0x4715d83fc8a9c61998f19dacc9be187f7d0ec88e7b7ccd6272a898a27924b467",
-     "block": 77948094,
-     "logIndex": 62,
-     "ts": 1796717130,
-     "utc": "2026-12-08T08:05:30Z",
-     "type": "Repay",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 206.872187,
-     "usd": 206.872187,
-     "feed_age_min": 71.15,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x4715d83fc8a9c61998f19dacc9be187f7d0ec88e7b7ccd6272a898a27924b467",
-     "block": 77948094,
-     "logIndex": 66,
-     "ts": 1796717130,
-     "utc": "2026-12-08T08:05:30Z",
-     "type": "WithdrawCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.38420386719992516,
-     "feed_price": 729.38639428,
-     "usd": 280.233073,
-     "feed_age_min": 71.15,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "borrowShares_pre_block": 206687184710761,
-     "borrowShares_post_block": 0,
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x3cf98dab794d9c90f5f95f0174a4ab81bc6448cdba6a3a0d0f37d8a616b01fd4",
-     "block": 77948101,
-     "logIndex": 40,
-     "ts": 1796717137,
-     "utc": "2026-12-08T08:05:37Z",
-     "type": "SupplyCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.37673819694604366,
-     "feed_price": 729.38639428,
-     "usd": 274.787715,
-     "feed_age_min": 71.27,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x3cf98dab794d9c90f5f95f0174a4ab81bc6448cdba6a3a0d0f37d8a616b01fd4",
-     "block": 77948101,
-     "logIndex": 47,
-     "ts": 1796717137,
-     "utc": "2026-12-08T08:05:37Z",
-     "type": "Borrow",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 202.825359,
-     "usd": 202.825359,
-     "feed_age_min": 71.27,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0xab44402fca346bd27318ff03207e69b8de22aba85d626d2bb04a4a727b255f60",
-     "block": 77948106,
-     "logIndex": 25,
-     "ts": 1796717142,
-     "utc": "2026-12-08T08:05:42Z",
-     "type": "Repay",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 202.82536,
-     "usd": 202.82536,
-     "feed_age_min": 71.35,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xab44402fca346bd27318ff03207e69b8de22aba85d626d2bb04a4a727b255f60",
-     "block": 77948106,
-     "logIndex": 29,
-     "ts": 1796717142,
-     "utc": "2026-12-08T08:05:42Z",
-     "type": "WithdrawCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.37673819694604366,
-     "feed_price": 729.38639428,
-     "usd": 274.787715,
-     "feed_age_min": 71.35,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "borrowShares_pre_block": 202643974527559,
-     "borrowShares_post_block": 0,
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x4c3873960fe19c5a1844973d88e4812e3e6c9845ca4739e85dde45aafcea41ac",
-     "block": 77948115,
-     "logIndex": 55,
-     "ts": 1796717151,
-     "utc": "2026-12-08T08:05:51Z",
-     "type": "SupplyCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.31394212552752865,
-     "feed_price": 729.38639428,
-     "usd": 228.985115,
-     "feed_age_min": 71.5,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x4c3873960fe19c5a1844973d88e4812e3e6c9845ca4739e85dde45aafcea41ac",
-     "block": 77948115,
-     "logIndex": 62,
-     "ts": 1796717151,
-     "utc": "2026-12-08T08:05:51Z",
-     "type": "Borrow",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 158.32519,
-     "usd": 158.32519,
-     "feed_age_min": 71.5,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0x057230c4893ed8f2521dbbddae672e3513084ad7f6c39a3363d4422d15e49e87",
-     "block": 77948121,
-     "logIndex": 8,
-     "ts": 1796717157,
-     "utc": "2026-12-08T08:05:57Z",
-     "type": "Repay",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_usdc": 158.325191,
-     "usd": 158.325191,
-     "feed_age_min": 71.6,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": null,
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x057230c4893ed8f2521dbbddae672e3513084ad7f6c39a3363d4422d15e49e87",
-     "block": 77948121,
-     "logIndex": 12,
-     "ts": 1796717157,
-     "utc": "2026-12-08T08:05:57Z",
-     "type": "WithdrawCollateral",
-     "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "assets_collateral": 0.31394212552752865,
-     "feed_price": 729.38639428,
-     "usd": 228.985115,
-     "feed_age_min": 71.6,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T07:54:21Z",
-      "2026-12-08T08:06:23Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "borrowShares_pre_block": 158183599557498,
-     "borrowShares_post_block": 0,
      "oracle_called": false,
      "would_be_refused": false
     },
@@ -240064,15 +238657,14 @@
     ]
    },
    "guard": {
-    "total_hours": 199.7103,
+    "total_hours": 199.6931,
     "hours_by_rule": {
      "A": 199.6892,
-     "B": 0.0211
+     "B": 0.0039
     },
     "hours_in_intervals_ge_6h": 198.4039,
     "hours_in_intervals_lt_6h_by_rule": {
-     "A": 1.2892,
-     "B": 0.0172
+     "A": 1.2892
     },
     "intervals": [
      {
@@ -240175,15 +238767,6 @@
       "hours": 0.0375,
       "rules_s": {
        "A": 135
-      }
-     },
-     {
-      "start": "2026-12-08T22:59:47Z",
-      "end": "2026-12-08T23:00:49Z",
-      "start_et": "Tue 2026-12-08 17:59 ET",
-      "hours": 0.0172,
-      "rules_s": {
-       "B": 62
       }
      },
      {
@@ -642194,36 +640777,26 @@
     ]
    },
    "guard": {
-    "total_hours": 332.6111,
+    "total_hours": 311.8786,
     "hours_by_rule": {
      "A": 311.5917,
-     "B": 20.7694,
+     "B": 0.0369,
      "C": 0.25
     },
-    "hours_in_intervals_ge_6h": 310.4917,
+    "hours_in_intervals_ge_6h": 308.9583,
     "hours_in_intervals_lt_6h_by_rule": {
      "A": 2.6703,
-     "B": 19.1992,
      "C": 0.25
     },
     "intervals": [
      {
-      "start": "2026-11-06T23:58:20Z",
+      "start": "2026-11-07T00:55:30Z",
       "end": "2026-11-09T01:00:19Z",
-      "start_et": "Fri 2026-11-06 18:58 ET",
-      "hours": 49.0331,
+      "start_et": "Fri 2026-11-06 19:55 ET",
+      "hours": 48.0803,
       "rules_s": {
-       "B": 3438,
-       "A": 173081
-      }
-     },
-     {
-      "start": "2026-11-09T04:05:53Z",
-      "end": "2026-11-09T04:53:27Z",
-      "start_et": "Sun 2026-11-08 23:05 ET",
-      "hours": 0.7928,
-      "rules_s": {
-       "B": 2854
+       "A": 173081,
+       "B": 8
       }
      },
      {
@@ -642236,30 +640809,12 @@
       }
      },
      {
-      "start": "2026-11-10T04:33:13Z",
-      "end": "2026-11-10T06:10:18Z",
-      "start_et": "Mon 2026-11-09 23:33 ET",
-      "hours": 1.6181,
-      "rules_s": {
-       "B": 5825
-      }
-     },
-     {
       "start": "2026-11-10T08:57:58Z",
       "end": "2026-11-10T08:58:24Z",
       "start_et": "Tue 2026-11-10 03:57 ET",
       "hours": 0.0072,
       "rules_s": {
        "A": 26
-      }
-     },
-     {
-      "start": "2026-11-10T22:14:19Z",
-      "end": "2026-11-10T23:04:23Z",
-      "start_et": "Tue 2026-11-10 17:14 ET",
-      "hours": 0.8344,
-      "rules_s": {
-       "B": 3004
       }
      },
      {
@@ -642272,33 +640827,6 @@
       }
      },
      {
-      "start": "2026-11-11T05:54:05Z",
-      "end": "2026-11-11T05:54:07Z",
-      "start_et": "Wed 2026-11-11 00:54 ET",
-      "hours": 0.0006,
-      "rules_s": {
-       "B": 2
-      }
-     },
-     {
-      "start": "2026-11-11T06:57:37Z",
-      "end": "2026-11-11T07:35:10Z",
-      "start_et": "Wed 2026-11-11 01:57 ET",
-      "hours": 0.6258,
-      "rules_s": {
-       "B": 2253
-      }
-     },
-     {
-      "start": "2026-11-11T08:35:10Z",
-      "end": "2026-11-11T08:51:43Z",
-      "start_et": "Wed 2026-11-11 03:35 ET",
-      "hours": 0.2758,
-      "rules_s": {
-       "B": 993
-      }
-     },
-     {
       "start": "2026-11-12T01:30:08Z",
       "end": "2026-11-12T01:45:08Z",
       "start_et": "Wed 2026-11-11 20:30 ET",
@@ -642308,39 +640836,12 @@
       }
      },
      {
-      "start": "2026-11-12T07:36:27Z",
-      "end": "2026-11-12T08:24:30Z",
-      "start_et": "Thu 2026-11-12 02:36 ET",
-      "hours": 0.8008,
-      "rules_s": {
-       "B": 2883
-      }
-     },
-     {
       "start": "2026-11-12T08:55:30Z",
       "end": "2026-11-12T09:00:12Z",
       "start_et": "Thu 2026-11-12 03:55 ET",
       "hours": 0.0783,
       "rules_s": {
        "A": 282
-      }
-     },
-     {
-      "start": "2026-11-13T02:37:36Z",
-      "end": "2026-11-13T02:40:38Z",
-      "start_et": "Thu 2026-11-12 21:37 ET",
-      "hours": 0.0506,
-      "rules_s": {
-       "B": 182
-      }
-     },
-     {
-      "start": "2026-11-13T07:47:47Z",
-      "end": "2026-11-13T07:53:19Z",
-      "start_et": "Fri 2026-11-13 02:47 ET",
-      "hours": 0.0922,
-      "rules_s": {
-       "B": 332
       }
      },
      {
@@ -642389,24 +640890,6 @@
       }
      },
      {
-      "start": "2026-11-16T22:15:03Z",
-      "end": "2026-11-16T22:18:35Z",
-      "start_et": "Mon 2026-11-16 17:15 ET",
-      "hours": 0.0589,
-      "rules_s": {
-       "B": 212
-      }
-     },
-     {
-      "start": "2026-11-17T07:23:09Z",
-      "end": "2026-11-17T07:56:12Z",
-      "start_et": "Tue 2026-11-17 02:23 ET",
-      "hours": 0.5508,
-      "rules_s": {
-       "B": 1983
-      }
-     },
-     {
       "start": "2026-11-17T08:55:23Z",
       "end": "2026-11-17T09:00:08Z",
       "start_et": "Tue 2026-11-17 03:55 ET",
@@ -642416,30 +640899,12 @@
       }
      },
      {
-      "start": "2026-11-18T04:01:51Z",
-      "end": "2026-11-18T04:47:25Z",
-      "start_et": "Tue 2026-11-17 23:01 ET",
-      "hours": 0.7594,
-      "rules_s": {
-       "B": 2734
-      }
-     },
-     {
       "start": "2026-11-18T08:55:28Z",
       "end": "2026-11-18T08:59:33Z",
       "start_et": "Wed 2026-11-18 03:55 ET",
       "hours": 0.0681,
       "rules_s": {
        "A": 245
-      }
-     },
-     {
-      "start": "2026-11-18T22:47:52Z",
-      "end": "2026-11-18T23:02:24Z",
-      "start_et": "Wed 2026-11-18 17:47 ET",
-      "hours": 0.2422,
-      "rules_s": {
-       "B": 872
       }
      },
      {
@@ -642480,15 +640945,6 @@
       }
      },
      {
-      "start": "2026-11-23T22:50:48Z",
-      "end": "2026-11-23T23:05:20Z",
-      "start_et": "Mon 2026-11-23 17:50 ET",
-      "hours": 0.2422,
-      "rules_s": {
-       "B": 872
-      }
-     },
-     {
       "start": "2026-11-24T00:55:29Z",
       "end": "2026-11-24T00:57:24Z",
       "start_et": "Mon 2026-11-23 19:55 ET",
@@ -642516,30 +640972,12 @@
       }
      },
      {
-      "start": "2026-11-24T22:23:24Z",
-      "end": "2026-11-24T22:39:26Z",
-      "start_et": "Tue 2026-11-24 17:23 ET",
-      "hours": 0.2672,
-      "rules_s": {
-       "B": 962
-      }
-     },
-     {
       "start": "2026-11-25T00:55:30Z",
       "end": "2026-11-25T01:00:38Z",
       "start_et": "Tue 2026-11-24 19:55 ET",
       "hours": 0.0856,
       "rules_s": {
        "A": 308
-      }
-     },
-     {
-      "start": "2026-11-25T02:52:33Z",
-      "end": "2026-11-25T03:02:05Z",
-      "start_et": "Tue 2026-11-24 21:52 ET",
-      "hours": 0.1589,
-      "rules_s": {
-       "B": 572
       }
      },
      {
@@ -642552,15 +640990,6 @@
       }
      },
      {
-      "start": "2026-11-25T22:52:31Z",
-      "end": "2026-11-25T22:54:33Z",
-      "start_et": "Wed 2026-11-25 17:52 ET",
-      "hours": 0.0339,
-      "rules_s": {
-       "B": 122
-      }
-     },
-     {
       "start": "2026-11-26T00:58:07Z",
       "end": "2026-11-27T01:00:52Z",
       "start_et": "Wed 2026-11-25 19:58 ET",
@@ -642568,15 +640997,6 @@
       "rules_s": {
        "A": 86543,
        "B": 22
-      }
-     },
-     {
-      "start": "2026-11-27T05:12:29Z",
-      "end": "2026-11-27T05:20:31Z",
-      "start_et": "Fri 2026-11-27 00:12 ET",
-      "hours": 0.1339,
-      "rules_s": {
-       "B": 482
       }
      },
      {
@@ -642635,57 +641055,12 @@
       }
      },
      {
-      "start": "2026-11-30T04:04:57Z",
-      "end": "2026-11-30T04:55:01Z",
-      "start_et": "Sun 2026-11-29 23:04 ET",
-      "hours": 0.8344,
-      "rules_s": {
-       "B": 3004
-      }
-     },
-     {
-      "start": "2026-11-30T05:55:01Z",
-      "end": "2026-11-30T08:12:38Z",
-      "start_et": "Mon 2026-11-30 00:55 ET",
-      "hours": 2.2936,
-      "rules_s": {
-       "B": 8257
-      }
-     },
-     {
       "start": "2026-11-30T08:55:17Z",
       "end": "2026-11-30T09:00:19Z",
       "start_et": "Mon 2026-11-30 03:55 ET",
       "hours": 0.0839,
       "rules_s": {
        "A": 302
-      }
-     },
-     {
-      "start": "2026-12-01T02:12:12Z",
-      "end": "2026-12-01T02:32:15Z",
-      "start_et": "Mon 2026-11-30 21:12 ET",
-      "hours": 0.3342,
-      "rules_s": {
-       "B": 1203
-      }
-     },
-     {
-      "start": "2026-12-01T04:46:47Z",
-      "end": "2026-12-01T05:30:21Z",
-      "start_et": "Mon 2026-11-30 23:46 ET",
-      "hours": 0.7261,
-      "rules_s": {
-       "B": 2614
-      }
-     },
-     {
-      "start": "2026-12-01T06:38:21Z",
-      "end": "2026-12-01T06:41:53Z",
-      "start_et": "Tue 2026-12-01 01:38 ET",
-      "hours": 0.0589,
-      "rules_s": {
-       "B": 212
       }
      },
      {
@@ -642698,15 +641073,6 @@
       }
      },
      {
-      "start": "2026-12-02T04:50:05Z",
-      "end": "2026-12-02T05:20:08Z",
-      "start_et": "Tue 2026-12-01 23:50 ET",
-      "hours": 0.5008,
-      "rules_s": {
-       "B": 1803
-      }
-     },
-     {
       "start": "2026-12-02T08:55:34Z",
       "end": "2026-12-02T09:00:44Z",
       "start_et": "Wed 2026-12-02 03:55 ET",
@@ -642716,39 +641082,12 @@
       }
      },
      {
-      "start": "2026-12-02T22:31:40Z",
-      "end": "2026-12-02T22:44:13Z",
-      "start_et": "Wed 2026-12-02 17:31 ET",
-      "hours": 0.2092,
-      "rules_s": {
-       "B": 753
-      }
-     },
-     {
       "start": "2026-12-03T00:55:25Z",
       "end": "2026-12-03T01:00:34Z",
       "start_et": "Wed 2026-12-02 19:55 ET",
       "hours": 0.0858,
       "rules_s": {
        "A": 309
-      }
-     },
-     {
-      "start": "2026-12-03T03:21:50Z",
-      "end": "2026-12-03T04:10:24Z",
-      "start_et": "Wed 2026-12-02 22:21 ET",
-      "hours": 0.8094,
-      "rules_s": {
-       "B": 2914
-      }
-     },
-     {
-      "start": "2026-12-03T05:10:24Z",
-      "end": "2026-12-03T05:22:27Z",
-      "start_et": "Thu 2026-12-03 00:10 ET",
-      "hours": 0.2008,
-      "rules_s": {
-       "B": 723
       }
      },
      {
@@ -642789,59 +641128,21 @@
       }
      },
      {
-      "start": "2026-12-08T00:37:39Z",
-      "end": "2026-12-08T01:09:12Z",
-      "start_et": "Mon 2026-12-07 19:37 ET",
-      "hours": 0.5258,
+      "start": "2026-12-08T00:55:35Z",
+      "end": "2026-12-08T01:00:33Z",
+      "start_et": "Mon 2026-12-07 19:55 ET",
+      "hours": 0.0828,
       "rules_s": {
-       "B": 1595,
        "A": 298
       }
      },
      {
-      "start": "2026-12-08T02:40:13Z",
-      "end": "2026-12-08T03:15:16Z",
-      "start_et": "Mon 2026-12-07 21:40 ET",
-      "hours": 0.5842,
+      "start": "2026-12-08T08:55:20Z",
+      "end": "2026-12-08T09:00:43Z",
+      "start_et": "Tue 2026-12-08 03:55 ET",
+      "hours": 0.0897,
       "rules_s": {
-       "B": 2103
-      }
-     },
-     {
-      "start": "2026-12-08T04:44:17Z",
-      "end": "2026-12-08T06:41:23Z",
-      "start_et": "Mon 2026-12-07 23:44 ET",
-      "hours": 1.9517,
-      "rules_s": {
-       "B": 7026
-      }
-     },
-     {
-      "start": "2026-12-08T08:54:26Z",
-      "end": "2026-12-08T09:01:28Z",
-      "start_et": "Tue 2026-12-08 03:54 ET",
-      "hours": 0.1172,
-      "rules_s": {
-       "B": 99,
        "A": 323
-      }
-     },
-     {
-      "start": "2026-12-08T11:39:02Z",
-      "end": "2026-12-08T11:45:34Z",
-      "start_et": "Tue 2026-12-08 06:39 ET",
-      "hours": 0.1089,
-      "rules_s": {
-       "B": 392
-      }
-     },
-     {
-      "start": "2026-12-08T13:25:05Z",
-      "end": "2026-12-08T13:26:37Z",
-      "start_et": "Tue 2026-12-08 08:25 ET",
-      "hours": 0.0256,
-      "rules_s": {
-       "B": 92
       }
      },
      {
@@ -642854,58 +641155,12 @@
       }
      },
      {
-      "start": "2026-12-09T04:29:06Z",
-      "end": "2026-12-09T05:59:11Z",
-      "start_et": "Tue 2026-12-08 23:29 ET",
-      "hours": 1.5014,
+      "start": "2026-12-09T08:55:27Z",
+      "end": "2026-12-09T09:00:04Z",
+      "start_et": "Wed 2026-12-09 03:55 ET",
+      "hours": 0.0769,
       "rules_s": {
-       "B": 5405
-      }
-     },
-     {
-      "start": "2026-12-09T08:48:45Z",
-      "end": "2026-12-09T09:01:17Z",
-      "start_et": "Wed 2026-12-09 03:48 ET",
-      "hours": 0.2089,
-      "rules_s": {
-       "B": 475,
        "A": 277
-      }
-     },
-     {
-      "start": "2026-12-10T08:30:04Z",
-      "end": "2026-12-10T08:36:06Z",
-      "start_et": "Thu 2026-12-10 03:30 ET",
-      "hours": 0.1006,
-      "rules_s": {
-       "B": 362
-      }
-     },
-     {
-      "start": "2026-12-11T03:03:12Z",
-      "end": "2026-12-11T03:30:44Z",
-      "start_et": "Thu 2026-12-10 22:03 ET",
-      "hours": 0.4589,
-      "rules_s": {
-       "B": 1652
-      }
-     },
-     {
-      "start": "2026-12-11T04:38:45Z",
-      "end": "2026-12-11T04:56:17Z",
-      "start_et": "Thu 2026-12-10 23:38 ET",
-      "hours": 0.2922,
-      "rules_s": {
-       "B": 1052
-      }
-     },
-     {
-      "start": "2026-12-11T05:56:17Z",
-      "end": "2026-12-11T06:00:19Z",
-      "start_et": "Fri 2026-12-11 00:56 ET",
-      "hours": 0.0672,
-      "rules_s": {
-       "B": 242
       }
      },
      {
@@ -642918,12 +641173,11 @@
       }
      },
      {
-      "start": "2026-12-12T00:20:43Z",
+      "start": "2026-12-12T00:55:33Z",
       "end": "2026-12-13T18:44:46Z",
-      "start_et": "Fri 2026-12-11 19:20 ET",
-      "hours": 42.4008,
+      "start_et": "Fri 2026-12-11 19:55 ET",
+      "hours": 41.8203,
       "rules_s": {
-       "B": 2090,
        "A": 150553
       }
      }
@@ -644680,34 +642934,34 @@
    },
    "tx_in_guard_by_type": {
     "Borrow": {
-     "count": 15,
-     "usd": 2912.49
+     "count": 14,
+     "usd": 2661.83
     },
     "Repay": {
-     "count": 22,
-     "usd": 2881.56
+     "count": 20,
+     "usd": 2390.6
     },
     "Supply": {
      "count": 12,
      "usd": 2908.61
     },
     "SupplyCollateral": {
-     "count": 42,
-     "usd": 62480.08
+     "count": 39,
+     "usd": 62061.7
     },
     "Withdraw": {
      "count": 1,
      "usd": 998.05
     },
     "WithdrawCollateral": {
-     "count": 36,
-     "usd": 12730.63
+     "count": 34,
+     "usd": 11915.7
     }
    },
    "refused_in_guard": {
     "Borrow": {
-     "count": 15,
-     "usd": 2912.49
+     "count": 14,
+     "usd": 2661.83
     },
     "WithdrawCollateral": {
      "count": 8,
@@ -644716,24 +642970,24 @@
    },
    "not_refused_in_guard": {
     "Repay": {
-     "count": 22,
-     "usd": 2881.56
+     "count": 20,
+     "usd": 2390.6
     },
     "Supply": {
      "count": 12,
      "usd": 2908.61
     },
     "SupplyCollateral": {
-     "count": 42,
-     "usd": 62480.08
+     "count": 39,
+     "usd": 62061.7
     },
     "Withdraw": {
      "count": 1,
      "usd": 998.05
     },
     "WithdrawCollateral(no debt, oracle not called)": {
-     "count": 28,
-     "usd": 10498.2
+     "count": 26,
+     "usd": 9683.27
     }
    },
    "withdraw_collateral_ambiguous": [],
@@ -645464,27 +643718,6 @@
      "would_be_refused": false
     },
     {
-     "txHash": "0x47f3b6391815989d8eaaacd4ee73043ba21946c957050a9fab54310099170c42",
-     "block": 77338193,
-     "logIndex": 59,
-     "ts": 1796107229,
-     "utc": "2026-12-01T06:40:29Z",
-     "type": "SupplyCollateral",
-     "user": "0x578bfc263143ef53fa1e2f7ee86bd17918f26578",
-     "assets_collateral": 0.013043109301629493,
-     "feed_price": 355.08091649,
-     "usd": 4.631359,
-     "feed_age_min": 62.13,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-01T06:38:21Z",
-      "2026-12-01T06:41:53Z"
-     ],
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
      "txHash": "0x764d6e9c997a2d58f951b49187e9917137e60d7e70aef0593ab3f8038f14d27d",
      "block": 77664331,
      "logIndex": 3,
@@ -646068,184 +644301,6 @@
      "would_be_refused": false
     },
     {
-     "txHash": "0xfeaf80441888eeea4e340bea375e1d3388c4404a10ef9fdbd682d6b893aad164",
-     "block": 77921693,
-     "logIndex": 8,
-     "ts": 1796690729,
-     "utc": "2026-12-08T00:45:29Z",
-     "type": "SupplyCollateral",
-     "user": "0x4a1c9c2b62cce9bf8ef278046d6279d3045cd276",
-     "assets_collateral": 0.006734895198452068,
-     "feed_price": 350.07504938,
-     "usd": 2.357719,
-     "feed_age_min": 67.83,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-08T00:37:39Z",
-      "2026-12-08T01:09:12Z"
-     ],
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x0601affc0b587eea53bbd468e7b832f93fe4f2fee181a8a9a7fb9fc00932076e",
-     "block": 78265815,
-     "logIndex": 22,
-     "ts": 1797034851,
-     "utc": "2026-12-12T00:20:51Z",
-     "type": "Repay",
-     "user": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "assets_usdc": 240.312119,
-     "usd": 240.312119,
-     "feed_age_min": 60.13,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-12T00:20:43Z",
-      "2026-12-13T18:44:46Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "receiver": null,
-     "tx_from": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x0601affc0b587eea53bbd468e7b832f93fe4f2fee181a8a9a7fb9fc00932076e",
-     "block": 78265815,
-     "logIndex": 26,
-     "ts": 1797034851,
-     "utc": "2026-12-12T00:20:51Z",
-     "type": "WithdrawCollateral",
-     "user": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "assets_collateral": 1.1847422560890792,
-     "feed_price": 340.61521648,
-     "usd": 403.54124,
-     "feed_age_min": 60.13,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-12T00:20:43Z",
-      "2026-12-13T18:44:46Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "borrowShares_pre_block": 239767728748841,
-     "borrowShares_post_block": 0,
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x7e4541b512c1125e182377dab56bda0b34eb11276855a0bdb57d2aa942782834",
-     "block": 78265834,
-     "logIndex": 28,
-     "ts": 1797034870,
-     "utc": "2026-12-12T00:21:10Z",
-     "type": "SupplyCollateral",
-     "user": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "assets_collateral": 1.2077768111948606,
-     "feed_price": 340.61521648,
-     "usd": 411.38716,
-     "feed_age_min": 60.45,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-12T00:20:43Z",
-      "2026-12-13T18:44:46Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "receiver": null,
-     "tx_from": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0x7e4541b512c1125e182377dab56bda0b34eb11276855a0bdb57d2aa942782834",
-     "block": 78265834,
-     "logIndex": 35,
-     "ts": 1797034870,
-     "utc": "2026-12-12T00:21:10Z",
-     "type": "Borrow",
-     "user": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "assets_usdc": 250.652359,
-     "usd": 250.652359,
-     "feed_age_min": 60.45,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-12T00:20:43Z",
-      "2026-12-13T18:44:46Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": true,
-     "would_be_refused": true
-    },
-    {
-     "txHash": "0xa40a3462e8d594a39d945f77ba348bee28a2eac4faaaa06e108fdc0153c64508",
-     "block": 78265843,
-     "logIndex": 40,
-     "ts": 1797034879,
-     "utc": "2026-12-12T00:21:19Z",
-     "type": "Repay",
-     "user": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "assets_usdc": 250.652361,
-     "usd": 250.652361,
-     "feed_age_min": 60.6,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-12T00:20:43Z",
-      "2026-12-13T18:44:46Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "receiver": null,
-     "tx_from": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
-     "txHash": "0xa40a3462e8d594a39d945f77ba348bee28a2eac4faaaa06e108fdc0153c64508",
-     "block": 78265843,
-     "logIndex": 44,
-     "ts": 1797034879,
-     "utc": "2026-12-12T00:21:19Z",
-     "type": "WithdrawCollateral",
-     "user": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "assets_collateral": 1.2077768111948606,
-     "feed_price": 340.61521648,
-     "usd": 411.38716,
-     "feed_age_min": 60.6,
-     "clock": "open",
-     "rules": "B",
-     "guard_interval": [
-      "2026-12-12T00:20:43Z",
-      "2026-12-13T18:44:46Z"
-     ],
-     "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "onBehalf": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "tx_from": "0x52811dde52488be7896f7ddd6328a8755a510941",
-     "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-     "borrowShares_pre_block": 250084543365566,
-     "borrowShares_post_block": 0,
-     "oracle_called": false,
-     "would_be_refused": false
-    },
-    {
      "txHash": "0x71b43c433d999bf965ad412a1ebb37c57c02e681afba6ef41323dceca017155f",
      "block": 78273699,
      "logIndex": 44,
@@ -646259,7 +644314,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646280,7 +644335,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646305,7 +644360,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646330,7 +644385,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646351,7 +644406,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646372,7 +644427,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646400,7 +644455,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646421,7 +644476,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646448,7 +644503,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646469,7 +644524,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646490,7 +644545,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646518,7 +644573,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646543,7 +644598,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646568,7 +644623,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646594,7 +644649,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646622,7 +644677,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646643,7 +644698,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646670,7 +644725,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646691,7 +644746,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646712,7 +644767,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646740,7 +644795,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646761,7 +644816,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646788,7 +644843,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646808,7 +644863,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646829,7 +644884,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -646850,7 +644905,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xd6636414cf7836857297427111a0ff446b558338",
@@ -646875,7 +644930,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xf68fe71631fcc9c755d2085f8b77557e7e909eff",
@@ -646900,7 +644955,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xd6636414cf7836857297427111a0ff446b558338",
@@ -646926,7 +644981,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646951,7 +645006,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -646976,7 +645031,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647002,7 +645057,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647030,7 +645085,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647055,7 +645110,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647080,7 +645135,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647106,7 +645161,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647134,7 +645189,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647159,7 +645214,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647184,7 +645239,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647210,7 +645265,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647238,7 +645293,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -647259,7 +645314,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647287,7 +645342,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -647308,7 +645363,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647336,7 +645391,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647361,7 +645416,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647386,7 +645441,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647412,7 +645467,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647439,7 +645494,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xd6636414cf7836857297427111a0ff446b558338",
@@ -647465,7 +645520,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xd6636414cf7836857297427111a0ff446b558338",
@@ -647492,7 +645547,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xd6636414cf7836857297427111a0ff446b558338",
@@ -647518,7 +645573,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xd6636414cf7836857297427111a0ff446b558338",
@@ -647546,7 +645601,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -647567,7 +645622,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647595,7 +645650,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -647616,7 +645671,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647644,7 +645699,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -647665,7 +645720,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647693,7 +645748,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -647714,7 +645769,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647742,7 +645797,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -647763,7 +645818,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "oracle_called": false,
@@ -647784,7 +645839,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647812,7 +645867,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -647837,7 +645892,7 @@
      "clock": "shut",
      "rules": "A",
      "guard_interval": [
-      "2026-12-12T00:20:43Z",
+      "2026-12-12T00:55:33Z",
       "2026-12-13T18:44:46Z"
      ],
      "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -676137,15 +674192,14 @@
     ]
    },
    "guard": {
-    "total_hours": 201.1169,
+    "total_hours": 200.3236,
     "hours_by_rule": {
      "A": 200.3144,
-     "B": 0.8025
+     "B": 0.0092
     },
     "hours_in_intervals_ge_6h": 199.8786,
     "hours_in_intervals_lt_6h_by_rule": {
-     "A": 0.445,
-     "B": 0.7933
+     "A": 0.445
     },
     "intervals": [
      {
@@ -676215,15 +674269,6 @@
       }
      },
      {
-      "start": "2026-12-01T22:28:04Z",
-      "end": "2026-12-01T22:28:06Z",
-      "start_et": "Tue 2026-12-01 17:28 ET",
-      "hours": 0.0006,
-      "rules_s": {
-       "B": 2
-      }
-     },
-     {
       "start": "2026-12-02T00:55:29Z",
       "end": "2026-12-02T01:00:09Z",
       "start_et": "Tue 2026-12-01 19:55 ET",
@@ -676248,15 +674293,6 @@
       "hours": 47.9669,
       "rules_s": {
        "A": 172681
-      }
-     },
-     {
-      "start": "2026-12-08T06:12:03Z",
-      "end": "2026-12-08T06:59:37Z",
-      "start_et": "Tue 2026-12-08 01:12 ET",
-      "hours": 0.7928,
-      "rules_s": {
-       "B": 2854
       }
      },
      {
@@ -684101,41 +682137,41 @@
  },
  "summary": {
   "wSPYx": {
-   "guarded_hours": 205.4575,
+   "guarded_hours": 200.5719,
    "guarded_hours_by_rule": {
     "A": 200.5536,
-    "B": 4.9039
+    "B": 0.0183
    },
    "refused": {
     "Borrow": {
-     "count": 492,
-     "usd": 1200201.48
+     "count": 479,
+     "usd": 1142413.85
     },
     "WithdrawCollateral": {
-     "count": 20,
-     "usd": 128599.1
+     "count": 19,
+     "usd": 77383.94
     }
    },
    "not_refused_in_guard": {
     "Repay": {
-     "count": 453,
-     "usd": 551458.98
+     "count": 443,
+     "usd": 513942.65
     },
     "Supply": {
-     "count": 82,
-     "usd": 1260257.38
+     "count": 81,
+     "usd": 1258034.69
     },
     "SupplyCollateral": {
-     "count": 2422,
-     "usd": 1302418.56
+     "count": 2408,
+     "usd": 1198224.45
     },
     "Withdraw": {
-     "count": 7,
-     "usd": 217657.34
+     "count": 6,
+     "usd": 177661.9
     },
     "WithdrawCollateral(no debt, oracle not called)": {
-     "count": 2355,
-     "usd": 769380.37
+     "count": 2344,
+     "usd": 756324.37
     }
    },
    "reopens": [
@@ -684177,10 +682213,10 @@
    ]
   },
   "wQQQx": {
-   "guarded_hours": 199.7103,
+   "guarded_hours": 199.6931,
    "guarded_hours_by_rule": {
     "A": 199.6892,
-    "B": 0.0211
+    "B": 0.0039
    },
    "refused": {
     "Borrow": {
@@ -684559,16 +682595,16 @@
    ]
   },
   "wAAPLx": {
-   "guarded_hours": 332.6111,
+   "guarded_hours": 311.8786,
    "guarded_hours_by_rule": {
     "A": 311.5917,
-    "B": 20.7694,
+    "B": 0.0369,
     "C": 0.25
    },
    "refused": {
     "Borrow": {
-     "count": 15,
-     "usd": 2912.49
+     "count": 14,
+     "usd": 2661.83
     },
     "WithdrawCollateral": {
      "count": 8,
@@ -684577,24 +682613,24 @@
    },
    "not_refused_in_guard": {
     "Repay": {
-     "count": 22,
-     "usd": 2881.56
+     "count": 20,
+     "usd": 2390.6
     },
     "Supply": {
      "count": 12,
      "usd": 2908.61
     },
     "SupplyCollateral": {
-     "count": 42,
-     "usd": 62480.08
+     "count": 39,
+     "usd": 62061.7
     },
     "Withdraw": {
      "count": 1,
      "usd": 998.05
     },
     "WithdrawCollateral(no debt, oracle not called)": {
-     "count": 28,
-     "usd": 10498.2
+     "count": 26,
+     "usd": 9683.27
     }
    },
    "reopens": [
@@ -684636,10 +682672,10 @@
    ]
   },
   "wTSLAx": {
-   "guarded_hours": 201.1169,
+   "guarded_hours": 200.3236,
    "guarded_hours_by_rule": {
     "A": 200.3144,
-    "B": 0.8025
+    "B": 0.0092
    },
    "refused": {
     "Borrow": {
@@ -684715,45 +682751,45 @@
  "totals": {
   "refused_in_guard": {
    "Borrow": {
-    "count": 1554,
-    "usd": 2997782.32
+    "count": 1540,
+    "usd": 2939744.03
    },
    "WithdrawCollateral": {
-    "count": 178,
-    "usd": 185230.23
+    "count": 177,
+    "usd": 134015.07
    }
   },
   "not_refused_in_guard": {
    "Repay": {
-    "count": 1552,
-    "usd": 1282307.84
+    "count": 1540,
+    "usd": 1244300.55
    },
    "Supply": {
-    "count": 425,
-    "usd": 2986257.5
+    "count": 424,
+    "usd": 2984034.81
    },
    "SupplyCollateral": {
-    "count": 7187,
-    "usd": 7799504.21
+    "count": 7170,
+    "usd": 7694891.72
    },
    "Withdraw": {
-    "count": 80,
-    "usd": 748234.0
+    "count": 79,
+    "usd": 708238.56
    },
    "WithdrawCollateral(no debt, oracle not called)": {
-    "count": 6745,
-    "usd": 3780159.56
+    "count": 6732,
+    "usd": 3766288.63
    }
   },
   "guarded_hours": {
-   "wSPYx": 205.4575,
-   "wQQQx": 199.7103,
+   "wSPYx": 200.5719,
+   "wQQQx": 199.6931,
    "wNVDAx": 307.5258,
    "wCRCLx": 199.1128,
    "wGOOGLx": 199.5294,
    "wSPCXx": 199.0094,
-   "wAAPLx": 332.6111,
-   "wTSLAx": 201.1169
+   "wAAPLx": 311.8786,
+   "wTSLAx": 200.3236
   }
  },
  "refused_all": [
@@ -689906,58 +687942,6 @@
    "market": "wNVDAx"
   },
   {
-   "txHash": "0x3e2eea499ed6ad97bfe59a0a4c13231099b9d27bcda4187cd2756f75b665cb6f",
-   "block": 77247265,
-   "logIndex": 18,
-   "ts": 1796016301,
-   "utc": "2026-11-30T05:25:01Z",
-   "type": "Borrow",
-   "user": "0x311169d5a8164230426ac11e655c4c4e793edcf4",
-   "assets_usdc": 100.0,
-   "usd": 100.0,
-   "feed_age_min": 70.88,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-11-30T05:14:08Z",
-    "2026-11-30T05:27:11Z"
-   ],
-   "caller": "0x311169d5a8164230426ac11e655c4c4e793edcf4",
-   "onBehalf": "0x311169d5a8164230426ac11e655c4c4e793edcf4",
-   "receiver": "0x311169d5a8164230426ac11e655c4c4e793edcf4",
-   "tx_from": "0x311169d5a8164230426ac11e655c4c4e793edcf4",
-   "tx_to": "0xeb00c490e888286357dc5b0a35d37d9260d11ab5",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0xa8aedde8f3cc2d4ad1800f75e2c174f230be4ae0d4c963b1cc7de2ff13277da2",
-   "block": 77257107,
-   "logIndex": 35,
-   "ts": 1796026143,
-   "utc": "2026-11-30T08:09:03Z",
-   "type": "Borrow",
-   "user": "0xed693734a7e33a0792f801ea9ee9d121b2d29917",
-   "assets_usdc": 1200.0,
-   "usd": 1200.0,
-   "feed_age_min": 86.83,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-11-30T07:42:13Z",
-    "2026-11-30T08:11:46Z"
-   ],
-   "caller": "0xed693734a7e33a0792f801ea9ee9d121b2d29917",
-   "onBehalf": "0xed693734a7e33a0792f801ea9ee9d121b2d29917",
-   "receiver": "0xed693734a7e33a0792f801ea9ee9d121b2d29917",
-   "tx_from": "0xed693734a7e33a0792f801ea9ee9d121b2d29917",
-   "tx_to": "0xeb00c490e888286357dc5b0a35d37d9260d11ab5",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
    "txHash": "0x414c8376f9f0e67a04308a9bcacea4cc91f94b9b890699e2aeb54a44921a0337",
    "block": 77260007,
    "logIndex": 55,
@@ -689982,87 +687966,6 @@
    "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
    "borrowShares_pre_block": 49965498413,
    "borrowShares_post_block": 20539817997,
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0x4c64594d8ffad3b2167eb3d8f8bf96802dff90293b02c89468ef94898049d1f3",
-   "block": 77335704,
-   "logIndex": 38,
-   "ts": 1796104740,
-   "utc": "2026-12-01T05:59:00Z",
-   "type": "Borrow",
-   "user": "0x2156f29d64f81701b58877129006e8b1964149b6",
-   "assets_usdc": 20000.0,
-   "usd": 20000.0,
-   "feed_age_min": 65.73,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-01T05:53:16Z",
-    "2026-12-01T06:12:18Z"
-   ],
-   "caller": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-   "onBehalf": "0x2156f29d64f81701b58877129006e8b1964149b6",
-   "receiver": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-   "tx_from": "0x2156f29d64f81701b58877129006e8b1964149b6",
-   "tx_to": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0xb180ac04d26abd56950a13c77b7f879a903bf8005b3ce9a8360a1db1266e4d1c",
-   "block": 77502592,
-   "logIndex": 16,
-   "ts": 1796271628,
-   "utc": "2026-12-03T04:20:28Z",
-   "type": "WithdrawCollateral",
-   "user": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-   "assets_collateral": 68.75226616434334,
-   "feed_price": 744.9231852,
-   "usd": 51215.157101,
-   "feed_age_min": 89.12,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-03T03:51:21Z",
-    "2026-12-03T04:41:25Z"
-   ],
-   "caller": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-   "onBehalf": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-   "receiver": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-   "tx_from": "0xad48048fc99c85594e20ff47dd68fc5aa0a9b5fa",
-   "tx_to": "0xf27e384a863ae4ce9215d387c0d5da28936590be",
-   "borrowShares_pre_block": 35968135742062600,
-   "borrowShares_post_block": 8962664695639562,
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0x13521bc304a17eb292ad5d554248cc95c5761f012871eee76b982fe4219b2ea9",
-   "block": 77503317,
-   "logIndex": 3,
-   "ts": 1796272353,
-   "utc": "2026-12-03T04:32:33Z",
-   "type": "Borrow",
-   "user": "0x9db9ccd896f5c06d49be84befa43de825c3d2e29",
-   "assets_usdc": 35000.0,
-   "usd": 35000.0,
-   "feed_age_min": 101.2,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-03T03:51:21Z",
-    "2026-12-03T04:41:25Z"
-   ],
-   "caller": "0x9db9ccd896f5c06d49be84befa43de825c3d2e29",
-   "onBehalf": "0x9db9ccd896f5c06d49be84befa43de825c3d2e29",
-   "receiver": "0x9db9ccd896f5c06d49be84befa43de825c3d2e29",
-   "tx_from": "0x9db9ccd896f5c06d49be84befa43de825c3d2e29",
-   "tx_to": "0xeb00c490e888286357dc5b0a35d37d9260d11ab5",
    "oracle_called": true,
    "would_be_refused": true,
    "market": "wSPYx"
@@ -696449,266 +694352,6 @@
    "market": "wTSLAx"
   },
   {
-   "txHash": "0x00862436cf120137260b1c686c251f39bf513d499086a9e4baa43329fce0fe3f",
-   "block": 77942529,
-   "logIndex": 17,
-   "ts": 1796711565,
-   "utc": "2026-12-08T06:32:45Z",
-   "type": "Borrow",
-   "user": "0xd51606ca34e291caa2bf5a7931d2ae2966bbfc98",
-   "assets_usdc": 0.610147,
-   "usd": 0.610147,
-   "feed_age_min": 70.45,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-08T06:22:18Z",
-    "2026-12-08T06:54:21Z"
-   ],
-   "caller": "0xd51606ca34e291caa2bf5a7931d2ae2966bbfc98",
-   "onBehalf": "0xd51606ca34e291caa2bf5a7931d2ae2966bbfc98",
-   "receiver": "0xd51606ca34e291caa2bf5a7931d2ae2966bbfc98",
-   "tx_from": "0xd51606ca34e291caa2bf5a7931d2ae2966bbfc98",
-   "tx_to": "0xeb00c490e888286357dc5b0a35d37d9260d11ab5",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0x859accbcdc9225f98cd496fc70ab56d1f029e251675a8e2316c5592618543c85",
-   "block": 77942728,
-   "logIndex": 15,
-   "ts": 1796711764,
-   "utc": "2026-12-08T06:36:04Z",
-   "type": "Borrow",
-   "user": "0x655f1db528afa994aa4103a0d441f6716ecf23dd",
-   "assets_usdc": 50.0,
-   "usd": 50.0,
-   "feed_age_min": 73.77,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-08T06:22:18Z",
-    "2026-12-08T06:54:21Z"
-   ],
-   "caller": "0x655f1db528afa994aa4103a0d441f6716ecf23dd",
-   "onBehalf": "0x655f1db528afa994aa4103a0d441f6716ecf23dd",
-   "receiver": "0x655f1db528afa994aa4103a0d441f6716ecf23dd",
-   "tx_from": "0x655f1db528afa994aa4103a0d441f6716ecf23dd",
-   "tx_to": "0xeb00c490e888286357dc5b0a35d37d9260d11ab5",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0xef6d87add2505b3b75135e0a5e74b763a85c5935dc0be7777def1e815c1881e1",
-   "block": 77948037,
-   "logIndex": 46,
-   "ts": 1796717073,
-   "utc": "2026-12-08T08:04:33Z",
-   "type": "Borrow",
-   "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "assets_usdc": 223.67446,
-   "usd": 223.67446,
-   "feed_age_min": 70.2,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-08T07:54:21Z",
-    "2026-12-08T08:06:23Z"
-   ],
-   "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0x810adda596e9a1c8c539733a4ff26b61fd50e20924b7c8de3a7808dbf596acaf",
-   "block": 77948050,
-   "logIndex": 63,
-   "ts": 1796717086,
-   "utc": "2026-12-08T08:04:46Z",
-   "type": "Borrow",
-   "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "assets_usdc": 219.299192,
-   "usd": 219.299192,
-   "feed_age_min": 70.42,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-08T07:54:21Z",
-    "2026-12-08T08:06:23Z"
-   ],
-   "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0xa398d354d5d631e6a300ec09d19ac7efdf8a05108837fcdd0c882096a687f254",
-   "block": 77948063,
-   "logIndex": 40,
-   "ts": 1796717099,
-   "utc": "2026-12-08T08:04:59Z",
-   "type": "Borrow",
-   "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "assets_usdc": 215.08809,
-   "usd": 215.08809,
-   "feed_age_min": 70.63,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-08T07:54:21Z",
-    "2026-12-08T08:06:23Z"
-   ],
-   "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0x7122db482e34e86aae7abe9950cce23bda238ba4654b729a28b6d074e3d3bb24",
-   "block": 77948076,
-   "logIndex": 44,
-   "ts": 1796717112,
-   "utc": "2026-12-08T08:05:12Z",
-   "type": "Borrow",
-   "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "assets_usdc": 210.934111,
-   "usd": 210.934111,
-   "feed_age_min": 70.85,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-08T07:54:21Z",
-    "2026-12-08T08:06:23Z"
-   ],
-   "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0xe6a1bb0e7b72a03236bc327b01b6b7ac4e02f6c777b308ff59280b090c2439de",
-   "block": 77948089,
-   "logIndex": 75,
-   "ts": 1796717125,
-   "utc": "2026-12-08T08:05:25Z",
-   "type": "Borrow",
-   "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "assets_usdc": 206.872186,
-   "usd": 206.872186,
-   "feed_age_min": 71.07,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-08T07:54:21Z",
-    "2026-12-08T08:06:23Z"
-   ],
-   "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0x3cf98dab794d9c90f5f95f0174a4ab81bc6448cdba6a3a0d0f37d8a616b01fd4",
-   "block": 77948101,
-   "logIndex": 47,
-   "ts": 1796717137,
-   "utc": "2026-12-08T08:05:37Z",
-   "type": "Borrow",
-   "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "assets_usdc": 202.825359,
-   "usd": 202.825359,
-   "feed_age_min": 71.27,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-08T07:54:21Z",
-    "2026-12-08T08:06:23Z"
-   ],
-   "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0x4c3873960fe19c5a1844973d88e4812e3e6c9845ca4739e85dde45aafcea41ac",
-   "block": 77948115,
-   "logIndex": 62,
-   "ts": 1796717151,
-   "utc": "2026-12-08T08:05:51Z",
-   "type": "Borrow",
-   "user": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "assets_usdc": 158.32519,
-   "usd": 158.32519,
-   "feed_age_min": 71.5,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-08T07:54:21Z",
-    "2026-12-08T08:06:23Z"
-   ],
-   "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "onBehalf": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "tx_from": "0x5cfc754dcfdb43c576b4e8bb4d834525f3b1c858",
-   "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wSPYx"
-  },
-  {
-   "txHash": "0x7e4541b512c1125e182377dab56bda0b34eb11276855a0bdb57d2aa942782834",
-   "block": 78265834,
-   "logIndex": 35,
-   "ts": 1797034870,
-   "utc": "2026-12-12T00:21:10Z",
-   "type": "Borrow",
-   "user": "0x52811dde52488be7896f7ddd6328a8755a510941",
-   "assets_usdc": 250.652359,
-   "usd": 250.652359,
-   "feed_age_min": 60.45,
-   "clock": "open",
-   "rules": "B",
-   "guard_interval": [
-    "2026-12-12T00:20:43Z",
-    "2026-12-13T18:44:46Z"
-   ],
-   "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "onBehalf": "0x52811dde52488be7896f7ddd6328a8755a510941",
-   "receiver": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "tx_from": "0x52811dde52488be7896f7ddd6328a8755a510941",
-   "tx_to": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
-   "oracle_called": true,
-   "would_be_refused": true,
-   "market": "wAAPLx"
-  },
-  {
    "txHash": "0x016b97d9ac35b6a513c1beeb2bb345a8ef97ecacc8a6c2ccf5cefc1b4a607472",
    "block": 78270148,
    "logIndex": 11,
@@ -697554,7 +695197,7 @@
    "clock": "shut",
    "rules": "A",
    "guard_interval": [
-    "2026-12-12T00:20:43Z",
+    "2026-12-12T00:55:33Z",
     "2026-12-13T18:44:46Z"
    ],
    "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -702818,7 +700461,7 @@
    "clock": "shut",
    "rules": "A",
    "guard_interval": [
-    "2026-12-12T00:20:43Z",
+    "2026-12-12T00:55:33Z",
     "2026-12-13T18:44:46Z"
    ],
    "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -709484,7 +707127,7 @@
    "clock": "shut",
    "rules": "A",
    "guard_interval": [
-    "2026-12-12T00:20:43Z",
+    "2026-12-12T00:55:33Z",
     "2026-12-13T18:44:46Z"
    ],
    "caller": "0xd6636414cf7836857297427111a0ff446b558338",
@@ -710345,7 +707988,7 @@
    "clock": "shut",
    "rules": "A",
    "guard_interval": [
-    "2026-12-12T00:20:43Z",
+    "2026-12-12T00:55:33Z",
     "2026-12-13T18:44:46Z"
    ],
    "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -712249,7 +709892,7 @@
    "clock": "shut",
    "rules": "A",
    "guard_interval": [
-    "2026-12-12T00:20:43Z",
+    "2026-12-12T00:55:33Z",
     "2026-12-13T18:44:46Z"
    ],
    "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -713991,7 +711634,7 @@
    "clock": "shut",
    "rules": "A",
    "guard_interval": [
-    "2026-12-12T00:20:43Z",
+    "2026-12-12T00:55:33Z",
     "2026-12-13T18:44:46Z"
    ],
    "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -715947,7 +713590,7 @@
    "clock": "shut",
    "rules": "A",
    "guard_interval": [
-    "2026-12-12T00:20:43Z",
+    "2026-12-12T00:55:33Z",
     "2026-12-13T18:44:46Z"
    ],
    "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -716364,7 +714007,7 @@
    "clock": "shut",
    "rules": "A",
    "guard_interval": [
-    "2026-12-12T00:20:43Z",
+    "2026-12-12T00:55:33Z",
     "2026-12-13T18:44:46Z"
    ],
    "caller": "0xd6636414cf7836857297427111a0ff446b558338",
@@ -729973,7 +727616,7 @@
    "clock": "shut",
    "rules": "A",
    "guard_interval": [
-    "2026-12-12T00:20:43Z",
+    "2026-12-12T00:55:33Z",
     "2026-12-13T18:44:46Z"
    ],
    "caller": "0xcd82c53a71398de427c7f664f15e9b41d0be0ccb",
@@ -730326,7 +727969,7 @@
  ],
  "transition_endpoint_disagreements": [],
  "meta": {
-  "generated_at": "2026-12-13T21:47:12Z",
+  "generated_at": "2026-12-13T22:37:43Z",
   "rpc": "https://rpc.xlayer.tech",
   "morpho_api": "https://blue-api.morpho.org/graphql",
   "to_block": 78418450,
@@ -730353,6 +727996,7 @@
   "rule": {
    "A_shut_min_age_s": 900,
    "B_open_max_age_s": 3600,
+   "B_offhours_max_age_s": 14400,
    "failopen_age_s": 432000,
    "max_attestation_age_s": 1800,
    "blackout_window_s": 900
@@ -730467,13 +728111,13 @@
     "only_in_api": 0,
     "api_last_utc": "2026-12-08T05:12:51Z",
     "only_on_chain_by_type": {
-     "SupplyCollateral": 4424,
      "WithdrawCollateral": 4414,
      "Repay": 663,
+     "SupplyCollateral": 4424,
      "Borrow": 638,
+     "Withdraw": 27,
      "Supply": 87,
-     "Liquidation": 1,
-     "Withdraw": 27
+     "Liquidation": 1
     }
    },
    "wQQQx": {
@@ -730533,8 +728177,8 @@
     "only_on_chain_by_type": {}
    }
   },
-  "rpc_http_requests_this_run": 10739,
-  "runtime_s": 7325.0,
+  "rpc_http_requests_this_run": 0,
+  "runtime_s": 8.9,
   "notes": [
    "Clock timeline: MarketClock.stateOf + blackoutUntil sampled every grid-step blocks; every class change between two samples was binary-searched to the exact block with the contract's own regime()/primaryCapNow()/stateOf().halted views.",
    "Completeness: every grid interval in which observedAt changed was re-probed <= 5 s before the attestation it ends on (recursively), so only a state that lived < ~5 s could be missed.",
