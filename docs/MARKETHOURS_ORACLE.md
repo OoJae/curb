@@ -92,6 +92,31 @@ pauses, which happen when the issuer's 5-minute cut at a session boundary lands 
 | 30 min | 1,712 | 23, 3.4 h in total |
 | 60 min | 1,697 | 6, 1.0 h in total |
 
+### The first live reopen, Mon 14 Dec 2026
+
+The replay ends on Sunday evening. A few hours later the venue reopened with all sixteen deployed oracles (both
+versions) on chain, so this one is measured, not replayed. Each oracle was read with `check()` at blocks around the
+reopen. The first pricing block was found by bisection and checked against the block before it:
+
+| Market | MarketClock says open (UTC) | Oracle prices again (UTC) | Gap |
+|---|---|---|---:|
+| wSPYx | 01:00:30 | 01:00:41 (block 78,441,005) | 11 s |
+| wQQQx | 01:00:12 | 01:00:18 (block 78,440,982) | 6 s |
+| wNVDAx | 01:00:30 | 01:00:52 (block 78,441,016) | 22 s |
+| wCRCLx | 01:00:30 | 01:00:35 (block 78,440,999) | 5 s |
+| wGOOGLx | 01:00:30 | 01:00:28 (block 78,440,992) | −2 s |
+| wSPCXx | 01:00:12 | 01:00:52 (block 78,441,016) | 40 s |
+| wAAPLx | 01:00:30 | 01:00:47 (block 78,441,011) | 17 s |
+| wTSLAx | 01:00:30 | 01:00:26 (block 78,440,990) | −4 s |
+
+- Each oracle priced again in the block of its feed's first update, with a feed age of 0 s. The two versions
+  agreed at every block read.
+- In six markets MarketClock said open before the feed moved. For those 5–40 seconds the oracles refused under
+  rule 2 (verdict 5): the venue was open and the feed was still about 48 hours old.
+- In wGOOGLx and wTSLAx the feed moved first, 2 and 4 seconds before MarketClock said open. The oracles priced
+  from that block, because rule 1 needs the feed to have been still for 15 minutes.
+- When they moved, the feeds had been still for 172,825–178,803 s (about 48 to 50 hours).
+
 ## What the oracle does
 
 It wraps the market's existing oracle (`BASE`). When it answers, the answer is `BASE.price()`, bit for bit. It

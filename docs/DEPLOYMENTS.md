@@ -744,6 +744,10 @@ byte-identical `sender.ts` (deploy.sh checks this) with the Builder Code `dd7u50
 - **Funding:** 0.01 OKB from the team. Expected spend is about 40 small transactions a day.
 - **Rollback:** `docker rm -f curb-pointer` on the box. The pointer contract needs nobody, so stopping the service
   only stops the observations.
+- **First US reopen recorded, 14 Dec 2026:** wNVDAx epoch 1: shut witnessed 00:57:15Z, reopened 01:00:33Z (block
+  78,440,997), print 129.515821589196688090 at 01:05:43Z. wAAPLx epoch 1: shut witnessed 00:57:18Z, reopened
+  01:00:35Z (block 78,440,999), print 341.163710797181058898 at 01:05:54Z. Prints are Scorecard's `priceNow`,
+  USD per whole wrapper share. The six US names registered on 21 Nov have no pointer record.
 
 ## MarketHoursOracle: one guarded oracle per Morpho xStock market — 13 Dec 2026
 
@@ -810,6 +814,9 @@ verified on Sourcify (exact match, creation and runtime). Windows: `STALE_WHEN_S
   one, `BASE`, `FEED`, `CLOCK`, `WRAPPER`, `GUARDIAN` and the four windows equal what the script was given;
   `guardOff` is false; `basePrice()` equals the live oracle's `price()`; `check()` = (4 REFUSED_MARKET_SHUT,
   170,904–176,882 s, 1 CLOSED); and `price()` reverts `MarketShut` with that same feed age.
+- **First reopen, 14 Dec 2026 01:00Z:** all sixteen oracles (both versions) went from refusing to pricing in the
+  block of their feed's first update, 01:00:18–01:00:52Z (blocks 78,440,982–78,441,016). That was at most 40 s after
+  MarketClock said open; the per-market table is in [MARKETHOURS_ORACLE.md](MARKETHOURS_ORACLE.md).
 - **Rollback:** none needed. Nothing uses them. The guardian's `switchOff()` makes any one of them a plain pass-through.
 
 ## Offchain services — Railway project `curb` — 14 Sept 2026
