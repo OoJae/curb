@@ -133,6 +133,25 @@ test("holiday 19 Oct (Monday): Fri 16 Oct 15:55 → Tue 20 Oct 09:30", () => {
   assert.equal(w.kind, "holiday");
 });
 
+test("New Year, HKEX: half day Thu 31 Dec 11:55 → Mon 4 Jan 09:30", () => {
+  for (const at of ["2026-12-31T04:30:00Z", "2026-12-31T12:00:00Z", "2027-01-01T03:00:00Z", "2027-01-02T12:00:00Z"]) {
+    const w = closureAt(Z(at))!;
+    assert.equal(w.startMs, Z("2026-12-31T03:55:00Z"), at);
+    assert.equal(w.endMs, Z("2027-01-04T01:30:00Z"), at);
+    assert.equal(w.kind, "holiday", at);
+  }
+});
+
+test("Christmas and New Year, US: shut from the 13:00 ET close to Sunday 20:00 ET; 1 Jan to Sunday 20:00 ET", () => {
+  for (const at of ["2026-12-24T19:00:00Z", "2026-12-25T12:00:00Z", "2026-12-27T11:00:00Z"]) {
+    assert.equal(isOpenAt(Z(at), NASDAQ), false, at);
+    assert.equal(nextReopenMs(Z(at), NASDAQ), Z("2026-12-28T01:00:00Z"), at);
+  }
+  assert.equal(isOpenAt(Z("2027-01-01T12:00:00Z"), NASDAQ), false);
+  assert.equal(nextReopenMs(Z("2027-01-01T12:00:00Z"), NASDAQ), Z("2027-01-04T01:00:00Z"));
+  assert.equal(nextReopenMs(Z("2027-01-18T12:00:00Z"), NASDAQ), Z("2027-01-19T01:00:00Z"));
+});
+
 test("every closure kind over two weeks is one of the four HKEX kinds", () => {
   const ws = closureWindows(Z("2026-09-21T00:00:00Z"), Z("2026-10-05T00:00:00Z"));
   const kinds = new Set(ws.map((w) => w.kind));

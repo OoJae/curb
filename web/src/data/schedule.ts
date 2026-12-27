@@ -18,7 +18,9 @@
  * The facts it encodes (docs/specs/brand-site-video.md §0, DECISIONS D-4):
  *   HKEX sessions 09:30–12:00 and 13:00–16:00 HKT carry primary capacity; 09:00–09:30 and 16:00–16:10
  *   are "extended" with a zero cap; the issuer cuts capacity 300 s before each period ends (11:55, 15:55);
- *   holidays 1 Oct and 19 Oct 2026. So a normal day has 320 open minutes and a normal week 141 h 20 m shut.
+ *   a normal day has 320 open minutes and a normal week 141 h 20 m shut.
+ * The two holiday lists are static copies of what the issuer publishes, last refreshed 27 Dec 2026, and run to
+ * 26 Mar 2027. Refresh them before then, or the countdowns will run straight through the next holiday.
  *
  * Pure and host-timezone independent: wall-clock times are read with Intl in the venue's zone, never the
  * host's. The tests run under TZ=UTC, Asia/Hong_Kong, America/Los_Angeles and Pacific/Kiritimati.
@@ -77,6 +79,14 @@ export const HKEX: Venue = {
       holidays: [
         { startsAt: "2026-09-30T16:00:00.000Z", endsAt: "2026-10-01T16:00:00.000Z", kind: "Closed" },
         { startsAt: "2026-10-18T16:00:00.000Z", endsAt: "2026-10-19T16:00:00.000Z", kind: "Closed" },
+        { startsAt: "2026-12-24T04:00:00.000Z", endsAt: "2026-12-24T16:00:00.000Z", kind: "Closed" },
+        { startsAt: "2026-12-24T16:00:00.000Z", endsAt: "2026-12-25T16:00:00.000Z", kind: "Closed" },
+        { startsAt: "2026-12-31T04:00:00.000Z", endsAt: "2026-12-31T16:00:00.000Z", kind: "Closed" },
+        { startsAt: "2026-12-31T16:00:00.000Z", endsAt: "2027-01-01T16:00:00.000Z", kind: "Closed" },
+        { startsAt: "2027-02-05T04:00:00.000Z", endsAt: "2027-02-05T16:00:00.000Z", kind: "Closed" },
+        { startsAt: "2027-02-07T16:00:00.000Z", endsAt: "2027-02-08T16:00:00.000Z", kind: "Closed" },
+        { startsAt: "2027-02-08T16:00:00.000Z", endsAt: "2027-02-09T16:00:00.000Z", kind: "Closed" },
+        { startsAt: "2027-03-25T16:00:00.000Z", endsAt: "2027-03-26T16:00:00.000Z", kind: "Closed" },
       ],
     },
   },
@@ -104,6 +114,12 @@ export const NASDAQ: Venue = {
       holidays: [
         { startsAt: "2026-11-26T01:00:00.000Z", endsAt: "2026-11-27T01:00:00.000Z", kind: "Closed" },
         { startsAt: "2026-11-27T18:00:00.000Z", endsAt: "2026-11-28T01:00:00.000Z", kind: "Closed" },
+        { startsAt: "2026-12-24T18:00:00.000Z", endsAt: "2026-12-25T01:00:00.000Z", kind: "Closed" },
+        { startsAt: "2026-12-25T01:00:00.000Z", endsAt: "2026-12-26T01:00:00.000Z", kind: "Closed" },
+        { startsAt: "2027-01-01T01:00:00.000Z", endsAt: "2027-01-02T01:00:00.000Z", kind: "Closed" },
+        { startsAt: "2027-01-18T01:00:00.000Z", endsAt: "2027-01-19T01:00:00.000Z", kind: "Closed" },
+        { startsAt: "2027-02-15T01:00:00.000Z", endsAt: "2027-02-16T01:00:00.000Z", kind: "Closed" },
+        { startsAt: "2027-03-26T00:00:00.000Z", endsAt: "2027-03-27T00:00:00.000Z", kind: "Closed" },
       ],
     },
   },
