@@ -21,6 +21,7 @@ process.removeAllListeners('warning'); // stripTypeScriptTypes is flagged experi
 export const JOBS = [
   // template            output                                  w     h
   ['home', 'og/home.png', 1200, 630],
+  ['check', 'og/check.png', 1200, 630],
   ['clock', 'og/clock.png', 1200, 630],
   ['scorecard', 'og/scorecard.png', 1200, 630],
   ['api', 'og/api.png', 1200, 630],

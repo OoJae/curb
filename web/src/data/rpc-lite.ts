@@ -66,7 +66,7 @@ async function post(url: string, body: unknown, signal?: AbortSignal): Promise<a
  * One batch: eth_blockNumber + the given eth_calls at "latest" (≤ 3 items, the most drpc's free plan
  * accepts). Returns [blockNumber | null, ...call results as hex]. Tries each RPC in turn.
  */
-async function batchCalls(calls: { to: string; data: string }[], signal?: AbortSignal): Promise<[number | null, ...string[]]> {
+export async function batchCalls(calls: { to: string; data: string }[], signal?: AbortSignal): Promise<[number | null, ...string[]]> {
   const batch = [
     { jsonrpc: "2.0", id: 0, method: "eth_blockNumber", params: [] },
     ...calls.map((c, i) => ({ jsonrpc: "2.0", id: i + 1, method: "eth_call", params: [c, "latest"] })),

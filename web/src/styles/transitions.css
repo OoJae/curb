@@ -63,6 +63,10 @@
   view-transition-name: title-brand;
 }
 
+.vt-title-check {
+  view-transition-name: title-check;
+}
+
 .vt-title-404 {
   view-transition-name: title-404;
 }

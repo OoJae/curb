@@ -1,0 +1,268 @@
+/* /check. Every class starts with .ck- ; tokens only (no raw hex, no px font sizes).
+   Tool on the left, the shareable picture on the right; one column below 1024 px. Above and below are words,
+   never colour. */
+
+.ck-page {
+  padding-block: var(--s-6) var(--section);
+  row-gap: var(--s-5);
+}
+
+@media (min-width: 1024px) {
+  .ck-page {
+    padding-block-start: var(--s-10);
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .ck-page > .ck-share {
+    grid-row: 1 / span 3;
+    position: sticky;
+    top: var(--s-4);
+    align-self: start;
+    padding-inline-start: var(--s-3);
+  }
+}
+
+.ck-intro > * + * {
+  margin-top: var(--s-2);
+}
+
+/* ── inputs ────────────────────────────────────────────────────────────────────────────────── */
+.ck-form {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.ck-stocks {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ck-stocks legend {
+  padding: 0;
+  margin-bottom: var(--s-1);
+}
+
+.ck-stocks__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-1);
+}
+
+@media (min-width: 560px) {
+  .ck-stocks__row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.ck-stock {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+}
+
+.ck-stock__face {
+  display: grid;
+  align-content: center;
+  gap: var(--s-half);
+  min-height: var(--s-8);
+  padding: var(--s-1) var(--s-1-5);
+  border: var(--rule) solid var(--hairline-strong);
+  border-radius: var(--radius);
+  transition: border-color var(--dur-micro) var(--ease-curb);
+}
+
+.ck-stock:hover .ck-stock__face {
+  border-color: var(--figure);
+}
+
+.ck-stock__name {
+  font-size: var(--t-small);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ck-stock__symbol {
+  font-family: var(--font-data);
+  font-size: var(--t-data);
+  font-stretch: var(--wdth-ledger);
+  line-height: 1;
+  color: var(--muted);
+}
+
+.ck-stock__input:checked + .ck-stock__face {
+  background: var(--figure);
+  border-color: var(--figure);
+  color: var(--ground);
+}
+
+.ck-stock__input:checked + .ck-stock__face .ck-stock__symbol {
+  color: inherit;
+}
+
+.ck-stock__input:focus-visible + .ck-stock__face {
+  outline: var(--rule-strong) solid var(--focus);
+  outline-offset: var(--s-half);
+}
+
+.ck-amount {
+  display: grid;
+  gap: var(--s-1);
+  max-width: 22rem;
+}
+
+.ck-amount__box {
+  display: flex;
+  align-items: center;
+  min-height: var(--s-6);
+  padding-inline: var(--s-1-5);
+  border: var(--rule) solid var(--hairline-strong);
+  border-radius: var(--radius);
+  font-family: var(--font-data);
+  font-size: var(--t-lede);
+}
+
+.ck-amount__box:focus-within {
+  border-color: var(--figure);
+  outline: var(--rule-strong) solid var(--focus);
+  outline-offset: var(--s-half);
+}
+
+.ck-amount__box:has([aria-invalid='true']) {
+  border-style: dashed;
+}
+
+.ck-amount__sign {
+  color: var(--muted);
+}
+
+.ck-amount__input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 0 0 0 var(--s-half);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--figure);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.ck-amount__note:empty {
+  display: none;
+}
+
+/* ── the answer ────────────────────────────────────────────────────────────────────────────── */
+.ck-result {
+  margin-top: var(--s-5);
+}
+
+.ck-gap {
+  display: grid;
+  gap: var(--s-1-5);
+}
+
+.ck-gap__figure[hidden] {
+  display: none;
+}
+
+.ck-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  padding: var(--s-2);
+  border: var(--rule) solid var(--hairline-strong);
+  border-inline-start: var(--rule-strong) solid var(--signal);
+}
+
+.ck-alert[hidden] {
+  display: none;
+}
+
+.ck-alert > p {
+  flex: 1 1 18rem;
+}
+
+.ck-rows {
+  margin-top: var(--s-4);
+}
+
+.ck-num {
+  font-family: var(--font-data);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* The time and its countdown share one line, or stack when they don't fit. */
+.ck-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-half) var(--s-2);
+}
+
+.ck-countdown {
+  align-items: center;
+}
+
+.ck-countdown[hidden] {
+  display: none;
+}
+
+.ck-asof {
+  margin-top: var(--s-1-5);
+}
+
+/* ── the picture ───────────────────────────────────────────────────────────────────────────── */
+.ck-share > * + * {
+  margin-top: var(--s-2);
+}
+
+.ck-card {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: var(--rule) solid var(--hairline-strong);
+  background: var(--ground);
+  color: var(--figure);
+}
+
+.ck-card__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ck-card__canvas[hidden] {
+  display: none;
+}
+
+.ck-card__empty {
+  padding: var(--s-3);
+  text-align: center;
+}
+
+.ck-share__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+
+.ck-share__actions [hidden] {
+  display: none;
+}
+
+/* ── method ────────────────────────────────────────────────────────────────────────────────── */
+.ck-method {
+  margin-top: var(--s-5);
+}
+
+.ck-method > .ck-method__fine,
+.ck-method > dl {
+  margin-top: var(--s-2);
+}

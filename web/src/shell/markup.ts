@@ -6,7 +6,7 @@
  */
 import { glyphSVG, markSVG } from './mark.ts';
 
-export type PageId = 'home' | 'clock' | 'scorecard' | 'api' | 'notes' | 'depth' | 'brand' | '404';
+export type PageId = 'home' | 'clock' | 'scorecard' | 'api' | 'notes' | 'depth' | 'brand' | 'check' | '404';
 
 export interface PageInfo {
   path: string;
@@ -23,11 +23,12 @@ export const PAGES: Record<PageId, PageInfo> = {
   depth: { path: '/depth', label: 'Depth', prefix: 'dp-' },
   api: { path: '/api', label: 'API', prefix: 'api-' },
   brand: { path: '/brand', label: 'Brand', prefix: 'br-' },
+  check: { path: '/check', label: 'Check', prefix: 'ck-' },
   '404': { path: '/404', label: 'Not found', prefix: 'nf-' },
 };
 
-/** Primary navigation order (spec: Clock · Scorecard · Notes · Depth · API). */
-export const NAV: PageId[] = ['clock', 'scorecard', 'notes', 'depth', 'api'];
+/** Primary navigation order (spec: Clock · Scorecard · Notes · Depth · API; Check added in front, Dec 2026). */
+export const NAV: PageId[] = ['check', 'clock', 'scorecard', 'notes', 'depth', 'api'];
 
 export const EXTERNAL = {
   api: 'https://api.curb.markets',
@@ -73,10 +74,10 @@ export function mastheadHTML(page: PageId): string {
     <nav class="masthead__nav" aria-label="Primary"><ul role="list">${nav}</ul></nav>
     <div class="masthead__regime">
       <button type="button" class="chip" data-shell="chip" popovertarget="regime-popover">
-        <span class="visually-hidden">Hong Kong hours: </span><span class="chip__glyph" data-chip-glyph>${glyphSVG('shut', { className: 'chip__svg' })}</span>
-        <span class="chip__label" data-chip-label>Shut</span>
+        ${page === 'check' ? '' : '<span class="visually-hidden">Hong Kong hours: </span>'}<span class="chip__glyph" data-chip-glyph>${glyphSVG('shut', { className: 'chip__svg' })}</span>
+        ${page === 'check' ? '<span class="chip__place">HK</span>' : ''}<span class="chip__label" data-chip-label>Shut</span>
         <span class="chip__sep" aria-hidden="true">·</span>
-        <span class="chip__time" data-chip-time><span class="chip__hhmm">--:--</span> HKT</span>
+        <span class="chip__time" data-chip-time><span class="chip__hhmm">--:--</span>${page === 'check' ? '' : ' HKT'}</span>
       </button>
       <div class="chip-pop" id="regime-popover" popover role="dialog" aria-label="Hong Kong hours" data-shell="chip-popover">
         <p class="chip-pop__lead" data-chip-sentence>Reading MarketClock on X Layer.</p>

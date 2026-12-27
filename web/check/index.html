@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-regime="shut">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Check a stock token’s price · Curb</title>
+    <meta name="description" content="Stock tokens trade all weekend. The stock market doesn’t. See how far a token is from its last market price, and when the market reopens. No wallet, no sign-up.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Curb">
+    <meta property="og:url" content="https://curb.markets/check">
+    <meta property="og:title" content="Is the token near its last market price? · Curb">
+    <meta property="og:description" content="Stock tokens trade all weekend. The stock market doesn’t. See the gap for Nvidia, Tesla, SpaceX, the S&amp;P 500 and the Nasdaq 100.">
+    <meta property="og:image" content="https://curb.markets/og/check.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A cat in an amber box, half drawn solid and half in dashes: the token is trading, the market is shut">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://curb.markets/og/check.png">
+  </head>
+  <body data-page="check">
+    <!-- The shell (masthead, footer ledger, grain) is injected by the curb-shell plugin in vite.config.ts. -->
+    <main id="main" class="page page--check" tabindex="-1">
+      <div class="wrap ck-page grid">
+        <header class="col-ledger ck-intro">
+          <p class="t-label">Curb Check · no wallet, no sign-up</p>
+          <h1 id="ck-title" class="t-h1 vt-title-check" data-reveal>How far is the token from the <em>market</em>?</h1>
+          <p class="t-lede measure">Stock tokens trade on X Layer all weekend. The stock market doesn’t. Pick a stock to see its token’s price next to the last market price.</p>
+        </header>
+
+        <section class="col-ledger ck-tool" aria-labelledby="ck-title">
+          <form class="ck-form" data-ck-form novalidate>
+            <fieldset class="ck-stocks">
+              <legend class="t-label">Stock</legend>
+              <div class="ck-stocks__row" data-ck-stocks></div>
+            </fieldset>
+            <div class="ck-amount">
+              <label class="t-label" for="ck-amount">Amount in US dollars</label>
+              <div class="ck-amount__box">
+                <span class="ck-amount__sign" aria-hidden="true">$</span>
+                <input class="ck-amount__input" id="ck-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" value="1,000" maxlength="16" aria-describedby="ck-amount-note">
+              </div>
+              <p class="t-small muted ck-amount__note" id="ck-amount-note" data-ck-amount-note></p>
+            </div>
+          </form>
+
+          <div class="ck-result" data-ck-result>
+            <p class="visually-hidden" role="status" data-ck-status></p>
+            <div class="ck-gap">
+              <p class="ck-gap__figure t-numeral" data-ck-gap>…</p>
+              <p class="ck-gap__words t-h2" data-ck-words>Reading X Layer</p>
+            </div>
+            <div class="ck-alert" data-ck-alert hidden>
+              <p class="t-body" data-ck-alert-text></p>
+              <button class="btn btn--secondary" type="button" data-ck-retry><span class="btn__label">Read again</span></button>
+            </div>
+            <dl class="ledger ck-rows">
+              <div class="ledger__row"><dt>Token price now</dt><dd><span class="ck-num" data-ck-token>…</span> <span class="muted" data-ck-token-note></span></dd></div>
+              <div class="ledger__row"><dt>Last market price</dt><dd><span class="ck-num" data-ck-last>…</span> <span class="muted" data-ck-last-note></span></dd></div>
+              <div class="ledger__row"><dt data-ck-amount-label>On $1,000</dt><dd data-ck-amount-out>…</dd></div>
+              <div class="ledger__row"><dt>The market</dt><dd data-ck-market>…</dd></div>
+              <div class="ledger__row"><dt data-ck-next-label>Reopens</dt><dd class="ck-next"><span data-ck-next>…</span> <span class="ck-countdown" data-ck-countdown hidden></span></dd></div>
+            </dl>
+            <p class="t-small muted ck-asof" data-ck-asof>Reading X Layer…</p>
+          </div>
+        </section>
+
+        <aside class="col-instrument ck-share" aria-labelledby="ck-share-title">
+          <h2 class="t-label" id="ck-share-title">Your result as a picture</h2>
+          <div class="ck-card surface-ink">
+            <canvas class="ck-card__canvas" width="1600" height="900" role="img" aria-label="Your result as a picture" data-ck-card hidden></canvas>
+            <p class="ck-card__empty t-small muted" data-ck-card-empty>The picture appears once the prices are read.</p>
+          </div>
+          <div class="ck-share__actions">
+            <button class="btn btn--primary" type="button" data-ck-save disabled><span class="btn__label">Save picture</span></button>
+            <button class="btn btn--secondary" type="button" data-ck-copy disabled hidden><span class="btn__label">Copy picture</span></button>
+            <button class="btn btn--secondary" type="button" data-ck-send disabled hidden><span class="btn__label">Share picture</span></button>
+            <a class="btn btn--secondary" data-ck-post target="_blank" rel="noopener" aria-disabled="true"><span class="btn__label">Write a post on X<span class="arrow arrow--ext" aria-hidden="true">→</span></span></a>
+          </div>
+          <p class="t-small muted ck-share__note" role="status" data-ck-share-note>X can’t attach the picture for you. Save or copy it, then add it to your post.</p>
+        </aside>
+
+        <section class="col-ledger ck-method" aria-labelledby="ck-method-title">
+          <h2 class="t-h3" id="ck-method-title">Where the numbers come from</h2>
+          <dl class="ledger">
+            <div class="ledger__row"><dt>Token price</dt><dd>The current price in one of the token’s dollar pools on X Layer, <span data-ck-pool></span>. The pool trades against <span data-ck-quote>USDG</span>, counted here as one dollar.</dd></div>
+            <div class="ledger__row"><dt>Last market price</dt><dd>The latest value of the token’s Chainlink feed, <span data-ck-feed></span>. It can keep updating for a few hours after the market shuts, then it stops.</dd></div>
+            <div class="ledger__row"><dt>Open or shut</dt><dd>MarketClock on X Layer, <span data-ck-clock></span>. The market here runs overnight on weekdays too, so it can be open when the main US session isn’t. Reopening times come from the token issuer’s published timetable.</dd></div>
+            <div class="ledger__row"><dt>One token</dt><dd data-ck-shares>One token isn’t exactly one share, because dividends are added to it. Both prices here are per token.</dd></div>
+            <div class="ledger__row"><dt>Not included</dt><dd>The pool’s 0.05% fee, and the effect a large order has on the price.</dd></div>
+          </dl>
+          <p class="t-small muted ck-method__fine">These are facts read from the chain, not advice, and they don’t say what the price will be when the market reopens. Curb has no coin.</p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/pages/check/page.ts"></script>
+  </body>
+</html>

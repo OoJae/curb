@@ -121,8 +121,15 @@ button:hover .arrow--ext {
 @media (min-width: 768px) {
   .masthead__nav ul {
     justify-content: flex-start;
-    gap: var(--s-4);
+    gap: var(--s-2);
     padding-inline-start: var(--s-3);
+  }
+}
+
+/* Six items and the regime chip only fit one row at the wide gap from here up. */
+@media (min-width: 900px) {
+  .masthead__nav ul {
+    gap: var(--s-4);
   }
 }
 

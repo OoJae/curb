@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OG · check</title>
+<link rel="stylesheet" href="/og/templates/og.css">
+<style>
+  /* Its own name for Bodoni: the arrows-only "Bodoni Moda" face in fonts.css can win over the roman letters. */
+  @font-face { font-family: 'OG Bodoni'; font-style: normal; font-weight: 400 900; src: url('/fonts/bodoni-moda.woff2') format('woff2'); }
+  @font-face { font-family: 'OG Bodoni'; font-style: italic; font-weight: 400 900; src: url('/fonts/bodoni-moda-italic.woff2') format('woff2'); }
+  body { --w: 1200px; --h: 630px; --pad-x: 64px; --pad-y: 52px; --og-display: 'OG Bodoni', serif; }
+  .og-frame { grid-template-rows: auto 1fr auto auto; row-gap: 24px; }
+  .og-copy { align-self: center; display: grid; gap: 24px; max-width: 610px; }
+  .og-h { --hs: 74px; }
+  .og-sub { --ss: 24px; --sub-w: 30ch; }
+  .lamp { position: absolute; left: 560px; top: 60px; width: 640px; height: 540px; background: radial-gradient(closest-side, var(--og-amber), transparent); opacity: .17; }
+  .cat { position: absolute; left: 640px; top: 118px; width: 520px; height: 416px; }
+  .cat .amber { fill: var(--og-amber); } .cat .ivory { fill: var(--og-ivory); } .cat .ink { fill: var(--og-ink); } .cat .slate { fill: var(--og-slate); }
+  .cat .line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .cat .on-slate { stroke: var(--og-slate); } .cat .on-ink { stroke: var(--og-ink); } .cat .on-ivory { stroke: var(--og-ivory); }
+  .cat text { font-family: var(--og-data); text-anchor: middle; }
+</style>
+</head>
+<body>
+  <div class="lamp"></div>
+  <!-- The box from Curb's own art (src/pages/check/card.ts draws the live version). No prices: this image never changes. -->
+  <svg class="cat" viewBox="510 360 580 464" aria-hidden="true">
+    <defs>
+      <clipPath id="L"><rect x="0" y="0" width="800" height="900"/></clipPath>
+      <clipPath id="R"><rect x="800" y="0" width="800" height="900"/></clipPath>
+      <path id="body" d="M800 432 C818 432 834 434 848 438 L888 376 C893 369 902 371 904 380 L918 470 C932 492 938 516 934 542 C928 580 904 606 872 618 C896 634 912 660 918 700 L682 700 C688 660 704 634 728 618 C696 606 672 580 666 542 C662 516 668 492 682 470 L696 380 C698 371 707 369 712 376 L752 438 C766 434 782 432 800 432 Z"/>
+    </defs>
+    <path class="ink" d="M600 660 L520 606 L602 590 L660 646" stroke="var(--og-amber)" stroke-width="4" stroke-linejoin="round"/>
+    <path class="line on-slate" d="M1000 660 L1080 606 L998 590 L940 646" style="stroke-width:4" stroke-dasharray="10 10"/>
+    <g clip-path="url(#L)">
+      <use href="#body" class="ivory"/>
+      <path class="amber" d="M700 402 L710 452 L738 444 Z M706 528 C716 500 756 498 770 530 C756 552 720 554 706 528 Z"/>
+      <ellipse class="ink" cx="740" cy="528" rx="8" ry="20"/><circle class="ivory" cx="744" cy="519" r="4"/>
+      <path class="line on-ink" d="M800 574 C792 590 774 590 768 580"/><path class="amber" d="M784 556 L816 556 L800 572 Z"/>
+    </g>
+    <path class="line on-ivory" d="M676 560 L606 548 M678 574 L610 582"/>
+    <g clip-path="url(#R)">
+      <use href="#body" class="ink on-slate" stroke-width="4" stroke-dasharray="10 10"/>
+      <path class="line on-slate" d="M842 512 L880 546 M880 512 L842 546" style="stroke-width:5"/>
+      <path class="line on-slate" d="M801 575 C808 590 826 590 832 580"/><path class="slate" d="M800 556 L816 556 L800 572 Z"/>
+    </g>
+    <path class="line on-slate" d="M924 560 L994 548 M922 574 L990 582" stroke-dasharray="7 9"/>
+    <path class="amber" d="M600 660 L1000 660 L984 800 L616 800 Z"/>
+    <path class="ink" d="M600 660 L1000 660 L998 676 L602 676 Z" opacity=".18"/>
+    <path class="ivory" d="M700 684 C700 654 748 654 748 684 C748 694 700 694 700 684 Z"/><path class="line on-ink" d="M716 672 L716 688 M732 672 L732 688"/>
+    <path class="ink on-slate" d="M852 684 C852 654 900 654 900 684 C900 694 852 694 852 684 Z" stroke-width="3" stroke-dasharray="7 6"/>
+    <text class="ink" x="800" y="722" font-size="20" font-weight="600" letter-spacing="1.5">DO NOT OPEN BEFORE</text>
+    <text class="ink" x="800" y="764" font-size="29" font-weight="700">THE MARKET DOES</text>
+  </svg>
+  <div class="og-frame">
+    <header class="og-mast"><img src="/brand/lockup-horizontal.svg" alt="Curb"><span class="og-addr">curb.markets/check</span></header>
+    <div class="og-copy">
+      <h1 class="og-h">How far is the token from the <em>market</em>?</h1>
+      <p class="og-sub">Stock tokens trade all weekend. The stock market doesn’t. See the gap, live from X&nbsp;Layer.</p>
+    </div>
+    <hr class="og-rule">
+    <footer class="og-foot"><b>Curb Check</b><span>Nvidia · Tesla · SpaceX · S&amp;P 500 · Nasdaq 100</span><span>no wallet</span></footer>
+  </div>
+  <script type="module">
+    import { ready } from '/og/templates/og.js';
+    await ready();
+  </script>
+</body>
+</html>

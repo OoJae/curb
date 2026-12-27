@@ -22,7 +22,7 @@ function walk(dir, out = []) {
 
 const files = [
   ...walk(join(root, 'src')).filter((f) => /\.(css|ts|js|mjs|html)$/.test(f) && !/\.d\.ts$/.test(f)),
-  ...['index.html', '404.html', ...['clock', 'scorecard', 'api', 'notes', 'depth', 'brand'].map((p) => `${p}/index.html`)]
+  ...['index.html', '404.html', ...['clock', 'scorecard', 'api', 'notes', 'depth', 'brand', 'check'].map((p) => `${p}/index.html`)]
     .map((f) => join(root, f))
     .filter((f) => {
       try {
@@ -99,7 +99,7 @@ for (const file of files) {
   // Page CSS prefix convention (warning only).
   const pm = rel.match(/^src\/pages\/([^/]+)\/page\.css$/);
   if (pm) {
-    const prefix = { home: 'hm-', clock: 'clk-', scorecard: 'sc-', api: 'api-', notes: 'nt-', depth: 'dp-', brand: 'br-', '404': 'nf-' }[pm[1]];
+    const prefix = { home: 'hm-', clock: 'clk-', scorecard: 'sc-', api: 'api-', notes: 'nt-', depth: 'dp-', brand: 'br-', check: 'ck-', '404': 'nf-' }[pm[1]];
     const stripped = text.replace(/\/\*[\s\S]*?\*\//g, '');
     const classes = new Set([...stripped.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((m) => m[1]));
     for (const c of classes) {

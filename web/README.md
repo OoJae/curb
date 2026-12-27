@@ -6,14 +6,15 @@ ships for the page lanes.
 
 ```sh
 npm i            # once
-npm run dev      # http://localhost:5173  (/, /clock/, /scorecard/, /api/, /notes/, /depth/, /brand/, /404.html)
+npm run dev      # http://localhost:5173  (/, /check/, /clock/, /scorecard/, /api/, /notes/, /depth/, /brand/, /404.html)
 npm run build    # → dist/
 npm run check    # lint-tokens + check-contrast + check-csp + tsc
 ```
 
 URL flags: `?regime=open|shut` forces the paper or ink hours. `?mock=1` asks lane B's data layer
-to use fixtures. `?capture=1` hides the chip popover and the cursor, and exposes `window.__curb`. Internal
-links carry these flags across navigations.
+to use fixtures (`/check` has none: it always reads the chain, and `/check?stock=tesla` opens on a stock).
+`?capture=1` hides the chip popover and the cursor, and exposes `window.__curb`. Internal links carry these
+flags across navigations.
 
 ## Page contract
 
@@ -36,7 +37,7 @@ await shell.ready;                           // fonts ready + incoming view tran
 
 - Put static content in the HTML where you can. For content you render with JS, reserve its height
   (the target is CLS ≤ 0.01).
-- `page.css` holds page-prefixed classes only: `.hm- .clk- .sc- .api- .nt- .dp-`, `.br-` for brand and
+- `page.css` holds page-prefixed classes only: `.hm- .ck- .clk- .sc- .api- .nt- .dp-`, `.br-` for brand and
   `.nf-` for 404. Use tokens only. `lint-tokens` fails on any raw hex colour or px font size outside
   `tokens.css`, and it warns when a class lacks the page prefix.
 - Headline reveal: add `data-reveal` to the element (`<h1 class="t-h1" data-reveal>`). `boot()` splits and
@@ -81,7 +82,7 @@ interface Shell {
   ready: Promise<void>;
   scrollTo(target: number | string | HTMLElement, opts?: { offset?; duration?; immediate? }): void;
 }
-type PageId = 'home' | 'clock' | 'scorecard' | 'api' | 'notes' | 'depth' | 'brand' | '404';
+type PageId = 'home' | 'check' | 'clock' | 'scorecard' | 'api' | 'notes' | 'depth' | 'brand' | '404';
 
 // regime.ts: the injectable reading
 type SiteRegime = 'open' | 'shut' | 'unknown';
