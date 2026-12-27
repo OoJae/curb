@@ -16,10 +16,11 @@ Rule replayed (per market, per second):
     feed age = block.timestamp - feed.latestRoundData().updatedAt
 
 Read-only: eth_call / eth_getBlockByNumber / eth_getTransactionReceipt / eth_getLogs
-against the public RPC, plus the Morpho GraphQL API for market metadata. Transactions come
-from Morpho's own event logs on chain (every block since market creation); the API's
-transaction list is fetched only to report where it disagrees, because it was found to be
-incomplete (wSPYx ended on 8 Dec 2026 05:12 UTC). Python 3 stdlib only:
+against a public archive RPC, and nothing else. Transactions come from Morpho's own event
+logs on chain (every block since market creation), and each market's creation block is found
+on chain too. Versions before 27 Dec 2026 also asked Morpho's GraphQL API, which shuts down
+on 31 Jan 2027, for the creation blocks and for a transaction list to compare against; the
+counts never came from it. Python 3 stdlib only:
 
     python3 -I replay.py --cache DIR --out FILE.json [--grid 100] [--refresh-head]
 
@@ -41,7 +42,6 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 RPC_URL = "https://rpc.xlayer.tech"
-MORPHO_API = "https://blue-api.morpho.org/graphql"
 CHAIN_ID = 196
 
 MORPHO = "0xeb00C490E888286357dC5B0a35D37D9260D11Ab5"
@@ -319,28 +319,48 @@ class Cache:
         os.replace(tmp, p)
 
 
-# --------------------------------------------------------------------------- morpho api
-
-
-def gql(query):
-    body = json.dumps({"query": query}).encode()
-    last = None
-    for attempt in range(8):
-        try:
-            req = urllib.request.Request(MORPHO_API, data=body, headers={
-                "content-type": "application/json", "user-agent": "morpho-replay/1"})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                d = json.loads(r.read())
-            if "errors" in d and not d.get("data"):
-                raise RuntimeError(str(d["errors"])[:500])
-            return d["data"]
-        except Exception as e:  # noqa: BLE001
-            last = e
-            time.sleep(min(60.0, 2.0 * 2 ** attempt))
-    raise RuntimeError("morpho api failed: %r" % (last,))
-
-
 # --------------------------------------------------------------------------- stages
+
+
+def find_creation_blocks(rpc, to_block):
+    """The first block at which each market exists on Morpho, from idToMarketParams.
+
+    A market is never deleted, so "exists at block b" flips once. Steps back from the head,
+    doubling each time, until the market is missing, then bisects. Needs an archive node."""
+    def exist(blocks):
+        res = rpc.batch([eth_call_req(MORPHO, cd("idToMarketParams", bytes.fromhex(m[2][2:])), b)
+                         for m, b in zip(MARKETS, blocks)])
+        out = []
+        for m, b, r in zip(MARKETS, blocks, res):
+            if not isinstance(r, str):
+                raise RpcError("idToMarketParams failed for %s at block %d: %r" % (m[0], b, r))
+            ww = words(bytes.fromhex(r[2:]))  # empty before Morpho itself was deployed
+            out.append(bool(ww) and ww[0] != 0)
+        return out
+
+    hi = [to_block] * NA  # exists here
+    for m, ok in zip(MARKETS, exist(hi)):
+        if not ok:
+            raise SystemExit("%s: market %s does not exist at block %d" % (m[0], m[2], to_block))
+    lo, step, found = [0] * NA, 1 << 20, [False] * NA  # missing at lo (block 0 is before Morpho)
+    while not all(found):
+        probe = [lo[i] if found[i] else max(0, hi[i] - step) for i in range(NA)]
+        for i, ok in enumerate(exist([max(1, b) for b in probe])):
+            if found[i]:
+                continue
+            if ok and probe[i] > 0:
+                hi[i] = probe[i]
+            else:
+                lo[i], found[i] = probe[i], True
+        step *= 2
+    while any(h - l > 1 for l, h in zip(lo, hi)):
+        mid = [(l + h) // 2 if h - l > 1 else h for l, h in zip(lo, hi)]
+        for i, ok in enumerate(exist(mid)):
+            if ok:
+                hi[i] = mid[i]
+            else:
+                lo[i] = mid[i]
+    return hi
 
 
 def stage_meta(rpc, cache, refresh_head, to_block_arg):
@@ -358,19 +378,11 @@ def stage_meta(rpc, cache, refresh_head, to_block_arg):
             meta["markets"] = old["markets"]
         log("pinned head", to_block, iso(to_ts))
     if "markets" not in meta:
-        keys = ",".join('"%s"' % m[2] for m in MARKETS)
-        d = gql("{ markets(first: 50, where:{uniqueKey_in:[%s], chainId_in:[%d]}) { items { marketId "
-                "creationTimestamp creationBlockNumber lltv collateralAsset{symbol decimals address} "
-                "loanAsset{symbol decimals address} oracle{address} } } }" % (keys, CHAIN_ID))
-        info = {it["marketId"].lower(): it for it in d["markets"]["items"]}
-        meta["markets"] = {}
-        for sym, wrapper, mid, oracle, feed in MARKETS:
-            it = info[mid.lower()]
-            meta["markets"][sym] = {
-                "creation_ts": int(it["creationTimestamp"]),
-                "creation_block": int(it["creationBlockNumber"]),
-                "api": it,
-            }
+        created = find_creation_blocks(rpc, meta["to_block"])
+        blks = rpc.batch([("eth_getBlockByNumber", [hex(b), False]) for b in created])
+        meta["markets"] = {m[0]: {"creation_ts": int(blk["timestamp"], 16), "creation_block": b}
+                           for m, b, blk in zip(MARKETS, created, blks)}
+        log("creation blocks", json.dumps({k: v["creation_block"] for k, v in meta["markets"].items()}))
     # on-chain configuration at the pinned head (verifies the table we were given)
     if meta.get("onchain_at") != meta["to_block"]:
         calls = []
@@ -864,52 +876,6 @@ class BlockTime:
 # --------------------------------------------------------------------------- morpho txs
 
 
-TX_FIELDS = ("txHash timestamp type blockNumber logIndex user { address } data { __typename "
-             "... on MarketTransactionTransferData { assets shares } "
-             "... on MarketTransactionCollateralTransferData { assets } "
-             "... on MarketTransactionLiquidationData { seizedAssets repaidAssets repaidShares "
-             "badDebtAssets badDebtShares liquidator } }")
-
-
-def stage_txs(cache, meta):
-    out = {}
-    for sym, wrapper, mid, oracle, feed in MARKETS:
-        name = "txs/%s.json" % sym
-        c = cache.load(name)
-        if c and c.get("to_ts", 0) >= meta["to_ts"]:
-            out[sym] = [t for t in c["items"] if t["timestamp"] <= meta["to_ts"]]
-            continue
-        items = c["items"] if c else []
-        seen = {(t["txHash"], t["logIndex"], t["type"]) for t in items}
-        cursor = max([t["timestamp"] for t in items], default=0)
-        while True:
-            d = gql('{ marketTransactions(first: 1000, orderBy: Timestamp, orderDirection: Asc, '
-                    'where: { marketUniqueKey_in: ["%s"], chainId_in: [%d], timestamp_gte: %d }) '
-                    '{ items { %s } pageInfo { count countTotal } } }' % (mid, CHAIN_ID, cursor, TX_FIELDS))
-            page = d["marketTransactions"]["items"]
-            added = 0
-            for t in page:
-                key = (t["txHash"], t["logIndex"], t["type"])
-                if key in seen:
-                    continue
-                seen.add(key)
-                items.append(t)
-                added += 1
-            if not page:
-                break
-            new_cursor = max(t["timestamp"] for t in page)
-            if len(page) < 1000:
-                break
-            if new_cursor == cursor and added == 0:
-                raise RuntimeError("pagination stuck at %d for %s" % (cursor, sym))
-            cursor = new_cursor
-        items.sort(key=lambda t: (t["timestamp"], t["blockNumber"], t["logIndex"]))
-        log("txs", sym, len(items))
-        cache.save(name, {"to_ts": int(time.time()), "items": items})
-        out[sym] = [t for t in items if t["timestamp"] <= meta["to_ts"]]
-    return out
-
-
 LOG_SPAN = 100       # rpc.xlayer.tech caps eth_getLogs at 100 blocks
 LOG_FILE_SPAN = 100_000  # blocks per cache file
 
@@ -917,9 +883,8 @@ LOG_FILE_SPAN = 100_000  # blocks per cache file
 def stage_chain_txs(rpc, cache, meta):
     """Every Morpho event for the 8 markets, read from chain logs (the source of truth).
 
-    The Morpho API's marketTransactions list was found incomplete: for wSPYx it ended on
-    8 Dec 05:12 UTC although the market kept trading. Rows come back in the same shape as
-    the API rows so the analysis is unchanged."""
+    Morpho's own API was not used for this: on 13 Dec 2026 its transaction list for wSPYx
+    ended on 8 Dec 05:12 UTC although the market kept trading."""
     ids = {m[2].lower(): m[0] for m in MARKETS}
     start = min(v["creation_block"] for v in meta["markets"].values())
     end = meta["to_block"]
@@ -966,23 +931,6 @@ def stage_chain_txs(rpc, cache, meta):
     for sym in out:
         out[sym].sort(key=lambda t: (t["blockNumber"], t["logIndex"]))
     return {m[0]: [t for t in out[m[0]] if t["timestamp"] <= meta["to_ts"]] for m in MARKETS}
-
-
-def compare_tx_sources(chain, api):
-    """Per market: rows the API has that the chain doesn't, and the reverse."""
-    rep = {}
-    for sym, *_ in MARKETS:
-        ck = {(t["txHash"].lower(), t["type"], int(t["data"].get("assets") or t["data"].get("repaidAssets") or 0))
-              for t in chain[sym]}
-        ak = {(t["txHash"].lower(), t["type"], int((t["data"] or {}).get("assets") or
-                                                   (t["data"] or {}).get("repaidAssets") or 0))
-              for t in api.get(sym, [])}
-        only_chain = ck - ak
-        rep[sym] = {"chain_rows": len(chain[sym]), "api_rows": len(api.get(sym, [])),
-                    "only_on_chain": len(only_chain), "only_in_api": len(ak - ck),
-                    "api_last_utc": iso(max(t["timestamp"] for t in api[sym])) if api.get(sym) else None,
-                    "only_on_chain_by_type": dict(Counter(k[1] for k in only_chain))}
-    return rep
 
 
 def decode_morpho_log(lg):
@@ -1572,10 +1520,7 @@ def main():
     grid, complete_info = stage_complete(rpc, cache, grid)
     prober = Prober(rpc, cache)
     transitions, bad_end = stage_refine(prober, grid)
-    txs_api = stage_txs(cache, meta)
     txs = stage_chain_txs(rpc, cache, meta)
-    tx_source = compare_tx_sources(txs, txs_api)
-    log("tx sources", json.dumps(tx_source))
     res = analyse(args, rpc, cache, meta, rounds, grid, transitions, bad_end, prober, txs)
 
     # grid diagnostics: spacing of distinct attestations (for the "missed attestation" caveat)
@@ -1593,7 +1538,7 @@ def main():
                      "median_spacing_s": sorted(diffs)[len(diffs) // 2] if diffs else None}
     res["meta"] = {
         "generated_at": iso(time.time()),
-        "rpc": args.rpc, "morpho_api": MORPHO_API,
+        "rpc": args.rpc,
         "to_block": meta["to_block"], "to_ts": meta["to_ts"], "to_utc": iso(meta["to_ts"]),
         "grid_step_blocks": args.grid, "grid_samples_incl_extra": len(grid),
         "completeness": complete_info,
@@ -1606,8 +1551,7 @@ def main():
         "attestation_spacing": diag,
         "transitions_binary_searched": sum(len(v) for v in transitions.values()),
         "tx_source": "Morpho event logs read from chain (eth_getLogs, every block from market "
-                     "creation to to_block); the Morpho API list is only compared against it",
-        "tx_source_vs_api": tx_source,
+                     "creation to to_block)",
         "rpc_http_requests_this_run": rpc.n_http,
         "runtime_s": round(time.time() - t_start, 1),
         "notes": [

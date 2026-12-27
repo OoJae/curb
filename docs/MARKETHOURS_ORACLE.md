@@ -62,6 +62,9 @@ Limits of the replay:
   those six count as priced. Once watching, MarketClock's attestation was never more than 30 minutes old.
 - The Morpho API's transaction list was not used for the counts. It matched the chain exactly for seven markets,
   but for wSPYx it stopped at 05:12 UTC on 8 Dec while the market kept trading. It was missing 10,254 wSPYx events.
+- Since 27 Dec 2026 the script reads only the chain. It used to ask Morpho's GraphQL API for each market's creation
+  block and for that comparison, but Morpho is shutting the API down on 31 Jan 2027. The creation blocks it now finds
+  on chain are the same eight, and the counts above are unaffected.
 
 ### Why rule 2 has two windows
 
