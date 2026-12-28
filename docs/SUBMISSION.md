@@ -290,7 +290,8 @@ https://github.com/OoJae/curb/blob/main/README.md, section "Why this matters now
   Errata are published (D-7, and the D-11 erratum of 25 Sep), and no row is ever re-marked.
 - **Third-party code.** forge-std (vendored), ethers, @openzeppelin/merkle-tree, canonicalize, and OKX's
   `@okxweb3/x402-core` and `x402-evm`.
-- **No token, no fundraising.** MarketClock use is free. Curb's only revenue is the per-call API.
+- **No token, no fundraising.** MarketClock use is free. Curb's only revenue is the per-call API. (True when submitted. On 28 December
+  2026 the team launched a meme coin, BOXCAT; see curb.markets/coin. Curb doesn't need it, and MarketClock stays free.)
 - **Team:** Team Azura (solo: OoJae).
 
 ---

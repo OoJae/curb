@@ -1,0 +1,39 @@
+/* /coin. Every class starts with .cn- ; tokens only (no raw hex, no px font sizes). */
+
+.cn-page {
+  padding-block: var(--s-6) var(--section);
+  row-gap: var(--s-5);
+}
+
+@media (min-width: 1024px) {
+  .cn-page {
+    padding-block-start: var(--s-10);
+    grid-template-rows: auto 1fr;
+  }
+
+  .cn-page > .cn-pic {
+    grid-row: 1 / span 2;
+    align-self: start;
+    padding-inline-start: var(--s-3);
+  }
+}
+
+.cn-intro > * + * {
+  margin-top: var(--s-2);
+}
+
+.cn-pic img {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+}
+
+/* A full address has no spaces to break on. */
+.cn-addr {
+  overflow-wrap: anywhere;
+}
+
+.cn-fine {
+  margin-top: var(--s-3);
+}

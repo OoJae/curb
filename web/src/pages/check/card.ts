@@ -151,7 +151,7 @@ export function drawCard(canvas: HTMLCanvasElement, d: CardData): void {
   };
   side(110, 'left', 'THE TOKEN', 'Trading', amber, d.token, d.tokenNote);
   side(1490, 'right', 'THE MARKET', d.open ? 'Open' : 'Shut', ivory, d.last, d.lastNote);
-  text('Curb has no coin. This isn’t one.', MID, 829, `400 21px ${TEXT}`, slate, 'center');
+  text('A price check, not advice.', MID, 829, `400 21px ${TEXT}`, slate, 'center');
 }
 
 type Fill = (path: string | Path2D, colour: string, alpha?: number) => void;

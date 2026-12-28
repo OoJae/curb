@@ -18,6 +18,7 @@ const pages = {
   depth: 'depth/index.html',
   brand: 'brand/index.html',
   check: 'check/index.html',
+  coin: 'coin/index.html',
   notFound: '404.html',
 } as const;
 
@@ -34,7 +35,7 @@ function publicFile(p: string): boolean {
 }
 
 /** Dev/preview parity with Vercel `cleanUrls` + `trailingSlash: false`: /clock serves clock/index.html. */
-const CLEAN = new Set(['/clock', '/scorecard', '/api', '/notes', '/depth', '/brand', '/check', '/404']);
+const CLEAN = new Set(['/clock', '/scorecard', '/api', '/notes', '/depth', '/brand', '/check', '/coin', '/404']);
 type Next = () => void;
 function cleanUrls(req: { url?: string }, _res: unknown, next: Next): void {
   const url = req.url ?? '/';
@@ -74,7 +75,7 @@ function curbShell(): Plugin {
         const m = html.match(/<body[^>]*\sdata-page="([^"]+)"/);
         const page = m?.[1];
         if (!isPageId(page)) {
-          throw new Error(`curb-shell: ${ctx.filename} needs <body data-page="home|clock|scorecard|api|notes|depth|brand|check|404">`);
+          throw new Error(`curb-shell: ${ctx.filename} needs <body data-page="home|clock|scorecard|api|notes|depth|brand|check|coin|404">`);
         }
         // Favicons: lane F's files when present, otherwise inline SVG built from the mark.
         const shutIcon = publicFile('favicon-shut.svg') ? '/favicon-shut.svg' : faviconSVG('shut');

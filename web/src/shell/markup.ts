@@ -6,7 +6,7 @@
  */
 import { glyphSVG, markSVG } from './mark.ts';
 
-export type PageId = 'home' | 'clock' | 'scorecard' | 'api' | 'notes' | 'depth' | 'brand' | 'check' | '404';
+export type PageId = 'home' | 'clock' | 'scorecard' | 'api' | 'notes' | 'depth' | 'brand' | 'check' | 'coin' | '404';
 
 export interface PageInfo {
   path: string;
@@ -24,6 +24,7 @@ export const PAGES: Record<PageId, PageInfo> = {
   api: { path: '/api', label: 'API', prefix: 'api-' },
   brand: { path: '/brand', label: 'Brand', prefix: 'br-' },
   check: { path: '/check', label: 'Check', prefix: 'ck-' },
+  coin: { path: '/coin', label: 'Coin', prefix: 'cn-' },
   '404': { path: '/404', label: 'Not found', prefix: 'nf-' },
 };
 
@@ -117,6 +118,7 @@ export function footerHTML(page: PageId): string {
       <div class="ledger__row"><dt>Source</dt><dd><a href="${EXTERNAL.repo}" rel="noopener">github.com/OoJae/curb, MIT${arrowHTML('ext')}</a><span class="ledger__dot" aria-hidden="true"> · </span><a href="${EXTERNAL.video}" rel="noopener">Demo video, 2 min 24 s${arrowHTML('ext')}</a></dd></div>
       <div class="ledger__row"><dt>Chain</dt><dd>X Layer, chain 196<span class="ledger__dot" aria-hidden="true"> · </span>Builder Code <code>${EXTERNAL.builderCode}</code></dd></div>
       <div class="ledger__row"><dt>Identity</dt><dd><a href="/brand"${page === 'brand' ? ' aria-current="page"' : ''}>Colours, type and the mark${arrowHTML('int')}</a></dd></div>
+      <div class="ledger__row"><dt>Coin</dt><dd><a href="/coin"${page === 'coin' ? ' aria-current="page"' : ''}>BOXCAT, the only coin we’ve made${arrowHTML('int')}</a></dd></div>
     </dl>
     <p class="footer-ledger__sign">${markTileHTML('footer-ledger__mark')}<span>Curb keeps Hong Kong’s hours.</span></p>
   </div>

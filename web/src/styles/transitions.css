@@ -67,6 +67,10 @@
   view-transition-name: title-check;
 }
 
+.vt-title-coin {
+  view-transition-name: title-coin;
+}
+
 .vt-title-404 {
   view-transition-name: title-404;
 }
