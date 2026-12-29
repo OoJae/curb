@@ -22,7 +22,7 @@ function walk(dir, out = []) {
 
 const files = [
   ...walk(join(root, 'src')).filter((f) => /\.(css|ts|js|mjs|html)$/.test(f) && !/\.d\.ts$/.test(f)),
-  ...['index.html', '404.html', ...['clock', 'scorecard', 'api', 'notes', 'depth', 'brand', 'check', 'coin'].map((p) => `${p}/index.html`)]
+  ...['index.html', '404.html', ...['clock', 'scorecard', 'api', 'notes', 'depth', 'brand', 'check', 'order', 'coin'].map((p) => `${p}/index.html`)]
     .map((f) => join(root, f))
     .filter((f) => {
       try {

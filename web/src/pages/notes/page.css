@@ -32,6 +32,15 @@
   min-height: var(--s-3);
 }
 
+/* Long enough to be wider than a phone. */
+.nt-status .tag {
+  height: auto;
+  min-height: var(--s-3);
+  padding-block: var(--s-half);
+  line-height: 1.3;
+  white-space: normal;
+}
+
 .nt-disclose {
   max-width: 52ch;
 }

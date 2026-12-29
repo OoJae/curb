@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-regime="shut">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buy when the market opens · Curb</title>
+    <meta name="description" content="Leave an order for a stock token that fills only once its market is open and the price is close to the market price. Your money stays in your wallet until then.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Curb">
+    <meta property="og:url" content="https://curb.markets/order">
+    <meta property="og:title" content="Buy when the market opens · Curb">
+    <meta property="og:description" content="An order for a stock token that waits for the market to open and the price to be close. Your money stays in your wallet until it fills.">
+    <meta property="og:image" content="https://curb.markets/og/check.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A cat in an amber box, half drawn solid and half in dashes: the token is trading, the market is shut">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://curb.markets/og/check.png">
+  </head>
+  <body data-page="order">
+    <!-- The shell (masthead, footer ledger, grain) is injected by the curb-shell plugin in vite.config.ts. -->
+    <main id="main" class="page page--order" tabindex="-1">
+      <div class="wrap od-page">
+        <header class="od-intro">
+          <p class="t-label"><a href="/check" data-od-back>Curb Check</a> · waiting order</p>
+          <h1 id="od-title" class="t-h1" data-reveal>Buy when the <em>market</em> opens</h1>
+          <p class="t-lede measure">Your order waits until the market is open and the price is close to the market price. Until it buys, your money stays in your wallet.</p>
+        </header>
+
+        <p class="od-stop t-body" role="alert" data-od-stop hidden></p>
+
+        <div class="grid od-main">
+          <section class="col-ledger od-card" aria-labelledby="od-new">
+            <h2 class="visually-hidden" id="od-new">New order</h2>
+            <form class="od-form" data-od-form novalidate>
+              <fieldset class="ck-stocks">
+                <legend class="t-label">Stock</legend>
+                <div class="ck-stocks__row" data-od-stocks></div>
+              </fieldset>
+              <div class="od-pair">
+                <div class="ck-field">
+                  <label class="t-small muted" for="od-amount">You pay</label>
+                  <div class="ck-field__row">
+                    <span class="ck-field__sign" aria-hidden="true">$</span>
+                    <input class="ck-field__input" id="od-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" value="100" maxlength="12" aria-describedby="od-amount-note">
+                    <span class="ck-field__unit" data-od-coin>USDG</span>
+                  </div>
+                </div>
+                <div class="ck-field ck-field--out">
+                  <p class="t-small muted">At the last market price, about</p>
+                  <p class="ck-field__row"><span class="ck-field__out" data-od-get>…</span> <span class="ck-field__unit" data-od-symbol>wNVDAx</span></p>
+                </div>
+              </div>
+              <p class="t-small muted" id="od-amount-note" data-od-amount-note></p>
+              <details class="od-options">
+                <summary><span class="od-options__name">Options</span> <span class="t-small muted" data-od-options-now></span></summary>
+                <div class="od-choices">
+                  <label class="nt-field"><span class="nt-field__label">Pay at most</span>
+                    <select class="nt-input" data-od-premium>
+                      <option value="25" selected>0.25% above the market price</option>
+                      <option value="50">0.5% above the market price</option>
+                      <option value="100">1% above the market price</option>
+                    </select></label>
+                  <label class="nt-field"><span class="nt-field__label">Buy during</span>
+                    <select class="nt-input" data-od-session>
+                      <option value="any">Any open session</option>
+                      <option value="regular">The regular US session only</option>
+                    </select></label>
+                  <label class="nt-field"><span class="nt-field__label">Keep it for</span>
+                    <select class="nt-input" data-od-days>
+                      <option value="1">1 day</option>
+                      <option value="3">3 days</option>
+                      <option value="7" selected>7 days</option>
+                      <option value="14">14 days</option>
+                      <option value="28">28 days</option>
+                    </select></label>
+                </div>
+              </details>
+            </form>
+
+            <ol class="od-steps" role="list" data-od-steps>
+              <li data-step="connect">Connect</li>
+              <li data-step="allow">Allow</li>
+              <li data-step="place">Place</li>
+            </ol>
+            <div class="od-do" data-od-do>
+              <button class="btn btn--primary ck-go" type="button" data-od-connect><span class="btn__label">Connect a wallet</span></button>
+              <button class="btn btn--primary ck-go" type="button" data-od-allow hidden><span class="btn__label">Allow this amount</span></button>
+              <button class="btn btn--primary ck-go" type="button" data-od-place hidden><span class="btn__label">Place the order</span></button>
+              <button class="btn btn--secondary ck-go" type="button" data-od-another hidden><span class="btn__label">Place another order</span></button>
+            </div>
+            <p class="t-small od-hint" role="status" data-od-hint></p>
+            <p class="tx-status od-status" data-od-allow-status></p>
+            <p class="tx-status od-status" data-od-place-status></p>
+            <p class="t-small muted od-summary" data-od-summary></p>
+          </section>
+
+          <section class="col-instrument od-mine" id="yours" aria-labelledby="od-mine-title">
+            <h2 class="t-h3" id="od-mine-title">Your orders</h2>
+            <div id="od-wallet" data-od-wallet></div>
+            <ul class="od-orders" role="list" data-od-orders></ul>
+            <p class="t-small muted" data-od-orders-note></p>
+            <p class="t-small" role="status" data-od-cancel-status></p>
+            <div class="od-perm" data-od-perm hidden>
+              <p class="t-small" data-od-perm-text></p>
+              <button class="btn btn--quiet" type="button" data-od-perm-btn><span class="btn__label">Lower it</span></button>
+              <p class="tx-status" data-od-perm-status></p>
+            </div>
+          </section>
+        </div>
+
+        <section class="od-method" aria-labelledby="od-method-title">
+          <h2 class="t-h3" id="od-method-title">What it checks, and what can go wrong</h2>
+          <dl class="ledger">
+            <div class="ledger__row"><dt>Before it buys</dt><dd>MarketClock says the market is open. The token’s Chainlink price moved within the last hour. The pool’s price hasn’t jumped in the last two minutes, and your own order doesn’t move it far. What arrives in your wallet costs no more than your limit, with the pool’s fee and the effect of your own order counted. If any of these fails, nothing moves and the order keeps waiting.</dd></div>
+            <div class="ledger__row"><dt>Who can touch it</dt><dd>Only you can place or cancel your order. Anyone can trigger it once every check passes. They pick the moment, but not the amount or where the tokens go. Curb runs a program that does this. If it’s down and nobody else does it, the order waits.</dd></div>
+            <div class="ledger__row"><dt>The price you get</dt><dd>Expect to pay up to your limit. Someone with a lot of money can hold the pool’s price near it for a few minutes and then trigger your order. The limit is what protects you, so the most you can set is 1%.</dd></div>
+            <div class="ledger__row"><dt>It may not fill</dt><dd>If the price stays above your limit until the order runs out, you’ve bought nothing. If the money has left your wallet by then, the order can’t fill either.</dd></div>
+            <div class="ledger__row"><dt>What it relies on</dt><dd>MarketClock is written by one signer, Curb’s. A wrong “open” can’t buy at a bad price on its own, because the Chainlink check still applies. The order also relies on Chainlink, on the token’s issuer, on the Uniswap pool, and on USDG and USDC being worth a dollar.</dd></div>
+            <div class="ledger__row"><dt>The contract</dt><dd><span data-od-contract></span>. It holds no money, and has no owner, no pause and no upgrade.</dd></div>
+          </dl>
+          <p class="t-small muted od-fine">The token’s issuer doesn’t offer it in the United States and some other countries. The price can fall after you buy. This is a tool, not advice.</p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/src/pages/order/page.ts"></script>
+  </body>
+</html>

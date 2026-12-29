@@ -33,14 +33,6 @@
               <legend class="t-label">Stock</legend>
               <div class="ck-stocks__row" data-ck-stocks></div>
             </fieldset>
-            <div class="ck-amount">
-              <label class="t-label" for="ck-amount">Amount in US dollars</label>
-              <div class="ck-amount__box">
-                <span class="ck-amount__sign" aria-hidden="true">$</span>
-                <input class="ck-amount__input" id="ck-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" value="1,000" maxlength="16" aria-describedby="ck-amount-note">
-              </div>
-              <p class="t-small muted ck-amount__note" id="ck-amount-note" data-ck-amount-note></p>
-            </div>
           </form>
 
           <div class="ck-result" data-ck-result>
@@ -49,6 +41,7 @@
               <p class="ck-gap__figure t-numeral" data-ck-gap>…</p>
               <p class="ck-gap__words t-h2" data-ck-words>Reading X Layer</p>
             </div>
+            <a class="btn btn--primary ck-go ck-jump" href="#trade"><span class="btn__label">Buy or sell <span data-ck-jump-name>Nvidia</span></span></a>
             <div class="ck-alert" data-ck-alert hidden>
               <p class="t-body" data-ck-alert-text></p>
               <button class="btn btn--secondary" type="button" data-ck-retry><span class="btn__label">Read again</span></button>
@@ -64,7 +57,60 @@
           </div>
         </section>
 
-        <aside class="col-instrument ck-share" aria-labelledby="ck-share-title">
+        <div class="col-instrument ck-side">
+        <section class="ck-act" id="trade" aria-labelledby="ck-act-title">
+          <h2 class="visually-hidden" id="ck-act-title">Trade it, wait, or get told</h2>
+          <div class="ck-tabs" role="tablist" aria-labelledby="ck-act-title" data-ck-tabs>
+            <button class="ck-tab" type="button" role="tab" id="ck-tab-now" aria-controls="ck-panel-now" aria-selected="true">Trade now</button>
+            <button class="ck-tab" type="button" role="tab" id="ck-tab-wait" aria-controls="ck-panel-wait" aria-selected="false" tabindex="-1" hidden>Buy at the open</button>
+            <button class="ck-tab" type="button" role="tab" id="ck-tab-tell" aria-controls="ck-panel-tell" aria-selected="false" tabindex="-1" hidden>Alert me</button>
+          </div>
+
+          <div class="ck-panel" id="ck-panel-now" role="tabpanel" aria-labelledby="ck-tab-now">
+            <fieldset class="ck-side-pick">
+              <legend class="visually-hidden">Buy or sell</legend>
+              <label class="ck-seg"><input class="visually-hidden" type="radio" name="side" value="buy" checked data-ck-side><span class="ck-seg__face">Buy</span></label>
+              <label class="ck-seg"><input class="visually-hidden" type="radio" name="side" value="sell" data-ck-side><span class="ck-seg__face">Sell</span></label>
+            </fieldset>
+            <div class="ck-field">
+              <label class="t-small muted" for="ck-amount" data-ck-pay-label>You pay</label>
+              <div class="ck-field__row">
+                <span class="ck-field__sign" aria-hidden="true">$</span>
+                <input class="ck-field__input" id="ck-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" value="1,000" maxlength="16" aria-describedby="ck-amount-note">
+                <span class="ck-field__unit" data-ck-pay-unit>USDG</span>
+              </div>
+            </div>
+            <p class="t-small ck-field__note" id="ck-amount-note" data-ck-amount-note></p>
+            <div class="ck-field ck-field--out">
+              <p class="t-small muted">You get about</p>
+              <p class="ck-field__row"><span class="ck-field__out" data-ck-get>…</span> <span class="ck-field__unit" data-ck-get-unit>wNVDAx</span></p>
+            </div>
+            <p class="t-small ck-each" data-ck-each></p>
+            <a class="btn btn--primary ck-go" data-ck-go target="_blank" rel="noopener" aria-disabled="true"><span class="btn__label"><span data-ck-go-label>Continue on Uniswap</span><span class="arrow arrow--ext" aria-hidden="true">→</span></span></a>
+            <p class="t-small muted">You finish the trade on Uniswap, with your own wallet. The token’s issuer doesn’t offer it in the United States and some other countries.</p>
+          </div>
+
+          <div class="ck-panel" id="ck-panel-wait" role="tabpanel" aria-labelledby="ck-tab-wait" hidden>
+            <p class="ck-panel__lead">Buy <span data-ck-wait-name>Nvidia</span> once its market opens, near the market price.</p>
+            <ol class="ck-how">
+              <li>You choose the amount and the most you’ll pay.</li>
+              <li>Your money stays in your wallet while the order waits.</li>
+              <li>It buys only when the market is open and the price is within your limit.</li>
+            </ol>
+            <a class="btn btn--primary ck-go" href="/order" data-ck-order-link><span class="btn__label">Set up the order</span></a>
+          </div>
+
+          <div class="ck-panel" id="ck-panel-tell" role="tabpanel" aria-labelledby="ck-tab-tell" hidden>
+            <fieldset class="ck-alerts">
+              <legend class="ck-panel__lead">Message me on Telegram when</legend>
+              <div class="ck-alerts__row" data-ck-alerts-row></div>
+            </fieldset>
+            <a class="btn btn--primary ck-go" data-ck-alerts-link target="_blank" rel="noopener"><span class="btn__label">Set the alert in Telegram<span class="arrow arrow--ext" aria-hidden="true">→</span></span></a>
+            <p class="t-small muted">Press Start in the chat that opens. The bot keeps your chat number and your alerts, nothing else. Send /stop to delete both.</p>
+          </div>
+        </section>
+
+        <aside class="ck-share" aria-labelledby="ck-share-title">
           <h2 class="t-label" id="ck-share-title">Your result as a picture</h2>
           <div class="ck-card surface-ink">
             <canvas class="ck-card__canvas" width="1600" height="900" role="img" aria-label="Your result as a picture" data-ck-card hidden></canvas>
@@ -78,6 +124,7 @@
           </div>
           <p class="t-small muted ck-share__note" role="status" data-ck-share-note>X can’t attach the picture for you. Save or copy it, then add it to your post.</p>
         </aside>
+        </div>
 
         <section class="col-ledger ck-method" aria-labelledby="ck-method-title">
           <h2 class="t-h3" id="ck-method-title">Where the numbers come from</h2>
@@ -86,7 +133,7 @@
             <div class="ledger__row"><dt>Last market price</dt><dd>The latest value of the token’s Chainlink feed, <span data-ck-feed></span>. It can keep updating for a few hours after the market shuts, then it stops.</dd></div>
             <div class="ledger__row"><dt>Open or shut</dt><dd>MarketClock on X Layer, <span data-ck-clock></span>. The market here runs overnight on weekdays too, so it can be open when the main US session isn’t. Reopening times come from the token issuer’s published timetable.</dd></div>
             <div class="ledger__row"><dt>One token</dt><dd data-ck-shares>One token isn’t exactly one share, because dividends are added to it. Both prices here are per token.</dd></div>
-            <div class="ledger__row"><dt>Not included</dt><dd>The pool’s 0.05% fee, and the effect a large order has on the price.</dd></div>
+            <div class="ledger__row"><dt>Not in the gap</dt><dd>The pool’s 0.05% fee, and the effect a large order has on the price. “You get about” counts both: it comes from Uniswap’s own quoter, for the amount you typed.</dd></div>
           </dl>
           <p class="t-small muted ck-method__fine">These are facts read from the chain, not advice, and they don’t say what the price will be when the market reopens.</p>
         </section>

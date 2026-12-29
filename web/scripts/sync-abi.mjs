@@ -32,6 +32,7 @@ const TARGETS = {
   EligibilityRegistry: ["eligibility", "eligibilityAbi"],
   DepthCert: ["depthCert", "depthCertAbi"],
   CurbCredit: ["curbCredit", "curbCreditAbi"],
+  ReopenOrders: ["reopenOrders", "reopenOrdersAbi"],
 };
 
 /**

@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
+import { REOPEN_ORDERS } from './src/data/addresses.ts';
 import { faviconSVG } from './src/shell/mark.ts';
 import { footerHTML, isPageId, mastheadHTML } from './src/shell/markup.ts';
 
@@ -18,6 +19,8 @@ const pages = {
   depth: 'depth/index.html',
   brand: 'brand/index.html',
   check: 'check/index.html',
+  // No contract, no page: /order is only built once ReopenOrders has an address. `npm run dev` always serves it.
+  ...(REOPEN_ORDERS ? { order: 'order/index.html' } : {}),
   coin: 'coin/index.html',
   notFound: '404.html',
 } as const;
@@ -35,7 +38,7 @@ function publicFile(p: string): boolean {
 }
 
 /** Dev/preview parity with Vercel `cleanUrls` + `trailingSlash: false`: /clock serves clock/index.html. */
-const CLEAN = new Set(['/clock', '/scorecard', '/api', '/notes', '/depth', '/brand', '/check', '/coin', '/404']);
+const CLEAN = new Set(['/clock', '/scorecard', '/api', '/notes', '/depth', '/brand', '/check', '/order', '/coin', '/404']);
 type Next = () => void;
 function cleanUrls(req: { url?: string }, _res: unknown, next: Next): void {
   const url = req.url ?? '/';
@@ -75,7 +78,7 @@ function curbShell(): Plugin {
         const m = html.match(/<body[^>]*\sdata-page="([^"]+)"/);
         const page = m?.[1];
         if (!isPageId(page)) {
-          throw new Error(`curb-shell: ${ctx.filename} needs <body data-page="home|clock|scorecard|api|notes|depth|brand|check|coin|404">`);
+          throw new Error(`curb-shell: ${ctx.filename} needs <body data-page="home|clock|scorecard|api|notes|depth|brand|check|order|coin|404">`);
         }
         // Favicons: lane F's files when present, otherwise inline SVG built from the mark.
         const shutIcon = publicFile('favicon-shut.svg') ? '/favicon-shut.svg' : faviconSVG('shut');

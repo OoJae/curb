@@ -28,6 +28,8 @@ export const MARKET_CLOCK_DEPLOY_BLOCK = 70_545_887;
 
 /** USDG: 6 dp, EIP-1967 proxy. W3/W4 settle in it. */
 export const USDG: Address = "0x4ae46a509F6b1D9056937BA4500cb143933D2dc8";
+/** USDC: 6 dp. The dollar side of the Tesla and Nasdaq 100 pools on /check. */
+export const USDC: Address = "0xB6CEceAB302E2E4948951eE7843FC24E92933061";
 /** USD₮0: 6 dp. x402 payments to the API settle in it. */
 export const USDT0: Address = "0x779Ded0c9e1022225f8E0630b35a9b54bE713736";
 
@@ -39,6 +41,19 @@ export const REOPEN_NOTE: Address | null = "0x7B2AcB0Db3316f7B8cf1B287796a227387
 export const CLOSED_AUCTION: Address | null = "0xAc74864d69DdB940ADfDB39E69751759a32bb80D";
 export const DEPTH_CERT: Address | null = "0x702b1a988765f85162F4829175EF4232197e9C6D";
 export const CURB_CREDIT: Address | null = "0x23c778c88C3ABf0Ad750f703C5F04cB3129ee339";
+
+/** Buy orders that wait for the market to open (/order). Null: no contract, no page, no link to it. */
+export const REOPEN_ORDERS: Address | null = null;
+
+// --- acting on a gap (/check) ------------------------------------------------------------------
+
+/** Uniswap's QuoterV2 on X Layer. Its factory() is the factory of the five /check pools (read 29 Dec 2026). */
+export const QUOTER_V2: Address = "0xd1b797d92d87b688193a2b976efc8d577d204343";
+export const UNISWAP_SWAP = "https://app.uniswap.org/swap";
+/** X Layer's name in a Uniswap link. */
+export const CHAIN_SLUG = "xlayer";
+/** The Telegram bot that sends alerts (services/alerts), without the @. Null: /check doesn't mention alerts. */
+export const ALERTS_BOT: string | null = null;
 
 /**
  * Ids the demo created (the browser never scans history, so it cannot discover them). LEAD: paste the

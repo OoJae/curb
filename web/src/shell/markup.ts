@@ -6,7 +6,7 @@
  */
 import { glyphSVG, markSVG } from './mark.ts';
 
-export type PageId = 'home' | 'clock' | 'scorecard' | 'api' | 'notes' | 'depth' | 'brand' | 'check' | 'coin' | '404';
+export type PageId = 'home' | 'clock' | 'scorecard' | 'api' | 'notes' | 'depth' | 'brand' | 'check' | 'order' | 'coin' | '404';
 
 export interface PageInfo {
   path: string;
@@ -24,6 +24,7 @@ export const PAGES: Record<PageId, PageInfo> = {
   api: { path: '/api', label: 'API', prefix: 'api-' },
   brand: { path: '/brand', label: 'Brand', prefix: 'br-' },
   check: { path: '/check', label: 'Check', prefix: 'ck-' },
+  order: { path: '/order', label: 'Order', prefix: 'od-' },
   coin: { path: '/coin', label: 'Coin', prefix: 'cn-' },
   '404': { path: '/404', label: 'Not found', prefix: 'nf-' },
 };
@@ -67,6 +68,8 @@ export function mastheadHTML(page: PageId): string {
     const current = id === page ? ' aria-current="page"' : '';
     return `<li><a class="nav-link" href="${p.path}"${current}><span class="nav-link__label">${p.label}</span></a></li>`;
   }).join('');
+  // These pages are about US stocks, so the chip has to say whose hours it shows.
+  const usHours = page === 'check' || page === 'order';
   const homeCurrent = page === 'home' ? ' aria-current="page"' : '';
   return `<a class="skip-link" href="#main">Skip to content</a>
 <header class="masthead" data-shell="masthead">
@@ -75,10 +78,10 @@ export function mastheadHTML(page: PageId): string {
     <nav class="masthead__nav" aria-label="Primary"><ul role="list">${nav}</ul></nav>
     <div class="masthead__regime">
       <button type="button" class="chip" data-shell="chip" popovertarget="regime-popover">
-        ${page === 'check' ? '' : '<span class="visually-hidden">Hong Kong hours: </span>'}<span class="chip__glyph" data-chip-glyph>${glyphSVG('shut', { className: 'chip__svg' })}</span>
-        ${page === 'check' ? '<span class="chip__place">HK</span>' : ''}<span class="chip__label" data-chip-label>Shut</span>
+        ${usHours ? '' : '<span class="visually-hidden">Hong Kong hours: </span>'}<span class="chip__glyph" data-chip-glyph>${glyphSVG('shut', { className: 'chip__svg' })}</span>
+        ${usHours ? '<span class="chip__place">HK</span>' : ''}<span class="chip__label" data-chip-label>Shut</span>
         <span class="chip__sep" aria-hidden="true">·</span>
-        <span class="chip__time" data-chip-time><span class="chip__hhmm">--:--</span>${page === 'check' ? '' : ' HKT'}</span>
+        <span class="chip__time" data-chip-time><span class="chip__hhmm">--:--</span>${usHours ? '' : ' HKT'}</span>
       </button>
       <div class="chip-pop" id="regime-popover" popover role="dialog" aria-label="Hong Kong hours" data-shell="chip-popover">
         <p class="chip-pop__lead" data-chip-sentence>Reading MarketClock on X Layer.</p>

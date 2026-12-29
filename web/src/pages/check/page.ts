@@ -3,13 +3,15 @@
 import { boot } from '../../shell/boot';
 import './page.css';
 
-import { MARKET_CLOCK } from '../../data/addresses';
+import { ALERTS_BOT, MARKET_CLOCK, REOPEN_ORDERS } from '../../data/addresses';
 import { CHECK_ASSETS, MAX_BLOCK_SKEW_MS, judge, onAmount, parseAmount, readCheck, type CheckAsset, type CheckProblem, type CheckReading, type CheckView } from '../../data/check';
+import { readQuote, uniswapUrl, type TradeQuote } from '../../data/quote';
 import { MINUTE } from '../../data/schedule';
 import { countdown, type CountdownHandle } from '../../ui/countdown';
 import { fmtBlock, fmtUsd } from '../../ui/format';
 import { html, render } from '../../ui/html';
 import { addressLinkHTML } from '../../ui/txlink';
+import { bothTimes, utc } from '../../ui/when';
 import { cardBlob, drawCard, loadCardFonts, type CardData } from './card';
 
 boot({ page: 'check' });
@@ -52,6 +54,19 @@ const el = {
   send: $<HTMLButtonElement>('send'),
   post: $<HTMLAnchorElement>('post'),
   shareNote: $('share-note'),
+  tabs: $('tabs'),
+  payLabel: $('pay-label'),
+  payUnit: $('pay-unit'),
+  get: $('get'),
+  getUnit: $('get-unit'),
+  each: $('each'),
+  go: $<HTMLAnchorElement>('go'),
+  goLabel: $('go-label'),
+  orderLink: $<HTMLAnchorElement>('order-link'),
+  waitName: $('wait-name'),
+  jumpName: $('jump-name'),
+  alertsRow: $('alerts-row'),
+  alertsLink: $<HTMLAnchorElement>('alerts-link'),
   pool: $('pool'),
   quote: $('quote'),
   feed: $('feed'),
@@ -68,22 +83,6 @@ function put(node: Element, text: string): void {
 
 const usd2 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const price = (n: number) => usd2.format(n);
-
-function when(ms: number, timeZone?: string): { weekday: string; date: string; time: string; year: string } {
-  const parts = new Intl.DateTimeFormat('en-GB', { timeZone, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(ms);
-  const get = (t: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === t)?.value ?? '';
-  return { weekday: get('weekday'), date: `${get('weekday')} ${get('day')} ${get('month')}`, time: `${get('hour')}:${get('minute')}`, year: get('year') };
-}
-
-const utc = (ms: number) => when(ms, 'UTC');
-
-/** "Mon 28 Dec, 09:00 your time (Mon 01:00 UTC)"; just the UTC time for a visitor already on UTC. */
-function bothTimes(ms: number): string {
-  const u = utc(ms);
-  if (new Date(ms).getTimezoneOffset() === 0) return `${u.date}, ${u.time} UTC`;
-  const here = when(ms);
-  return `${here.date}, ${here.time} your time (${here.weekday === u.weekday ? '' : `${u.weekday} `}${u.time} UTC)`;
-}
 
 function span(ms: number): string {
   const min = Math.max(0, Math.round(ms / MINUTE));
@@ -178,6 +177,7 @@ function renderAll(): void {
     setAlert(why ?? '');
     put(el.asof, waiting ? 'Reading X Layer…' : 'No current reading.');
     setShare(null);
+    renderTrade(null);
     announce(waiting ? '' : why!);
     return;
   }
@@ -196,6 +196,7 @@ function renderAll(): void {
   put(el.lastNote, v.last !== null ? `last updated ${bothTimes(v.lastAtMs!)}, ${span(reading.blockMs - v.lastAtMs!)} ago` : v.problems.includes('feed-stale') ? 'no recent update' : 'not read');
   renderAmount(v);
   renderMarket(v);
+  renderTrade(v);
   if (v.sharesPerToken !== null) {
     const s = v.sharesPerToken;
     put(el.shares, Math.abs(s - 1) < 0.00005 ? 'One token stands for one share. Both prices here are per token.' : `One token stands for ${s.toFixed(4)} shares, because dividends are added to it. Both prices here are per token, so they differ from the share price.`);
@@ -207,12 +208,11 @@ function renderAll(): void {
 
 function renderAmount(v: CheckView): void {
   if (amount === null || v.token === null) return put(el.amountOut, DASH);
-  const tokens = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: n < 1 ? 6 : 4 });
-  if (v.last === null) return put(el.amountOut, `${fmtUsd(amount)} is ${tokens(amount / v.token)} tokens at the token’s price now.`);
+  if (v.last === null) return put(el.amountOut, DASH);
   const r = onAmount(amount, v.token, v.last);
   const diff = Math.round(r.diff * 100) / 100;
   const compare = diff === 0 ? 'the same to the cent' : `${price(Math.abs(diff))} ${diff < 0 ? 'less' : 'more'}`;
-  put(el.amountOut, `${fmtUsd(amount)} is ${tokens(r.tokens)} tokens at the token’s price now. At the last market price they come to ${price(r.worth)}, ${compare}.`);
+  put(el.amountOut, `${fmtUsd(amount)} of the token comes to ${price(r.worth)} at the last market price, ${compare}.`);
 }
 
 function renderMarket(v: CheckView): void {
@@ -261,6 +261,96 @@ function renderStock(): void {
   render(el.pool, addressLinkHTML(stock.pool));
   render(el.feed, addressLinkHTML(stock.feed));
   put(el.quote, stock.quote);
+  renderLinks();
+}
+
+// ── acting on it ───────────────────────────────────────────────────────────────────────────────
+
+/** Uniswap's answer for the stock and amount on the page. A quote for anything else, or an old one, is never shown. */
+let quote: TradeQuote | null = null;
+let quoting = '';
+let quoteTimer: ReturnType<typeof setTimeout> | undefined;
+let quoteFailed = '';
+
+const quoteKey = () => (amount === null ? '' : `${stock.id}:${amount}`);
+const quoteFresh = () => !!quote && `${quote.stock}:${quote.usd}` === quoteKey() && Date.now() - quote.atMs < MAX_READING_AGE_MS;
+
+function askQuote(spot: number, delay: number): void {
+  const key = quoteKey();
+  if (!key || quoting === key) return;
+  clearTimeout(quoteTimer);
+  quoting = key;
+  const [a, usd] = [stock, amount!];
+  quoteTimer = setTimeout(async () => {
+    let next: TradeQuote | null = null;
+    try {
+      next = await readQuote(a, usd, spot);
+    } catch {
+      /* the row says so */
+    }
+    if (quoteKey() !== key) return; // the visitor moved on; their new choice has its own request
+    quoting = '';
+    quoteFailed = next ? '' : key;
+    if (next) quote = next;
+    renderAll();
+  }, delay);
+}
+
+let side: 'buy' | 'sell' = 'buy';
+
+function setLink(a: HTMLAnchorElement, href: string | null): void {
+  a.setAttribute('aria-disabled', String(!href));
+  if (!href) a.removeAttribute('href');
+  else if (a.href !== href) a.href = href;
+}
+
+/** What the trade card says about the order: "$142.07 each, 0.02% above the last market price." */
+function eachWords(each: number, v: CheckView): string {
+  const against = v.last === null ? '' : `, ${gapWords((each / v.last - 1) * 100).sentence}`;
+  return `${price(each)} each${against}.${v.market.state === 'shut' ? ' The market is shut, and the price can jump when it reopens.' : ''}`;
+}
+
+function renderTrade(v: CheckView | null): void {
+  const buying = side === 'buy';
+  put(el.payLabel, buying ? 'You pay' : 'You sell');
+  put(el.payUnit, buying ? stock.quote : `of ${stock.symbol}`);
+  put(el.getUnit, buying ? stock.symbol : stock.quote);
+  put(el.goLabel, buying ? 'Buy on Uniswap' : 'Sell on Uniswap');
+  const spot = v?.token ?? null;
+  if (!v || spot === null || amount === null) {
+    put(el.get, blocked() === '' && amount !== null ? '…' : DASH);
+    put(el.each, '');
+    return setLink(el.go, null);
+  }
+  setLink(el.go, uniswapUrl(stock, side, amount, spot));
+  if (!quoteFresh()) {
+    const failedNow = quoteFailed === quoteKey();
+    if (!failedNow) askQuote(spot, 350); // after a failure the next refresh asks again, not this render
+    put(el.get, failedNow ? DASH : '…');
+    return put(el.each, failedNow ? 'Uniswap’s quoter didn’t answer. Trying again.' : '');
+  }
+  const got = quote![side];
+  if (!got) {
+    put(el.get, DASH);
+    return put(el.each, 'That’s more than this pool can take without moving the price over 10%. Try a smaller amount.');
+  }
+  put(el.get, buying ? got.out.toLocaleString('en-US', { maximumFractionDigits: got.out < 1 ? 6 : 4 }) : price(got.out));
+  put(el.each, eachWords(got.each, v));
+}
+
+/** The Telegram link carries the alert: t.me/<bot>?start=nvidia_g200, or nvidia_r for the reopen (services/alerts). */
+const ALERTS: readonly { value: string; label: string }[] = [
+  { value: 'g100', label: 'the gap reaches 1%' },
+  { value: 'g200', label: 'the gap reaches 2%' },
+  { value: 'g500', label: 'the gap reaches 5%' },
+  { value: 'r', label: 'the market reopens' },
+];
+let alertChoice = 'g200';
+function renderLinks(): void {
+  if (ALERTS_BOT) el.alertsLink.href = `https://t.me/${ALERTS_BOT}?start=${stock.id}_${alertChoice}`;
+  el.orderLink.href = `/order?stock=${stock.id}${amount === null ? '' : `&amount=${amount}`}`;
+  put(el.waitName, stock.name);
+  put(el.jumpName, stock.name);
 }
 
 // ── the picture ────────────────────────────────────────────────────────────────────────────────
@@ -388,6 +478,9 @@ async function refresh(): Promise<void> {
   } finally {
     busy = false;
     el.retry.disabled = false;
+    // A new price needs a new quote; the old one stays up until it arrives.
+    const spot = reading && blocked() === null ? reading.bySymbol[stock.symbol]!.token : null;
+    if (spot !== null) askQuote(spot, 0);
     renderAll();
     if (!document.hidden) timer = setTimeout(() => void refresh(), POLL_MS);
   }
@@ -416,6 +509,62 @@ render(
 );
 render(el.clock, addressLinkHTML(MARKET_CLOCK));
 
+// The card's tabs. "Buy at the open" and "Alert me" appear only once what they lead to exists.
+const tabs = [...el.tabs.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+const [tabNow, tabWait, tabTell] = tabs as [HTMLButtonElement, HTMLButtonElement, HTMLButtonElement];
+tabWait.hidden = REOPEN_ORDERS === null;
+tabTell.hidden = ALERTS_BOT === null;
+const shown = tabs.filter((t) => !t.hidden);
+el.tabs.hidden = shown.length < 2;
+el.tabs.style.setProperty('--tabs', String(shown.length));
+
+function openTab(tab: HTMLButtonElement, focus = false): void {
+  for (const t of tabs) {
+    const on = t === tab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+  }
+  if (focus) tab.focus();
+}
+el.tabs.addEventListener('click', (e) => {
+  const t = (e.target as HTMLElement).closest<HTMLButtonElement>('[role=tab]');
+  if (t) openTab(t);
+});
+el.tabs.addEventListener('keydown', (e) => {
+  const at = shown.indexOf(document.activeElement as HTMLButtonElement);
+  const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: shown.length - 1 }[e.key];
+  if (at < 0 || to === undefined) return;
+  e.preventDefault();
+  openTab(shown[(to + shown.length) % shown.length]!, true);
+});
+/** The Telegram bot sends people to /check#alerts. */
+function followHash(): void {
+  if (location.hash !== '#alerts' || tabTell.hidden) return;
+  openTab(tabTell);
+  el.tabs.scrollIntoView({ block: 'center' });
+}
+window.addEventListener('hashchange', followHash);
+if (location.hash) followHash();
+else openTab(tabNow);
+
+for (const r of main.querySelectorAll<HTMLInputElement>('[data-ck-side]')) {
+  r.addEventListener('change', () => {
+    side = r.value as 'buy' | 'sell';
+    renderAll();
+  });
+}
+render(
+  el.alertsRow,
+  html`${ALERTS.map(
+    (a) => html`<label class="ck-stock"><input class="ck-stock__input visually-hidden" type="radio" name="alert" value="${a.value}"${a.value === alertChoice ? html` checked` : ''}><span class="ck-stock__face"><span class="ck-stock__name">${a.label}</span></span></label>`,
+  )}`,
+);
+el.alertsRow.addEventListener('change', (e) => {
+  alertChoice = (e.target as HTMLInputElement).value;
+  renderLinks();
+});
+
 el.stocks.addEventListener('change', (e) => {
   const next = CHECK_ASSETS.find((a) => a.id === (e.target as HTMLInputElement).value);
   if (!next) return;
@@ -432,6 +581,7 @@ el.amount.addEventListener('input', () => {
   amount = parseAmount(el.amount.value);
   el.amount.setAttribute('aria-invalid', String(amount === null));
   put(el.amountNote, amount === null ? 'Enter an amount up to $10,000,000, like 1,000 or 250.50.' : '');
+  renderLinks();
   renderAll();
 });
 el.amount.addEventListener('blur', () => {

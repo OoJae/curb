@@ -13,10 +13,8 @@
     grid-template-rows: auto auto 1fr;
   }
 
-  .ck-page > .ck-share {
+  .ck-page > .ck-side {
     grid-row: 1 / span 3;
-    position: sticky;
-    top: var(--s-4);
     align-self: start;
     padding-inline-start: var(--s-3);
   }
@@ -106,54 +104,6 @@
   outline-offset: var(--s-half);
 }
 
-.ck-amount {
-  display: grid;
-  gap: var(--s-1);
-  max-width: 22rem;
-}
-
-.ck-amount__box {
-  display: flex;
-  align-items: center;
-  min-height: var(--s-6);
-  padding-inline: var(--s-1-5);
-  border: var(--rule) solid var(--hairline-strong);
-  border-radius: var(--radius);
-  font-family: var(--font-data);
-  font-size: var(--t-lede);
-}
-
-.ck-amount__box:focus-within {
-  border-color: var(--figure);
-  outline: var(--rule-strong) solid var(--focus);
-  outline-offset: var(--s-half);
-}
-
-.ck-amount__box:has([aria-invalid='true']) {
-  border-style: dashed;
-}
-
-.ck-amount__sign {
-  color: var(--muted);
-}
-
-.ck-amount__input {
-  flex: 1;
-  min-width: 0;
-  min-height: var(--touch);
-  padding: 0 0 0 var(--s-half);
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--figure);
-  font: inherit;
-  font-variant-numeric: tabular-nums;
-}
-
-.ck-amount__note:empty {
-  display: none;
-}
-
 /* ── the answer ────────────────────────────────────────────────────────────────────────────── */
 .ck-result {
   margin-top: var(--s-5);
@@ -216,6 +166,206 @@
 
 .ck-asof {
   margin-top: var(--s-1-5);
+}
+
+/* ── the trade card ────────────────────────────────────────────────────────────────────────── */
+.ck-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+}
+
+.ck-act {
+  border: var(--rule) solid var(--hairline-strong);
+}
+
+.ck-tabs {
+  display: grid;
+  grid-template-columns: repeat(var(--tabs, 3), minmax(0, 1fr));
+  border-bottom: var(--rule) solid var(--hairline-strong);
+}
+
+.ck-tabs[hidden],
+.ck-tab[hidden],
+.ck-panel[hidden] {
+  display: none;
+}
+
+.ck-tab {
+  min-height: var(--s-6);
+  padding: var(--s-1);
+  font-size: var(--t-small);
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: var(--rule-strong) solid transparent;
+}
+
+.ck-tab:hover {
+  color: var(--figure);
+}
+
+.ck-tab[aria-selected='true'] {
+  color: var(--figure);
+  border-bottom-color: var(--signal);
+}
+
+.ck-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+  padding: var(--s-3);
+}
+
+@media (max-width: 559px) {
+  .ck-panel {
+    padding: var(--s-2);
+  }
+}
+
+.ck-panel__lead {
+  padding: 0;
+  font-size: var(--t-body);
+  font-weight: 600;
+}
+
+.ck-side-pick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: var(--rule) solid var(--hairline-strong);
+  border-radius: var(--radius);
+}
+
+.ck-seg {
+  display: grid;
+  cursor: pointer;
+}
+
+.ck-seg__face {
+  display: grid;
+  place-items: center;
+  min-height: var(--touch);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.ck-seg:hover .ck-seg__face {
+  color: var(--figure);
+}
+
+.ck-seg input:checked + .ck-seg__face {
+  background: var(--figure);
+  color: var(--ground);
+}
+
+.ck-seg input:focus-visible + .ck-seg__face {
+  outline: var(--rule-strong) solid var(--focus);
+  outline-offset: var(--s-half);
+}
+
+.ck-field {
+  padding: var(--s-1-5) var(--s-2);
+  border: var(--rule) solid var(--hairline-strong);
+  border-radius: var(--radius);
+}
+
+.ck-field > label {
+  display: block;
+}
+
+.ck-field:focus-within {
+  border-color: var(--figure);
+}
+
+.ck-field:has([aria-invalid='true']) {
+  border-style: dashed;
+}
+
+.ck-field--out {
+  border-color: var(--hairline);
+}
+
+.ck-field__row {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-family: var(--font-data);
+  font-size: var(--t-lede);
+  font-variant-numeric: tabular-nums;
+}
+
+.ck-field__sign {
+  color: var(--muted);
+}
+
+.ck-field__input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 0 0 0 var(--s-half);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--figure);
+  font: inherit;
+}
+
+.ck-field__out {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ck-field__unit {
+  flex: none;
+  padding-inline-start: var(--s-1);
+  font-size: var(--t-data);
+  color: var(--muted);
+}
+
+.ck-field__note:empty,
+.ck-each:empty {
+  display: none;
+}
+
+/* Where the two columns stack, the trade card is a screen further down: this goes straight to it. */
+.ck-jump {
+  margin-block-start: var(--s-3);
+}
+
+@media (min-width: 1024px) {
+  .ck-jump {
+    display: none;
+  }
+}
+
+.ck-go {
+  width: 100%;
+  min-height: var(--s-6);
+}
+
+.ck-how {
+  display: grid;
+  gap: var(--s-1);
+  padding-inline-start: var(--s-3);
+  list-style: decimal;
+  font-size: var(--t-small);
+}
+
+.ck-alerts {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ck-alerts__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-1);
+  margin-top: var(--s-2);
 }
 
 /* ── the picture ───────────────────────────────────────────────────────────────────────────── */

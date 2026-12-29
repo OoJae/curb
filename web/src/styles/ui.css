@@ -118,6 +118,18 @@ button:hover .arrow--ext {
   list-style: none;
 }
 
+/* The narrowest phones: six links and the wordmark beside the chip only just fit. The popover still has the time. */
+@media (max-width: 359px) {
+  .masthead__nav ul {
+    gap: var(--s-1);
+  }
+
+  .chip .chip__sep,
+  .chip .chip__time {
+    display: none;
+  }
+}
+
 @media (min-width: 768px) {
   .masthead__nav ul {
     justify-content: flex-start;

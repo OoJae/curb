@@ -1,0 +1,234 @@
+/* /order. Its own classes start with .od- ; the form parts are Curb Check's (.ck-) and the steps and wallet bar are
+   the shared instrument's (.nt-). Tokens only. */
+
+.od-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  padding-block: var(--s-6) var(--section);
+}
+
+@media (min-width: 1024px) {
+  .od-page {
+    padding-block-start: var(--s-10);
+  }
+}
+
+.od-intro > * + * {
+  margin-top: var(--s-2);
+}
+
+.od-main {
+  row-gap: var(--s-6);
+}
+
+.od-card {
+  align-self: start;
+  padding: var(--s-3);
+  border: var(--rule) solid var(--hairline-strong);
+}
+
+@media (max-width: 559px) {
+  .od-card {
+    padding: var(--s-2);
+  }
+}
+
+.od-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+}
+
+.od-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-1);
+}
+
+@media (min-width: 560px) {
+  .od-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.od-options {
+  border-block: var(--rule) solid var(--hairline);
+}
+
+/* The name, what is chosen now, and the sign. On a phone the choices go under the name. */
+.od-options summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--s-1);
+  min-height: var(--touch);
+  padding-block: var(--s-1);
+  list-style: none;
+  cursor: pointer;
+}
+
+.od-options summary::-webkit-details-marker {
+  display: none;
+}
+
+.od-options summary::after {
+  content: '+';
+  grid-area: 1 / 2 / span 2;
+  font-family: var(--font-data);
+}
+
+@media (min-width: 560px) {
+  .od-options summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .od-options summary::after {
+    grid-area: 1 / 3;
+  }
+}
+
+.od-options[open] summary::after {
+  content: '−';
+}
+
+.od-options__name {
+  font-weight: 600;
+}
+
+.od-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  padding-block: var(--s-1) var(--s-2);
+}
+
+.od-choices .nt-input {
+  max-width: 100%;
+}
+
+/* ── the one button, and where you are ─────────────────────────────────────────────────────── */
+.od-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-1);
+  margin-block: var(--s-3) var(--s-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+
+.od-steps li {
+  padding-top: var(--s-1);
+  border-top: var(--rule-strong) solid var(--hairline);
+}
+
+.od-steps li[data-done] {
+  border-top-color: var(--figure);
+}
+
+.od-steps li[data-done]::after {
+  content: ' ✓';
+}
+
+.od-steps li[aria-current] {
+  color: var(--figure);
+  font-weight: 600;
+  border-top-color: var(--signal);
+}
+
+.od-do [hidden] {
+  display: none;
+}
+
+.od-hint {
+  margin-top: var(--s-1);
+}
+
+.od-hint:empty,
+.od-status:empty {
+  display: none;
+}
+
+.od-summary {
+  margin-top: var(--s-2);
+}
+
+.od-stop {
+  padding: var(--s-2);
+  border: var(--rule) solid var(--hairline-strong);
+  border-inline-start: var(--rule-strong) solid var(--signal);
+}
+
+.od-stop[hidden],
+.od-perm[hidden],
+.od-mine [hidden] {
+  display: none;
+}
+
+/* ── the visitor's orders ──────────────────────────────────────────────────────────────────── */
+.od-orders {
+  display: grid;
+  margin-block: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.od-orders:empty {
+  display: none;
+}
+
+.od-order {
+  display: grid;
+  gap: var(--s-half);
+  padding-block: var(--s-2);
+  border-top: var(--rule) solid var(--hairline);
+}
+
+.od-order:last-child {
+  border-bottom: var(--rule) solid var(--hairline);
+}
+
+.od-order__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-half) var(--s-2);
+  font-weight: 600;
+}
+
+.od-order__state {
+  font-size: var(--t-small);
+  font-weight: 400;
+}
+
+.od-order__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-2);
+}
+
+.od-perm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-2);
+  margin-top: var(--s-2);
+}
+
+.od-perm > p:first-child {
+  flex: 1 1 18rem;
+}
+
+.od-method > * + * {
+  margin-top: var(--s-2);
+}
+
+.od-method .ledger {
+  max-width: 62rem;
+}
