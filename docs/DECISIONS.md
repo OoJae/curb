@@ -1186,3 +1186,16 @@ cohort rule sees a reused answer as it sees any other).
 **What it does not fix.** An outage of the issuer's API for longer than the window still closes every asset it
 covers, which is the intended reading of "we cannot see the issuer". The 23-minute episode of 16 Nov
 (DEPLOYMENTS) was of that kind and would still be written.
+
+---
+
+## D-19 — Waiting orders are built, and stay off mainnet until someone outside has reviewed them (29 Dec 2026)
+
+`ReopenOrders` lets a buyer leave an order that fills only once the market is open and the token is near the Chainlink
+price ([REOPEN_ORDERS](REOPEN_ORDERS.md)). It is the first Curb contract that strangers would approve to spend their
+dollars, so it has a higher bar than the ones that only publish facts: no deployment before an outside security
+review. The page is left out of the site's build while the address is null.
+
+Two choices worth recording. **The most a buyer can allow is 1%, not 5%**: the first review showed that a patient
+attacker can charge a buyer close to the limit whatever the other rules say, so the limit is the protection. **Curb
+Check sends buyers to Uniswap** for a trade they want now: Curb takes no fee on it and never holds an order.

@@ -444,7 +444,7 @@ and settling every eligible closure.
 
 ```
 src/                 Solidity (MIT): MarketClock, Scorecard, ReopenPointer, ReopenNote, ClosedAuction,
-                     EligibilityRegistry, DepthCert, CurbCredit
+                     EligibilityRegistry, DepthCert, CurbCredit; ReopenOrders (not deployed, docs/REOPEN_ORDERS.md)
   adapters/          MarketClockStatus (Chainlink Data Streams marketStatus codes)
   examples/          ExampleLendingGuard, the three-line integration
   interfaces/ lib/   frozen interfaces, MarketClockGuard, MulDiv, SafeTransfer, ERC1155Min
@@ -459,6 +459,8 @@ services/
   keeper/            Scorecard mark producer and settler
   asp/               curb-asp, the x402 API behind agent #13869
   mcp/               the free MCP server at mcp.curb.markets
+  alerts/            Telegram alerts for the five tokens on curb.markets/check (not running yet)
+  filler/            fills waiting ReopenOrders (not running: the contract is not deployed)
 skills/curb/         the agent skill (SKILL.md) for Claude Code and other MCP clients
 tools/curb-verify/   the verifier CLI (published on npm as curb-verify)
 tools/archive/       the archive backfill (checks every object against the chain before upload)
