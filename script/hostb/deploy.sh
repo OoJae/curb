@@ -32,9 +32,12 @@ CURB_UID=10001
 # not restart the other two:   SERVICES=keeper KEEPER_MODE=live SCORECARD=0x... bash script/hostb/deploy.sh
 # curb-pointer (ReopenPointer observe/recordPrint, since 6 Dec 2026) is never in the default: deploy it on its own,
 #   SERVICES=pointer bash script/hostb/deploy.sh
+# curb-alerts (the Telegram bot for curb.markets/check, since 29 Dec 2026) is not in the default either:
+#   SERVICES=alerts bash script/hostb/deploy.sh
+# Its token is saved on the box by the bot's owner (services/alerts/save-token.sh). Until then a deploy only builds it.
 SERVICES="${SERVICES:-attestor-b keeper w0}"
 for s in $SERVICES; do
-  case "$s" in attestor-b|keeper|w0|pointer) ;; *) echo "unknown service '$s' in SERVICES (attestor-b, keeper, w0, pointer)" >&2; exit 1 ;; esac
+  case "$s" in attestor-b|keeper|w0|pointer|alerts) ;; *) echo "unknown service '$s' in SERVICES (attestor-b, keeper, w0, pointer, alerts)" >&2; exit 1 ;; esac
 done
 want() { case " $SERVICES " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 echo "==> services: $SERVICES"
@@ -95,6 +98,12 @@ if want pointer; then
   rsync -a --delete --exclude node_modules --exclude '*.test.ts' \
     "$REPO/services/pointer/" "$HOST:/tmp/curb-src-pointer/"
 fi
+if want alerts; then
+  # src/shared is a copy of the site's code. A stale copy would send people a different price than the page shows.
+  (cd "$REPO/services/alerts" && npm test >/dev/null) || { echo "services/alerts tests fail; nothing was sent to the box" >&2; exit 1; }
+  rsync -a --delete --exclude node_modules --exclude '*.test.ts' \
+    "$REPO/services/alerts/" "$HOST:/tmp/curb-src-alerts/"
+fi
 
 echo "==> install and (re)start containers"
 # DATA_SUFFIX is safe inside single quotes: the check above leaves it empty or 0x-prefixed hex.
@@ -106,6 +115,7 @@ if want attestor-b; then rsync -a --delete /tmp/curb-src-attestor/ /opt/curb/att
 if want keeper;     then rsync -a --delete /tmp/curb-src-keeper/   /opt/curb/keeper/; fi
 if want w0;         then rsync -a --delete /tmp/curb-src-w0/       /opt/curb/w0/; fi
 if want pointer;    then rsync -a --delete /tmp/curb-src-pointer/  /opt/curb/pointer/; fi
+if want alerts;     then rsync -a --delete --chown=root:root /tmp/curb-src-alerts/ /opt/curb/alerts/; fi
 install -d -m 700 -o "$CURB_UID" -g "$CURB_UID" /var/lib/curb/attestor-b /var/lib/curb/w0 /var/lib/curb/keeper
 install -d -m 700 /etc/curb
 
@@ -132,6 +142,13 @@ DATA_SUFFIX=${DATA_SUFFIX}
 WRAPPERS=wTCENTx:0x41333Df9E7639188BBfca5522dC4844398Af9f9E,wXIAOx:0x076CF393E701839FC7a5832D2c68AaFA235682AE,wMEITx:0xad1b65C8556957cf23d1B5e9accdc449b415fA97,wNVDAx:0xa8ddb5Cd96b5222AFe198316E9A57CAA642850D5,wAAPLx:0x943BF64D566c32A2Bcd41AC92FB63C111cC9De8f
 CONF
 )
+fi
+
+# curb-alerts: no key and no gas. Its volume holds chat numbers and alerts, so it is as private as the keys are.
+if want alerts; then
+  install -d -m 700 -o "$CURB_UID" -g "$CURB_UID" /var/lib/curb/alerts
+  [ -f /etc/curb/alerts.alerts.env ] || (umask 077; printf 'HC_URL=\n' > /etc/curb/alerts.alerts.env)
+  (umask 077; printf 'DATA_DIR=/data\nPORT=8080\nREAD_MS=60000\nTZ=UTC\n' > /etc/curb/alerts.env)
 fi
 
 # A keystore password is generated once and never replaced: replacing it orphans an enabled key.
@@ -216,6 +233,7 @@ if want attestor-b; then keep_prev curb-attestor-b curb-attestor;      docker bu
 if want keeper;     then keep_prev curb-keeper curb-keeper;            docker build -q -t curb-keeper:latest      /opt/curb/keeper; fi
 if want w0;         then keep_prev curb-w0-observer curb-w0-observer;  docker build -q -t curb-w0-observer:latest /opt/curb/w0; fi
 if want pointer;    then keep_prev curb-pointer curb-pointer;          docker build -q -t curb-pointer:latest     /opt/curb/pointer; fi
+if want alerts;     then keep_prev curb-alerts curb-alerts;            docker build -q -t curb-alerts:latest      /opt/curb/alerts; fi
 
 HARDEN=(--restart always --user "$CURB_UID:$CURB_UID" --read-only --tmpfs /tmp:size=16m
         --cap-drop ALL --security-opt no-new-privileges --pids-limit 256
@@ -280,13 +298,30 @@ docker run -d --name curb-pointer "${HARDEN[@]}" \
   curb-pointer:latest >/dev/null
 fi
 
-rm -rf /tmp/curb-src-attestor /tmp/curb-src-keeper /tmp/curb-src-w0 /tmp/curb-src-pointer
+# curb-alerts is replaced in place: its alerts and its place in Telegram's queue live in /data. Telegram allows one
+# reader per bot, so the old container has to be gone before the new one starts.
+if want alerts; then
+  if [ -s /etc/curb/alerts.secret.env ]; then
+    docker rm -f curb-alerts >/dev/null 2>&1 || true
+    docker run -d --name curb-alerts "${HARDEN[@]}" \
+      --memory 192m --memory-swap 192m --cpus 0.25 \
+      --env-file /etc/curb/alerts.env --env-file /etc/curb/alerts.alerts.env --env-file /etc/curb/alerts.secret.env \
+      -v /var/lib/curb/alerts:/data -p 127.0.0.1:8094:8080 \
+      curb-alerts:latest >/dev/null
+  else
+    echo "curb-alerts is built but not started: no token yet. The bot's owner runs:"
+    echo "  ssh -t Sonar-VPS2 sudo bash /opt/curb/alerts/save-token.sh"
+  fi
+fi
+
+rm -rf /tmp/curb-src-attestor /tmp/curb-src-keeper /tmp/curb-src-w0 /tmp/curb-src-pointer /tmp/curb-src-alerts
 docker ps --filter name=curb- --format '{{.Names}}  {{.Status}}  {{.Image}}'
 REMOTE
 
 # Both writers must answer before the deploy is called done; the observer has no HTTP surface.
-for svc in "host B:8091:curb-attestor-b" "keeper:8092:curb-keeper" "pointer:8093:curb-pointer"; do
-  case "$svc" in "host B:"*) want attestor-b || continue ;; "keeper:"*) want keeper || continue ;; "pointer:"*) want pointer || continue ;; esac
+for svc in "host B:8091:curb-attestor-b" "keeper:8092:curb-keeper" "pointer:8093:curb-pointer" "alerts:8094:curb-alerts"; do
+  case "$svc" in "host B:"*) want attestor-b || continue ;; "keeper:"*) want keeper || continue ;; "pointer:"*) want pointer || continue ;; "alerts:"*) want alerts || continue
+    ssh "$HOST" "sudo test -s /etc/curb/alerts.secret.env" || continue ;; esac
   name="${svc%%:*}"; rest="${svc#*:}"; port="${rest%%:*}"; container="${rest#*:}"
   echo "==> waiting for $name to report healthy on $port"
   ok=""

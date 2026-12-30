@@ -53,7 +53,7 @@ export const UNISWAP_SWAP = "https://app.uniswap.org/swap";
 /** X Layer's name in a Uniswap link. */
 export const CHAIN_SLUG = "xlayer";
 /** The Telegram bot that sends alerts (services/alerts), without the @. Null: /check doesn't mention alerts. */
-export const ALERTS_BOT: string | null = null;
+export const ALERTS_BOT: string | null = "curbmarkets_bot";
 
 /**
  * Ids the demo created (the browser never scans history, so it cannot discover them). LEAD: paste the

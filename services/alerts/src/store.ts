@@ -131,6 +131,20 @@ export class Store {
     this.db.prepare("INSERT INTO meta VALUES ('offset', ?) ON CONFLICT (k) DO UPDATE SET v=excluded.v").run(n);
   }
 
+  /**
+   * Telegram counts updates per bot, so a place in one bot's queue means nothing in another's, and one too far along
+   * would make a new bot deaf. A new token for the same bot keeps the place. True when the bot has changed.
+   */
+  useBot(id: number): boolean {
+    const was = this.db.prepare("SELECT v FROM meta WHERE k='bot'").get()?.v;
+    if (was === id) return false;
+    this.tx(() => {
+      this.db.prepare("INSERT INTO meta VALUES ('bot', ?) ON CONFLICT (k) DO UPDATE SET v=excluded.v").run(id);
+      this.setOffset(0);
+    });
+    return true;
+  }
+
   close(): void {
     this.db.close();
   }

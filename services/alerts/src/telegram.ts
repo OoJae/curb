@@ -48,7 +48,7 @@ export class Telegram {
     return j.result as T;
   }
 
-  me(): Promise<{ username: string }> {
+  me(): Promise<{ id: number; username: string }> {
     return this.call("getMe", {}, 10_000);
   }
 

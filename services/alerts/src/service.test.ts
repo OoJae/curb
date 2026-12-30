@@ -204,3 +204,16 @@ test("the token never reaches an error or a log", async () => {
   }
   assert.throws(() => new Telegram("nope"), /TELEGRAM_BOT_TOKEN/);
 });
+
+test("a different bot starts at the beginning of its own queue; a new token for the same bot does not", () => {
+  const s = new Store(":memory:");
+  s.setOffset(900_000_000);
+  assert.equal(s.useBot(111), true); // a store from before bots were remembered
+  assert.equal(s.offset(), 0);
+  s.setOffset(42);
+  assert.equal(s.useBot(111), false);
+  assert.equal(s.offset(), 42);
+  assert.equal(s.useBot(222), true);
+  assert.equal(s.offset(), 0);
+  s.close();
+});

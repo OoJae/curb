@@ -459,7 +459,7 @@ services/
   keeper/            Scorecard mark producer and settler
   asp/               curb-asp, the x402 API behind agent #13869
   mcp/               the free MCP server at mcp.curb.markets
-  alerts/            Telegram alerts for the five tokens on curb.markets/check (not running yet)
+  alerts/            Telegram alerts for the five tokens on curb.markets/check (@curbmarkets_bot)
   filler/            fills waiting ReopenOrders (not running: the contract is not deployed)
 skills/curb/         the agent skill (SKILL.md) for Claude Code and other MCP clients
 tools/curb-verify/   the verifier CLI (published on npm as curb-verify)

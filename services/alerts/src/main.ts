@@ -93,6 +93,7 @@ for (const s of ["SIGTERM", "SIGINT"] as const) {
   });
 }
 
-const { username } = await tg.me();
+const { id, username } = await tg.me();
+if (store.useBot(id)) log("new-bot", { bot: username });
 log("boot", { bot: username, readMs: CFG.readMs, alerts: store.count() });
 await Promise.all([readings(), people()]);
